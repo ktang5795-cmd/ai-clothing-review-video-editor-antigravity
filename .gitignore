@@ -1,0 +1,23 @@
+# User-provided media and generated task artifacts must never be committed.
+workspace/**
+!workspace/**/
+!workspace/**/*.md
+!workspace/**/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Local environment files
+.env
+node_modules/
+__pycache__/
+.pytest_cache/
+
+# Local analysis cache, downloaded tools/models, and generated thumbnails
+work/
+config/runtime.local.json
+

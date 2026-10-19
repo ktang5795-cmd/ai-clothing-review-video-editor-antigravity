@@ -1,0 +1,13 @@
+# Phase 1 runtime. ffmpeg/ffprobe remain external executables configured locally.
+fastapi==0.115.12
+pydantic==2.11.4
+uvicorn==0.34.2
+
+# Local analysis adapters used in later phases.
+av==18.1.0
+faster-whisper==1.2.1
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+scenedetect==0.7.2
+
+
