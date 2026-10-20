@@ -16,6 +16,25 @@
       "颜色或搭配对比"
     ]
   },
+  "opening_overview": {
+    "enabled": true,
+    "placement": "after_title_before_first_garment",
+    "target_total_seconds": {
+      "minimum": 7.0,
+      "maximum": 10.0
+    },
+    "target_seconds_per_garment": {
+      "minimum": 0.8,
+      "maximum": 1.2
+    },
+    "ordering_policy": "user_override_then_visual_hook_score",
+    "user_order_is_authoritative": true,
+    "prioritize_first_n": 3,
+    "require_one_distinct_look_per_garment": true,
+    "prefer_complete_pose_or_motion": true,
+    "avoid_mid_motion_cut": true,
+    "allow_overview_order_to_differ_from_body_order": true
+  },
   "render": {
     "preview_height": 720,
     "preserve_source_audio_when_available": true

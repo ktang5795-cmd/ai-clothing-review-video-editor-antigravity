@@ -45,6 +45,20 @@ class EditDecision:
     take_id: str | None = None
     visual_role: str | None = None
     suggested_voiceover_cue: str | None = None
+    timeline_section: Literal["title", "opening_overview", "garment_body", "ending"] = "garment_body"
+    display_order: int | None = None
+
+
+@dataclass
+class OpeningOverviewPlan:
+    """Editable hook montage shown before the first full garment segment."""
+
+    enabled: bool = True
+    order_source: Literal["user", "model", "reference_style"] = "reference_style"
+    garment_order: list[str] = field(default_factory=list)
+    decisions: list[EditDecision] = field(default_factory=list)
+    target_total_seconds: tuple[float, float] = (7.0, 10.0)
+    notes: str | None = None
 
 
 @dataclass
@@ -52,5 +66,6 @@ class EditDecisionList:
     task_id: str
     status: Literal["draft", "approved", "rendered"]
     decisions: list[EditDecision]
+    opening_overview: OpeningOverviewPlan | None = None
     version: int = 1
 
