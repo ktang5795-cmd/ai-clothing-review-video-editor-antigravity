@@ -46,7 +46,7 @@ def save_sheet(items: list[tuple[str, Image.Image]], output: Path, columns: int 
 def main() -> int:
     parser = argparse.ArgumentParser(description="只读抽样，生成本地画面拼图")
     parser.add_argument("--reference", type=Path, required=True)
-    parser.add_argument("--sources", type=Path, required=True)
+    parser.add_argument("--sources", type=Path, help="可选；没有同日期素材时仅分析成片")
     parser.add_argument("--ffmpeg", required=True)
     parser.add_argument("--ffprobe", required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -60,12 +60,13 @@ def main() -> int:
     ]
     save_sheet(final_items, args.output.with_name(args.output.stem + "_final.jpg"))
 
-    source_items = []
-    for index, path in enumerate(media_files(args.sources), 1):
-        duration = probe_media(path, args.ffprobe).duration_seconds
-        at = min(2, duration / 2)
-        source_items.append((f"{index:02d} {path.stem[:13]} {duration:.0f}s", frame_at(args.ffmpeg, path, at)))
-    save_sheet(source_items, args.output.with_name(args.output.stem + "_sources.jpg"))
+    if args.sources:
+        source_items = []
+        for index, path in enumerate(media_files(args.sources), 1):
+            duration = probe_media(path, args.ffprobe).duration_seconds
+            at = min(2, duration / 2)
+            source_items.append((f"{index:02d} {path.stem[:13]} {duration:.0f}s", frame_at(args.ffmpeg, path, at)))
+        save_sheet(source_items, args.output.with_name(args.output.stem + "_sources.jpg"))
     return 0
 
 
