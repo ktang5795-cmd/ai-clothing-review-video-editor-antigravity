@@ -33,12 +33,18 @@ def build_inventory(reference: Path, source_dir: Path, ffprobe_path: Path | str)
             errors.append({"file": source.name, "error": str(exc)})
 
     return {
+        "pairing_basis": "date_label_hint",
+        "pairing_verified": False,
+        "pairing_note": "同日期仅用于缩小候选范围；同款可能跨日期拍摄或补录，需画面核对。",
         "reference": {
             "file": reference.name,
             "path": str(reference.resolve()),
             **media_info_dict(reference, ffprobe_path),
         },
         "source_count": len(sources),
+        "short_source_count_under_30_seconds": sum(
+            item["duration_seconds"] < 30 for item in sources
+        ),
         "source_total_seconds": round(sum(item["duration_seconds"] for item in sources), 3),
         "sources": sources,
         "errors": errors,

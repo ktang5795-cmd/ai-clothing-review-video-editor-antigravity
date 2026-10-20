@@ -41,6 +41,10 @@ class EditDecision:
     transition: dict | None = None
     subtitle: dict | None = None
     audio_action: dict | None = None
+    garment_id: str | None = None
+    take_id: str | None = None
+    visual_role: str | None = None
+    suggested_voiceover_cue: str | None = None
 
 
 @dataclass
