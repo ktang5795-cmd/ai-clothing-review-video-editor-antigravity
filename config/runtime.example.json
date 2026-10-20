@@ -1,0 +1,6 @@
+{
+  "ffmpeg_path": "ffmpeg",
+  "ffprobe_path": "ffprobe",
+  "task_root": "workspace/tasks",
+  "allowed_input_extensions": [".mp4", ".mov", ".mkv", ".avi", ".webm"]
+}

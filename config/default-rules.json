@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "selection": {
+    "minimum_clip_seconds": 1.0,
+    "maximum_clip_seconds": 12.0,
+    "require_explanation": true,
+    "exclude_source_by_duration": false,
+    "group_multiple_takes_per_garment": true,
+    "allow_cross_date_candidates": true,
+    "candidate_visual_roles": [
+      "开场吸引力镜头",
+      "正面全身",
+      "侧面或背面",
+      "面料与结构细节",
+      "活动展示",
+      "颜色或搭配对比"
+    ]
+  },
+  "render": {
+    "preview_height": 720,
+    "preserve_source_audio_when_available": true
+  },
+  "analysis": {
+    "external_upload_allowed": false,
+    "speech_to_text_provider": null,
+    "scene_detection_provider": null
+  }
+}

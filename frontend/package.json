@@ -1,0 +1,9 @@
+{
+  "name": "ai-video-editor-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Placeholder for the local AI video editing frontend",
+  "scripts": {
+    "test": "node --test"
+  }
+}
