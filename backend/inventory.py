@@ -1,4 +1,4 @@
-"""Build a read-only inventory for date-paired reference and source videos."""
+"""Build a read-only inventory for loosely grouped source videos."""
 
 from __future__ import annotations
 
@@ -16,31 +16,34 @@ def media_files(folder: Path) -> list[Path]:
     if not folder.is_dir():
         raise MediaProbeError(f"目录不存在：{folder}")
     return sorted(
-        (path for path in folder.iterdir() if path.suffix.lower() in SUPPORTED_EXTENSIONS),
-        key=lambda path: path.name.casefold(),
+        (path for path in folder.rglob("*") if path.is_file()
+         and not path.is_symlink() and path.suffix.lower() in SUPPORTED_EXTENSIONS),
+        key=lambda path: str(path.relative_to(folder)).casefold(),
     )
 
 
-def build_inventory(reference: Path, source_dir: Path, ffprobe_path: Path | str) -> dict:
+def build_inventory(reference: Path | None, source_dir: Path, ffprobe_path: Path | str) -> dict:
     sources = []
     errors = []
     for source in media_files(source_dir):
         try:
             sources.append(
-                {"file": source.name, "path": str(source.resolve()), **media_info_dict(source, ffprobe_path)}
+                {
+                    "file": source.name,
+                    "relative_path": source.relative_to(source_dir).as_posix(),
+                    "path": str(source.resolve()),
+                    **media_info_dict(source, ffprobe_path),
+                }
             )
         except MediaProbeError as exc:
-            errors.append({"file": source.name, "error": str(exc)})
+            errors.append({"file": source.relative_to(source_dir).as_posix(), "error": str(exc)})
 
     return {
-        "pairing_basis": "date_label_hint",
+        "pairing_basis": "directory_and_date_hint_only",
         "pairing_verified": False,
         "pairing_note": "同日期仅用于缩小候选范围；同款可能跨日期拍摄或补录，需画面核对。",
-        "reference": {
-            "file": reference.name,
-            "path": str(reference.resolve()),
-            **media_info_dict(reference, ffprobe_path),
-        },
+        "reference": ({"file": reference.name, "path": str(reference.resolve()),
+                       **media_info_dict(reference, ffprobe_path)} if reference else None),
         "source_count": len(sources),
         "short_source_count_under_30_seconds": sum(
             item["duration_seconds"] < 30 for item in sources
@@ -53,7 +56,7 @@ def build_inventory(reference: Path, source_dir: Path, ffprobe_path: Path | str)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成日期配对案例的只读媒体清单")
-    parser.add_argument("--reference", type=Path, required=True)
+    parser.add_argument("--reference", type=Path)
     parser.add_argument("--sources", type=Path, required=True)
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--output", type=Path)

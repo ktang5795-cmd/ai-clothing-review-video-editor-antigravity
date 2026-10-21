@@ -8,6 +8,7 @@ command string.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from dataclasses import asdict
 from fractions import Fraction
@@ -61,7 +62,10 @@ def probe_media(path: Path, ffprobe_path: Path | str = "ffprobe") -> MediaInfo:
             text=True,
             encoding="utf-8",
             errors="replace",
+            timeout=60,
         )
+    except subprocess.TimeoutExpired as exc:
+        raise MediaProbeError(f"ffprobe 读取超时：{source.name}") from exc
     except OSError as exc:
         raise MediaProbeError(f"无法启动 ffprobe：{exc}") from exc
 
@@ -80,6 +84,11 @@ def probe_media(path: Path, ffprobe_path: Path | str = "ffprobe") -> MediaInfo:
         duration = float(payload.get("format", {}).get("duration"))
     except (KeyError, StopIteration, TypeError, ValueError, json.JSONDecodeError) as exc:
         raise MediaProbeError("ffprobe 未返回完整的视频信息") from exc
+
+    if not math.isfinite(duration) or duration <= 0:
+        raise MediaProbeError(f"视频时长无效：{source.name}")
+    if not isinstance(video.get("width"), int) or not isinstance(video.get("height"), int):
+        raise MediaProbeError(f"视频分辨率无效：{source.name}")
 
     return MediaInfo(
         duration_seconds=duration,

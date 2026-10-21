@@ -56,7 +56,6 @@ class OpeningOverviewPlan:
     enabled: bool = True
     order_source: Literal["user", "model", "reference_style"] = "reference_style"
     garment_order: list[str] = field(default_factory=list)
-    decisions: list[EditDecision] = field(default_factory=list)
     target_total_seconds: tuple[float, float] = (7.0, 10.0)
     notes: str | None = None
 

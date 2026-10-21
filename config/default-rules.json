@@ -2,7 +2,7 @@
   "version": 1,
   "selection": {
     "minimum_clip_seconds": 1.0,
-    "maximum_clip_seconds": 12.0,
+    "maximum_clip_seconds": null,
     "require_explanation": true,
     "exclude_source_by_duration": false,
     "group_multiple_takes_per_garment": true,
@@ -37,7 +37,7 @@
   },
   "render": {
     "preview_height": 720,
-    "preserve_source_audio_when_available": true
+    "preserve_source_audio_when_available": false
   },
   "analysis": {
     "external_upload_allowed": false,
