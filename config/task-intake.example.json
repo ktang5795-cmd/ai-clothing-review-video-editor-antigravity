@@ -1,0 +1,30 @@
+{
+  "task_id": "2026-xx-xx_服装合集",
+  "source_root": "请在本机填写，不提交绝对路径",
+  "reference_root": "可选：历史成片或对应原素材的本机目录",
+  "episode": {
+    "category_groups": ["外套", "上衣", "套装"],
+    "body_order": [],
+    "overview_order": [],
+    "overview_order_source": "creator_or_model",
+    "baseline_required": false,
+    "notes": "当期总览优先款、必须保留动作、禁用画面"
+  },
+  "garments": [
+    {
+      "garment_id": "姜黄套装",
+      "category": "套装",
+      "garment_kind": "outfit_set",
+      "colors": ["姜黄", "棕色"],
+      "source_hints": ["IMG_1587.MOV"],
+      "required_components": ["upper", "lower"],
+      "required_topics": ["整体", "上装面料版型", "下装花纹与腰腹", "侧背", "精美收尾"],
+      "special_instructions": []
+    }
+  ],
+  "approval": {
+    "plan_confirmed": false,
+    "creator_preview_reviewed": false,
+    "final_render_authorized": false
+  }
+}

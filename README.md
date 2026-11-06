@@ -17,11 +17,15 @@
 - `docs/`：交接说明、架构与运行记录。
 - `tests/`：不依赖真实视频的自动化测试。
 
-## 当前环境状态
+## 换电脑后的第一个入口
 
-- Node.js：已检测到（v24.19.0）。
-- Python：Codex 内置 Python 可用；系统 `python` 命令仍是不可用的 Windows Store 占位符。
-- FFmpeg / FFprobe：项目本地分析缓存中已有 9.0.2，可通过 `config/runtime.local.json` 指定；系统 PATH 尚未配置。
+不要沿用本机写死的工具路径。克隆仓库后先复制 `config/runtime.example.json` 为被 Git 忽略的 `config/runtime.local.json`，填写 FFmpeg/FFprobe 路径，然后运行：
+
+```powershell
+python -m backend.doctor --config config/runtime.local.json
+```
+
+`ready: true` 表示基础 EDL 与渲染环境可用；可选视觉/转写库会单独列出，不会被误报为基础流程失败。之后填写 `config/task-intake.example.json` 的副本，按[换机检查清单](docs/new-computer-checklist.md)执行。仓库不记录任何一台电脑当前安装版本作为通用事实。
 
 项目不依赖把视频上传到外部服务。Git 仓库只保存代码、规则和脱敏分析文档，不提交原视频、音频、转写、缩略图或模型文件。
 
@@ -38,7 +42,7 @@
 
 ## 本地试剪
 
-用 `python -m backend.planning init` 从素材目录创建含清单的计划草稿，在 `decisions` 中人工填写选段，再用 `python -m backend.planning validate` 检查，最后用 `python -m backend.render` 生成静音预览。修改计划后加 `--force` 重渲染。完整命令和 JSON 字段示例见 [本地试剪流程](docs/preview-workflow.md)。素材目录可以混放多个日期和层级；清单保留相对路径以区分同名文件。
+用 `python -m backend.planning init` 从素材目录创建含清单的计划草稿，在 `decisions` 中人工填写选段，再用 `python -m backend.quality_gate` 统一检查时间码、总览半身/全身、单品或套装时长、上下装覆盖、阶段顺序、精美收尾与审片证据，最后用 `python -m backend.render` 生成静音预览。修改计划后加 `--force` 重渲染。完整命令和 JSON 字段示例见 [本地试剪流程](docs/preview-workflow.md)。素材目录可以混放多个日期和层级；清单默认只保存相对路径，避免把旧电脑绝对路径带到 Git。
 
 ## 放置素材
 

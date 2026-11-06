@@ -111,6 +111,26 @@ class PlanAuditTests(unittest.TestCase):
         self.assertNotIn("intro_not_full_body", codes)
         self.assertNotIn("intro_scale_unlabeled", codes)
 
+    def test_overview_requires_one_half_and_one_full_body_view(self) -> None:
+        half = item("set", 0, .6, "套装", "opening_overview")
+        half.shot_scale = "half_body"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("overview", "draft", [half]))}
+        self.assertIn("missing_overview_view", codes)
+
+        full = item("set", .6, 1.2, "套装", "opening_overview")
+        full.shot_scale = "full_body"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("overview", "draft", [half, full]))}
+        self.assertNotIn("missing_overview_view", codes)
+
+    def test_single_item_duration_and_beauty_ending_are_checked(self) -> None:
+        intro = item("top", 0, 5, "上衣", "garment_body")
+        intro.garment_kind = "single_item"
+        intro.editorial_stage = "intro"
+        intro.shot_scale = "full_body"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("single", "draft", [intro]))}
+        self.assertIn("single_item_too_short", codes)
+        self.assertIn("missing_beauty_ending", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

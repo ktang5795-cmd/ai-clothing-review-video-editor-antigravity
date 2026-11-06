@@ -2,6 +2,8 @@
 
 ## Complete-episode gate
 
+Run `python -m backend.quality_gate --scope episode` as the machine-checkable part of this gate. A passing report does not replace the human checks below.
+
 - Every raw file is catalogued; short retakes remain candidates.
 - Garments are grouped by category, with no unexplained interleaving.
 - Opening overview contains half-body and full-body views for every included garment.

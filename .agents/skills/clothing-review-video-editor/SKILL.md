@@ -9,9 +9,10 @@ Create an explainable silent edit from raw footage so the creator can record voi
 
 ## Before selecting clips
 
-1. Read `config/creator-editorial-profile.json` and the newest entries linked from `docs/feedback/README.md`. If the task uses historical references, also read the relevant file under `docs/analysis/`.
-2. Inventory every raw file, including short retakes. Group by garment, category, component, color, and take. Capture date and filename are clues, not edit order.
-3. Keep reference videos and raw footage read-only. Never render from a published reference video or commit user media.
+1. On a new computer, run `python -m backend.doctor` first and follow `docs/new-computer-checklist.md`. Read `config/creator-editorial-profile.json` and the newest entries linked from `docs/feedback/README.md`. If the task uses historical references, also read the relevant file under `docs/analysis/`.
+2. Copy and fill `config/task-intake.example.json` for the local task. Explicit creator instructions and garment/category/component mapping take priority over filename guesses.
+3. Inventory every raw file, including short retakes. Group by garment, category, component, color, and take. Capture date and filename are clues, not edit order.
+4. Keep reference videos and raw footage read-only. Never render from a published reference video or commit user media.
 
 ## Build the plan
 
@@ -24,7 +25,7 @@ Create an explainable silent edit from raw footage so the creator can record voi
 
 ## Review before delivery
 
-- Run plan validation, `backend.plan_audit`, and the evidence review. Fix stage backtracking, short outfit sets, and missing component coverage before treating the plan as ready.
+- Run `backend.quality_gate` with the source directory and review ledger. Fix blocking structure, duration, component, ending, and evidence findings before treating the plan as ready.
 - Give the first and last beauty sections the strictest visual review. The opening creates purchase interest, the ending reinforces it after the explanation; necessary semantic cuts in the middle are less damaging but still need coherent action boundaries.
 - Inspect selected clips in normal-speed continuous playback. For ordinary frontal footage, off-camera glances are not allowed; sampling is only a candidate screen. Check expression, exposure, preparation actions, and both sides of every cut.
 - Render a silent preview from raw footage, decode-check it, then have the creator mentally rehearse the real voiceover. Duration is accepted only after the intended topics fit naturally.

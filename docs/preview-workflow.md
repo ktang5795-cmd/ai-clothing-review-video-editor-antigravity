@@ -40,7 +40,7 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
 
 ```powershell
 & $py -m backend.planning validate --sources $sources --plan 'outputs\计划.json' --ffprobe $ffprobe
-& $py -m backend.plan_audit --plan 'outputs\计划.json' --reference-has-baseline
+& $py -m backend.quality_gate --plan 'outputs\计划.json' --scope episode --sources $sources --ffprobe $ffprobe --review 'outputs\审片记录.json' --reference-has-baseline
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe
 # 总览反复调整时可先只渲染开头，确认姿态和节奏后再重渲染整片：
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\开头校验.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --section title --section opening_overview
@@ -50,6 +50,6 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
 
 预览默认 720 高、30 fps、H.264、静音；用 `--height 1080` 可生成更高分辨率的 MP4。片段统一尺寸并保留画面比例，必要时加边。计划必须先有选段；目前不会自行从 8 套原始素材判断每件衣服、补拍用途或口播对应动作。原始文件只读，输出和缓存留在本地 `outputs/`，不会提交到 GitHub。
 
-裤子合集试剪请在渲染前对照成片检查：开头总览独立顺序、身材基线素材是否齐全、每件衣服的站姿/腰腹/侧背/活动/真实缺点、动作是否在完整循环后切走。`plan_audit` 只标记结构性疑点，不能代替逐段观看；若已有参考总览顺序，可用 `--reference-overview-order '["衣服A","衣服B"]'` 传入。没有可用基线原片时保留警告，不要用已发布成片的带字幕画面冒充新素材。静音审片稿不是风格复刻的最终效果。
+裤子合集试剪请在渲染前对照成片检查：开头总览独立顺序、身材基线素材是否齐全、每件衣服的站姿/腰腹/侧背/活动/真实缺点、动作是否在完整循环后切走。`quality_gate` 会合并结构与审片证据，但不能代替逐段观看；若已有参考总览顺序，可用 `--reference-overview-order '["衣服A","衣服B"]'` 传入。没有可用基线原片时保留警告，不要用已发布成片的带字幕画面冒充新素材。静音审片稿不是风格复刻的最终效果。
 
 快切总览尤其要检查**每一段的首帧、中帧、末帧和两个相邻切口**：如果参考成片是正面完整展示，就不能仅因衣服识别正确而选侧身、掀上衣、走回机位或长时间静止的画面。先对开头做高密度抽帧并在正常速度下播放，再批准整片渲染。编码帧率正常也不代表观感顺畅。

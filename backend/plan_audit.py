@@ -33,12 +33,27 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
         note("missing_title", "缺少主题引入镜头；请对照参考成片开头。")
     if not overview:
         note("missing_overview", "缺少独立的穿搭总览。")
+    overview_groups: dict[str, list] = defaultdict(list)
     for item in overview:
+        if item.garment_id:
+            overview_groups[item.garment_id].append(item)
         duration = (item.end_time - item.start_time) / item.playback_rate
         if duration > overview_clip_review_seconds + 0.001:
             note("slow_overview_clip", f"{item.garment_id or item.source_file} 总览片段持续 {duration:.2f}s；对照参考成片检查是否拖慢快切节奏。")
         if duration < 0.5:
             note("flash_overview_clip", f"{item.garment_id or item.source_file} 总览片段仅 {duration:.2f}s；检查能否看清裤型。")
+    for garment, items in overview_groups.items():
+        scales = Counter(item.shot_scale for item in items)
+        for scale, label in (("half_body", "半身"), ("full_body", "全身")):
+            if scales[scale] != 1:
+                note("missing_overview_view",
+                     f"{garment} 总览应恰好有一段{label}约 0.6s；当前标记 {scales[scale]} 段。")
+            else:
+                selected = next(item for item in items if item.shot_scale == scale)
+                seconds = (selected.end_time - selected.start_time) / selected.playback_rate
+                if abs(seconds - 0.6) > 1 / 30 + 0.001:
+                    note("overview_view_duration",
+                         f"{garment} 的{label}总览为 {seconds:.2f}s；创作者要求每段 0.6s（30fps 为 18 帧）。")
     if reference_has_baseline and not baseline:
         note("missing_baseline", "参考成片有身材/腿型基线，但本计划没有；应补原素材或明确跳过，不能用其他镜头冒充。")
     if reference_overview_order is not None:
@@ -102,6 +117,21 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                 labels = {"upper": "上装", "lower": "下装"}
                 note("outfit_set_component_missing",
                      f"{garment} 缺少可配口播的{'、'.join(labels[x] for x in sorted(missing))}讲解画面。")
+        elif kinds == {"single_item"}:
+            duration = sum((item.end_time - item.start_time) / item.playback_rate
+                           for item in items)
+            if duration < 60:
+                note("single_item_too_short",
+                     f"{garment} 正文仅 {duration:.1f}s；普通单品目标 60–120s，不能因素材乱就压缩口播空间。")
+            elif duration > 120:
+                note("single_item_over_target",
+                     f"{garment} 正文约 {duration:.1f}s，超过普通单品 60–120s 目标；确认确有信息量且无重复填充。")
+
+        if not any(item.editorial_stage == "beauty_ending" for item in items):
+            note("missing_beauty_ending", f"{garment} 缺少讲解后的精美摆拍收尾。")
+    for garment in groups:
+        if garment not in overview_groups:
+            note("garment_missing_from_overview", f"{garment} 有正文，但总览没有对应镜头。")
 
     sequence = [item.garment_id for item in body]
     seen: set[str | None] = set()

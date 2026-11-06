@@ -2,7 +2,7 @@
   "version": 3,
   "recorded_date": "2026-11-06",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
-  "implementation_status": "编辑规范已记录；讲解阶段顺序、套装时长、上下装覆盖及单件开头连续全身镜头已接入 plan_audit，画面语义和逐帧眼神仍需人工审片",
+  "implementation_status": "编辑规范已记录；总览半身与全身、讲解阶段顺序、单品与套装时长、套装上下装覆盖、单件开头连续全身镜头及精美收尾已接入统一 quality_gate，画面语义和逐帧眼神仍需人工审片",
   "opening": {
     "title_max_seconds": 5,
     "overview_views_per_garment": [
