@@ -89,6 +89,28 @@ class PlanAuditTests(unittest.TestCase):
         self.assertNotIn("outfit_set_too_short", codes)
         self.assertNotIn("outfit_set_component_missing", codes)
 
+    def test_flags_near_far_near_multi_clip_intro(self) -> None:
+        decisions = [item("set", 0, 2, "套装", "garment_body"),
+                     item("set", 2, 4, "套装", "garment_body"),
+                     item("set", 4, 6, "套装", "garment_body")]
+        for decision, scale in zip(decisions, ("half_body", "full_body", "half_body")):
+            decision.editorial_stage = "intro"
+            decision.shot_scale = scale
+        codes = {row["code"] for row in audit_plan(EditDecisionList("intro", "draft", decisions))}
+        self.assertIn("fragmented_garment_intro", codes)
+
+    def test_single_full_body_intro_passes_bookend_gate(self) -> None:
+        intro = item("set", 0, 5, "套装", "garment_body")
+        intro.editorial_stage = "intro"
+        intro.shot_scale = "full_body"
+        detail = item("set", 5, 10, "套装", "garment_body")
+        detail.editorial_stage = "appearance_material"
+        detail.shot_scale = "detail"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("intro", "draft", [intro, detail]))}
+        self.assertNotIn("fragmented_garment_intro", codes)
+        self.assertNotIn("intro_not_full_body", codes)
+        self.assertNotIn("intro_scale_unlabeled", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

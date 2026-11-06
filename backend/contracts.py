@@ -48,6 +48,8 @@ class EditDecision:
     product_component: Literal["upper", "lower", "both"] | None = None
     take_id: str | None = None
     visual_role: str | None = None
+    # Framing is explicit so the per-garment hook can be checked separately from details.
+    shot_scale: Literal["full_body", "half_body", "detail", "mixed_continuous"] | None = None
     # Manually assigned narrative stage; a plan audit can check ordering, not visual truth.
     editorial_stage: Literal["intro", "appearance_material", "fit_function", "side_back", "beauty_ending"] | None = None
     suggested_voiceover_cue: str | None = None

@@ -61,6 +61,18 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
     stage_rank = {"intro": 0, "appearance_material": 1, "fit_function": 2,
                   "side_back": 3, "beauty_ending": 4}
     for garment, items in groups.items():
+        intro = [item for item in items if item.editorial_stage == "intro"]
+        if not intro:
+            note("missing_garment_intro", f"{garment} 缺少正文开头的整体精华镜头。")
+        elif len(intro) > 1:
+            note("fragmented_garment_intro",
+                 f"{garment} 的正文开头由 {len(intro)} 段组成；开头应只用一个连续全身精华片段，避免近远近切换。")
+        elif intro[0].shot_scale is None:
+            note("intro_scale_unlabeled", f"{garment} 的单段开头未标记 shot_scale，无法确认是否为整体全身展示。")
+        elif intro[0].shot_scale != "full_body":
+            note("intro_not_full_body",
+                 f"{garment} 的正文开头标记为 {intro[0].shot_scale}；开头应先用一个连续全身精华片段建立整体。")
+
         ranked = [(item, stage_rank[item.editorial_stage]) for item in items
                   if item.editorial_stage in stage_rank]
         for (previous_item, previous_rank), (item, rank) in zip(ranked, ranked[1:]):
