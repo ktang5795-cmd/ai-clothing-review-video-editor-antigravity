@@ -1,0 +1,572 @@
+{
+  "task_id": "素材4_姜黄套装_重剪_v4",
+  "status": "draft",
+  "decisions": [
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 100.5,
+      "end_time": 103.2,
+      "reason": "正面半身建立姜黄开衫和花裙组合；切走末尾低头",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "intro",
+      "editorial_stage": "intro",
+      "suggested_voiceover_cue": "正面半身建立姜黄开衫和花裙组合；切走末尾低头",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "正面半身建立姜黄开衫和花裙组合；切走末尾低头",
+        "selection": [
+          "IMG_1587.MOV",
+          100.5,
+          103.2,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-01"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 12.0,
+      "end_time": 14.5,
+      "reason": "正面全身建立衣长、裙长和整体比例",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "intro",
+      "editorial_stage": "intro",
+      "suggested_voiceover_cue": "正面全身建立衣长、裙长和整体比例",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "正面全身建立衣长、裙长和整体比例",
+        "selection": [
+          "IMG_1587.MOV",
+          12.0,
+          14.5,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-02"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 44.0,
+      "end_time": 46.5,
+      "reason": "中景补足上衣整体外观，随后自然进入近景细节",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "intro",
+      "editorial_stage": "intro",
+      "suggested_voiceover_cue": "中景补足上衣整体外观，随后自然进入近景细节",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "中景补足上衣整体外观，随后自然进入近景细节",
+        "selection": [
+          "IMG_1587.MOV",
+          44.0,
+          46.5,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-03"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 46.5,
+      "end_time": 61.4,
+      "reason": "集中展示领口花边、针织、花形纽扣；避开低头看纽扣段",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "集中展示领口花边、针织、花形纽扣；避开低头看纽扣段",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "集中展示领口花边、针织、花形纽扣；避开低头看纽扣段",
+        "selection": [
+          "IMG_1587.MOV",
+          46.5,
+          61.4,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-04"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 64.1,
+      "end_time": 66.7,
+      "reason": "接续纽扣与针织表面，转为中景",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "接续纽扣与针织表面，转为中景",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "接续纽扣与针织表面，转为中景",
+        "selection": [
+          "IMG_1587.MOV",
+          64.1,
+          66.7,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-05"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 67.2,
+      "end_time": 69.3,
+      "reason": "下摆花边与长度；在掀衣露腹之前切走",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "下摆花边与长度；在掀衣露腹之前切走",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "下摆花边与长度；在掀衣露腹之前切走",
+        "selection": [
+          "IMG_1587.MOV",
+          67.2,
+          69.3,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-06"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 74.0,
+      "end_time": 78.5,
+      "reason": "袖口花边与袖型；掀衣过程已剔除",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "袖口花边与袖型；掀衣过程已剔除",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "袖口花边与袖型；掀衣过程已剔除",
+        "selection": [
+          "IMG_1587.MOV",
+          74.0,
+          78.5,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-07"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 159.2,
+      "end_time": 160.4,
+      "reason": "半裙花纹近景第一段，避开低头整理",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "半裙花纹近景第一段，避开低头整理",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "半裙花纹近景第一段，避开低头整理",
+        "selection": [
+          "IMG_1587.MOV",
+          159.2,
+          160.4,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-08"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 162.2,
+      "end_time": 164.0,
+      "reason": "半裙面料与花纹近景第二段；在布料离开画面前结束",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "appearance_material",
+      "editorial_stage": "appearance_material",
+      "suggested_voiceover_cue": "半裙面料与花纹近景第二段；在布料离开画面前结束",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "半裙面料与花纹近景第二段；在布料离开画面前结束",
+        "selection": [
+          "IMG_1587.MOV",
+          162.2,
+          164.0,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-09"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 106.5,
+      "end_time": 108.1,
+      "reason": "正面上身余量与袖幅，不插纯摆拍",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "fit_function",
+      "editorial_stage": "fit_function",
+      "suggested_voiceover_cue": "正面上身余量与袖幅，不插纯摆拍",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "正面上身余量与袖幅，不插纯摆拍",
+        "selection": [
+          "IMG_1587.MOV",
+          106.5,
+          108.1,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-10"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 111.2,
+      "end_time": 113.0,
+      "reason": "正面衣身与下摆穿着效果",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "fit_function",
+      "editorial_stage": "fit_function",
+      "suggested_voiceover_cue": "正面衣身与下摆穿着效果",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "正面衣身与下摆穿着效果",
+        "selection": [
+          "IMG_1587.MOV",
+          111.2,
+          113.0,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-11"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 120.0,
+      "end_time": 126.9,
+      "reason": "侧身观察腰腹和衣摆轮廓；不声称有完整呼吸测试",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "fit_function",
+      "editorial_stage": "fit_function",
+      "suggested_voiceover_cue": "侧身观察腰腹和衣摆轮廓；不声称有完整呼吸测试",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "侧身观察腰腹和衣摆轮廓；不声称有完整呼吸测试",
+        "selection": [
+          "IMG_1587.MOV",
+          120.0,
+          126.9,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-12"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 143.0,
+      "end_time": 152.8,
+      "reason": "全身侧面转背面再回正，展示衣长和裙摆",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "side_back",
+      "editorial_stage": "side_back",
+      "suggested_voiceover_cue": "全身侧面转背面再回正，展示衣长和裙摆",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "全身侧面转背面再回正，展示衣长和裙摆",
+        "selection": [
+          "IMG_1587.MOV",
+          143.0,
+          152.8,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-13"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 7.5,
+      "end_time": 9.5,
+      "reason": "无讲解动作的半身精美定姿",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "beauty_ending",
+      "editorial_stage": "beauty_ending",
+      "suggested_voiceover_cue": "无讲解动作的半身精美定姿",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "无讲解动作的半身精美定姿",
+        "selection": [
+          "IMG_1587.MOV",
+          7.5,
+          9.5,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-14"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    },
+    {
+      "source_id": "IMG_1587",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 16.0,
+      "end_time": 19.4,
+      "reason": "无讲解动作的全身精美定姿收尾",
+      "confidence": 0.65,
+      "transition": {
+        "type": "cut"
+      },
+      "subtitle": null,
+      "audio_action": {
+        "type": "mute"
+      },
+      "garment_id": "姜黄开衫与花裙套装",
+      "take_id": null,
+      "visual_role": "beauty_ending",
+      "editorial_stage": "beauty_ending",
+      "suggested_voiceover_cue": "无讲解动作的全身精美定姿收尾",
+      "timeline_section": "garment_body",
+      "display_order": null,
+      "playback_rate": 1.0,
+      "review_evidence": {
+        "status": "sampled",
+        "observation": "无讲解动作的全身精美定姿收尾",
+        "selection": [
+          "IMG_1587.MOV",
+          16.0,
+          19.4,
+          1.0
+        ],
+        "event_ids": [
+          "yellow-v4-15"
+        ],
+        "method": "原片0.5秒抽样及旧版问题区间复核；尚未达到逐帧零偏眼验收"
+      }
+    }
+  ],
+  "opening_overview": {
+    "enabled": false,
+    "order_source": "reference_style",
+    "garment_order": [],
+    "target_total_seconds": [
+      7.0,
+      10.0
+    ],
+    "notes": null
+  },
+  "version": 4
+}

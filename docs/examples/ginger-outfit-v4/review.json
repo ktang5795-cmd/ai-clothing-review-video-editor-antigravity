@@ -1,0 +1,166 @@
+{
+  "events": [
+    {
+      "id": "yellow-v4-01",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 100.5,
+      "end_time": 103.2,
+      "reason": "正面半身建立姜黄开衫和花裙组合；切走末尾低头"
+    },
+    {
+      "id": "yellow-v4-02",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 12.0,
+      "end_time": 14.5,
+      "reason": "正面全身建立衣长、裙长和整体比例"
+    },
+    {
+      "id": "yellow-v4-03",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 44.0,
+      "end_time": 46.5,
+      "reason": "中景补足上衣整体外观，随后自然进入近景细节"
+    },
+    {
+      "id": "yellow-v4-04",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 46.5,
+      "end_time": 61.4,
+      "reason": "集中展示领口花边、针织、花形纽扣；避开低头看纽扣段"
+    },
+    {
+      "id": "yellow-v4-05",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 64.1,
+      "end_time": 66.7,
+      "reason": "接续纽扣与针织表面，转为中景"
+    },
+    {
+      "id": "yellow-v4-06",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 67.2,
+      "end_time": 69.3,
+      "reason": "下摆花边与长度；在掀衣露腹之前切走"
+    },
+    {
+      "id": "yellow-v4-07",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 74.0,
+      "end_time": 78.5,
+      "reason": "袖口花边与袖型；掀衣过程已剔除"
+    },
+    {
+      "id": "yellow-v4-08",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 159.2,
+      "end_time": 160.4,
+      "reason": "半裙花纹近景第一段，避开低头整理"
+    },
+    {
+      "id": "yellow-v4-09",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 162.2,
+      "end_time": 164.0,
+      "reason": "半裙面料与花纹近景第二段；在布料离开画面前结束"
+    },
+    {
+      "id": "yellow-v4-10",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 106.5,
+      "end_time": 108.1,
+      "reason": "正面上身余量与袖幅，不插纯摆拍"
+    },
+    {
+      "id": "yellow-v4-11",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 111.2,
+      "end_time": 113.0,
+      "reason": "正面衣身与下摆穿着效果"
+    },
+    {
+      "id": "yellow-v4-12",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 120.0,
+      "end_time": 126.9,
+      "reason": "侧身观察腰腹和衣摆轮廓；不声称有完整呼吸测试"
+    },
+    {
+      "id": "yellow-v4-13",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 143.0,
+      "end_time": 152.8,
+      "reason": "全身侧面转背面再回正，展示衣长和裙摆"
+    },
+    {
+      "id": "yellow-v4-14",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 7.5,
+      "end_time": 9.5,
+      "reason": "无讲解动作的半身精美定姿"
+    },
+    {
+      "id": "yellow-v4-15",
+      "source_file": "IMG_1587.MOV",
+      "start_time": 16.0,
+      "end_time": 19.4,
+      "reason": "无讲解动作的全身精美定姿收尾"
+    }
+  ],
+  "rejected_ranges": [
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 26.5,
+      "end_time": 41.0,
+      "reason": "v3正面片段被创作者指出偏眼与摆拍误标，整段撤回"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 61.5,
+      "end_time": 64.0,
+      "reason": "低头查看纽扣，打断正面看镜头要求"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 69.4,
+      "end_time": 74.0,
+      "reason": "掀衣及露腹风险，后续才回到袖口展示"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 81.8,
+      "end_time": 90.0,
+      "reason": "看镜子及整理头发"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 108.2,
+      "end_time": 111.1,
+      "reason": "正面讲解中低头看衣服，暂不放行"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 127.6,
+      "end_time": 133.0,
+      "reason": "掀衣腰腹演示可见内衣"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 137.4,
+      "end_time": 142.9,
+      "reason": "拨发及后退准备"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 160.5,
+      "end_time": 162.1,
+      "reason": "面料近景中低头检查，暂不放行"
+    },
+    {
+      "source_file": "IMG_1587.MOV",
+      "start_time": 168.8,
+      "end_time": 179.0,
+      "reason": "掀衣拉裙腰可见内衣"
+    }
+  ],
+  "review_status": "抽帧复核；待原速连续播放、逐帧偏眼与切口验收"
+}
