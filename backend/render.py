@@ -3,17 +3,36 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import tempfile
 from pathlib import Path
 
 from backend.media_probe import MediaProbeError, probe_media
-from backend.planning import PlanError, load_plan, ordered_decisions, resolve_source, validate_plan
+from backend.planning import SECTION_ORDER, PlanError, load_plan, ordered_decisions, resolve_source, validate_plan
+from backend.editorial_review import review_findings
 
 
 class RenderError(RuntimeError):
     """A user-facing FFmpeg failure."""
+
+
+def select_render_decisions(plan, sections: set[str] | None):
+    if sections is not None and not sections.issubset(SECTION_ORDER):
+        raise RenderError("未知的剪辑章节")
+    selected = [item for item in ordered_decisions(plan)
+                if sections is None or item.timeline_section in sections]
+    if not selected:
+        raise RenderError("所选章节没有片段")
+    return selected
+
+
+def video_filter_chain(width: int, height: int, playback_rate: float) -> str:
+    """Normalize source timestamps before applying a per-decision speed change."""
+    return (f"setpts=(PTS-STARTPTS)/{playback_rate:.6f},"
+            f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
+            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p")
 
 
 def _run(command: list[str], stage: str) -> None:
@@ -28,11 +47,26 @@ def _run(command: list[str], stage: str) -> None:
 
 def render_plan(plan_path: Path, source_root: Path, output: Path,
                 ffmpeg: str | Path = "ffmpeg", ffprobe: str | Path = "ffprobe",
-                height: int = 720, force: bool = False) -> Path:
+                height: int = 720, force: bool = False,
+                sections: set[str] | None = None, review_path: Path | None = None) -> Path:
     if height < 144 or height > 2160 or height % 2:
         raise RenderError("输出高度必须是 144–2160 之间的偶数")
     plan = load_plan(plan_path)
     validate_plan(plan, source_root, ffprobe)
+    selected = select_render_decisions(plan, sections)
+    if plan.status != 'draft' and review_path is None:
+        raise RenderError('已批准计划必须提供 --review 动作与弃选记录')
+    if review_path is not None:
+        try:
+            ledger = json.loads(review_path.read_text(encoding='utf-8'))
+            if not isinstance(ledger, dict):
+                raise ValueError('审片记录必须是对象')
+            findings = review_findings(plan, ledger)
+        except (OSError, ValueError) as exc:
+            raise RenderError(f'无法读取审片记录：{exc}') from exc
+        blockers = [f for f in findings if f['code'] != 'playback_pending' or plan.status != 'draft']
+        if blockers:
+            raise RenderError('审片未通过：' + '；'.join(f['message'] for f in blockers[:8]))
     source_root = source_root.resolve()
     output = output.resolve()
     if output.is_relative_to(source_root) or output == plan_path.resolve():
@@ -45,18 +79,18 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
     width = height * 9 // 16
     if width % 2:
         width += 1
-    filter_chain = (f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
-                    f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p")
     with tempfile.TemporaryDirectory(prefix="edit-preview-", dir=output.parent) as directory:
         scratch = Path(directory)
         segments = []
-        for number, decision in enumerate(ordered_decisions(plan), 1):
+        for number, decision in enumerate(selected, 1):
             source = resolve_source(source_root, decision.source_file)
             segment = scratch / f"segment-{number:04d}.mp4"
             _run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y",
-                  "-ss", f"{decision.start_time:.3f}", "-i", str(source),
+                  "-ss", f"{decision.start_time:.3f}",
                   "-t", f"{decision.end_time - decision.start_time:.3f}",
-                  "-map", "0:v:0", "-an", "-vf", filter_chain,
+                  "-i", str(source),
+                  "-map", "0:v:0", "-an", "-vf",
+                  video_filter_chain(width, height, decision.playback_rate),
                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                   "-f", "mp4", str(segment)], f"第 {number} 段编码")
             segments.append(segment)
@@ -86,10 +120,14 @@ def main() -> int:
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--force", action="store_true", help="用修改后的计划替换已有预览")
+    parser.add_argument('--review', type=Path, help='动作与弃选记录；批准计划必需，草稿可仅通过抽帧检查')
+    parser.add_argument("--section", action="append", choices=SECTION_ORDER,
+                        help="只渲染指定章节，可重复使用；便于先检查开头总览")
     args = parser.parse_args()
     try:
         result = render_plan(args.plan, args.sources, args.output, args.ffmpeg,
-                             args.ffprobe, args.height, args.force)
+                             args.ffprobe, args.height, args.force,
+                             set(args.section) if args.section else None, args.review)
     except (PlanError, RenderError) as exc:
         parser.error(str(exc))
     print(f"预览已生成：{result}")

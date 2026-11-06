@@ -1,0 +1,113 @@
+"""Non-blocking quality checks for a voiceover-ready clothing review EDL.
+
+These checks surface omissions for human review. They do not pretend to judge
+whether a pose looks good or whether a physical action is cut at its boundary.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from backend.contracts import EditDecisionList
+from backend.planning import load_plan, ordered_decisions
+
+
+def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | None = None,
+               reference_has_baseline: bool = False,
+               long_clip_review_seconds: float = 20.0,
+               overview_clip_review_seconds: float = 1.2) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+
+    def note(code: str, message: str) -> None:
+        findings.append({"code": code, "message": message})
+
+    ordered = ordered_decisions(plan)
+    title = [item for item in ordered if item.timeline_section == "title"]
+    overview = [item for item in ordered if item.timeline_section == "opening_overview"]
+    baseline = [item for item in ordered if item.timeline_section == "baseline"]
+    body = [item for item in ordered if item.timeline_section == "garment_body"]
+    if not title:
+        note("missing_title", "缺少主题引入镜头；请对照参考成片开头。")
+    if not overview:
+        note("missing_overview", "缺少独立的穿搭总览。")
+    for item in overview:
+        duration = (item.end_time - item.start_time) / item.playback_rate
+        if duration > overview_clip_review_seconds + 0.001:
+            note("slow_overview_clip", f"{item.garment_id or item.source_file} 总览片段持续 {duration:.2f}s；对照参考成片检查是否拖慢快切节奏。")
+        if duration < 0.5:
+            note("flash_overview_clip", f"{item.garment_id or item.source_file} 总览片段仅 {duration:.2f}s；检查能否看清裤型。")
+    if reference_has_baseline and not baseline:
+        note("missing_baseline", "参考成片有身材/腿型基线，但本计划没有；应补原素材或明确跳过，不能用其他镜头冒充。")
+    if reference_overview_order is not None:
+        actual = [item.garment_id for item in overview]
+        if actual != reference_overview_order:
+            note("overview_order_mismatch", f"总览顺序与参考成片不一致：{actual}")
+
+    groups: dict[str, list] = defaultdict(list)
+    for item in body:
+        if not item.garment_id:
+            note("missing_garment_id", f"正文片段 {item.source_file} {item.start_time:g}s 缺少衣服标识。")
+        else:
+            groups[item.garment_id].append(item)
+        if not item.visual_role or not item.suggested_voiceover_cue:
+            note("missing_story_beat", f"正文片段 {item.source_file} {item.start_time:g}s 缺少画面职责或对应口播提示。")
+        effective_seconds = (item.end_time - item.start_time) / item.playback_rate
+        if effective_seconds > long_clip_review_seconds:
+            note("long_clip_review", f"{item.garment_id or item.source_file} 的 {item.start_time:g}–{item.end_time:g}s 输出约 {effective_seconds:.1f}s，需逐秒检查静止、重复动作和切点。")
+
+    stage_rank = {"intro": 0, "appearance_material": 1, "fit_function": 2,
+                  "side_back": 3, "beauty_ending": 4}
+    for garment, items in groups.items():
+        ranked = [(item, stage_rank[item.editorial_stage]) for item in items
+                  if item.editorial_stage in stage_rank]
+        for (previous_item, previous_rank), (item, rank) in zip(ranked, ranked[1:]):
+            if rank < previous_rank:
+                note("editorial_stage_backtrack",
+                     f"{garment} 从 {previous_item.editorial_stage} 返回 {item.editorial_stage}；检查讲解主题是否倒退或摆拍后又讲解。")
+
+    sequence = [item.garment_id for item in body]
+    seen: set[str | None] = set()
+    previous = None
+    for garment in sequence:
+        if garment != previous:
+            if garment in seen:
+                note("interleaved_garments", f"正文中的 {garment} 被其他衣服打断。")
+                break
+            seen.add(garment)
+            previous = garment
+    if len(groups) >= 3 and len(set(len(items) for items in groups.values())) == 1:
+        count = len(next(iter(groups.values())))
+        if count >= 3:
+            note("uniform_clip_template", f"每件衣服恰好都选了 {count} 段；请确认不是按固定段数机械剪辑。")
+    roles = Counter(item.visual_role for item in body)
+    if roles.get("全身总结", 0) >= max(3, len(groups) // 2):
+        note("generic_summary_fillers", "多件衣服用泛泛的全身站姿结尾；逐条核对是否对应尺码、裤长或真实优缺点。")
+    return findings
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="对静音剪辑计划做非阻断质量复盘")
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--reference-overview-order", help="JSON 数组，按参考成片总览顺序填写 garment_id")
+    parser.add_argument("--reference-has-baseline", action="store_true")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    order = json.loads(args.reference_overview_order) if args.reference_overview_order else None
+    if order is not None and (not isinstance(order, list) or not all(isinstance(x, str) for x in order)):
+        parser.error("--reference-overview-order 必须是字符串 JSON 数组")
+    findings = audit_plan(load_plan(args.plan), reference_overview_order=order,
+                          reference_has_baseline=args.reference_has_baseline)
+    payload = {"plan": str(args.plan), "finding_count": len(findings), "findings": findings}
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

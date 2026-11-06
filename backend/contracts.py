@@ -44,9 +44,15 @@ class EditDecision:
     garment_id: str | None = None
     take_id: str | None = None
     visual_role: str | None = None
+    # Manually assigned narrative stage; a plan audit can check ordering, not visual truth.
+    editorial_stage: Literal["intro", "appearance_material", "fit_function", "side_back", "beauty_ending"] | None = None
     suggested_voiceover_cue: str | None = None
-    timeline_section: Literal["title", "opening_overview", "garment_body", "ending"] = "garment_body"
+    timeline_section: Literal["title", "opening_overview", "baseline", "garment_body", "ending"] = "garment_body"
     display_order: int | None = None
+    # 1.0 = source speed; >1.0 compresses an action without discarding its result.
+    playback_rate: float = 1.0
+    # Exact [file, start, end, speed] binds observations to this selection.
+    review_evidence: dict | None = None
 
 
 @dataclass

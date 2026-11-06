@@ -34,6 +34,26 @@ class PlanningTests(unittest.TestCase):
         self.assertEqual([d.reason for d in ordered_decisions(plan)],
                          ["总览 A", "总览 B", "正文 A"])
 
+    def test_rejects_invalid_playback_rate(self) -> None:
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            root = Path(directory)
+            (root / "source.mov").touch()
+            for rate in (0, 9, float("nan")):
+                decision = EditDecision("s1", "source.mov", 0, 2, "动作展示", .8,
+                                        playback_rate=rate)
+                with self.subTest(rate=rate), self.assertRaises(PlanError):
+                    validate_plan(EditDecisionList("test", "draft", [decision]), root, "ffprobe")
+
+    def test_baseline_stays_between_overview_and_body(self) -> None:
+        items = [
+            EditDecision("s1", "a.mov", 0, 2, "正文", .7),
+            EditDecision("s2", "b.mov", 0, 2, "身材基线", .7, timeline_section="baseline"),
+            EditDecision("s3", "c.mov", 0, 1, "总览", .8, timeline_section="opening_overview"),
+        ]
+        plan = EditDecisionList("test", "draft", items)
+        self.assertEqual([d.reason for d in ordered_decisions(plan)],
+                         ["总览", "身材基线", "正文"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,8 @@ class PlanError(ValueError):
     """A plan problem that can be shown to the editor."""
 
 
-SECTION_ORDER = {"title": 0, "opening_overview": 1, "garment_body": 2, "ending": 3}
+SECTION_ORDER = {"title": 0, "opening_overview": 1, "baseline": 2,
+                 "garment_body": 3, "ending": 4}
 
 
 def resolve_source(root: Path, relative_name: str) -> Path:
@@ -76,12 +77,14 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
         if not isinstance(item.reason, str) or not item.reason.strip():
             raise PlanError(f"第 {number} 段缺少选择原因")
         if not all(isinstance(value, (int, float)) and math.isfinite(value)
-                   for value in (item.start_time, item.end_time, item.confidence)):
+                   for value in (item.start_time, item.end_time, item.confidence, item.playback_rate)):
             raise PlanError(f"第 {number} 段时间码或置信度无效")
         if item.start_time < 0 or item.end_time <= item.start_time:
             raise PlanError(f"第 {number} 段时间范围无效")
         if not 0 <= item.confidence <= 1:
             raise PlanError(f"第 {number} 段置信度必须在 0–1 之间")
+        if not 0.25 <= item.playback_rate <= 8:
+            raise PlanError(f"第 {number} 段播放速度须在 0.25–8 倍之间")
         if item.transition is not None and (not isinstance(item.transition, dict) or
                                             item.transition.get("type", "cut") != "cut"):
             raise PlanError(f"第 {number} 段暂只支持硬切转场")

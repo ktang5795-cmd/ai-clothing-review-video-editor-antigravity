@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "recorded_date": "2026-11-06",
+  "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
+  "implementation_status": "编辑规范已记录；现有 task4_v2 脚本未读取本文件，尚未接入自动约束检查",
+  "opening": {
+    "title_max_seconds": 5,
+    "overview_views_per_garment": [
+      "half_body",
+      "full_body"
+    ],
+    "overview_seconds_per_view": 0.6,
+    "overview_frames_per_view_at_30fps": 18,
+    "overview_seconds_per_garment": 1.2,
+    "overview_total_policy": "1.2 × 本次总览展示款数，不固定衣服数量，不套用7至10秒总上限",
+    "baseline_max_seconds": 7.3,
+    "baseline_policy": "身材维度独立于服装总览；有适用素材才选，不为凑结构生成或重复无关画面"
+  },
+  "body": {
+    "group_by_category": true,
+    "category_order": "当期确定；同类连续，不交替穿插外套和上衣",
+    "garment_stages": [
+      "整体引入：简短半身与全身建立款式",
+      "外观与材质讲解：集中上衣和半裙的面料、花纹、领口、袖口、纽扣等细节",
+      "功能与穿着效果讲解：集中版型、衣长、腰腹、弹力、宽松等，不回插花纹面料",
+      "侧背轮廓展示",
+      "精美摆拍收尾：半身与全身，无介绍动作"
+    ],
+    "order_by_information_not_capture_time": true,
+    "ordinary_target_seconds": [
+      60,
+      120
+    ],
+    "ordinary_bounds_seconds": [
+      60,
+      150
+    ],
+    "maximum_interpretation": "用户口述两半暂按两分半即150秒记录；目标仍为1至2分钟",
+    "exceptions": [
+      "套装",
+      "细节丰富的外套或上衣",
+      "同版型多颜色对比"
+    ],
+    "exception_requires_reason": true,
+    "never_pad_with_repetition_or_unusable_actions": true,
+    "color_policy": "同款各色连续呈现；共性细节集中讲，颜色差异有解释；禁止无说明地闪回上一颜色收尾",
+    "unavailable_required_view_policy": "标记缺镜头并寻找其他take，不用不相关镜头冒充，不将整件单品偷偷压缩到一分钟以下",
+    "topic_continuity": {
+      "require_topic_block": true,
+      "material_after_function_disallowed": true,
+      "pure_pose_inside_explanation_disallowed": true,
+      "full_body_explanation_requires_visible_relevant_action": true,
+      "note": "最新创作者反馈优先；开头整体引入保留，讲解中不能把普通摆姿标成比例讲解；转场先解决主题和动作衔接，不靠特效遮掩"
+    }
+  },
+  "action_semantics": {
+    "breathing_abdomen_fit_test": "吸气呼气、收腹放松等穿着效果测试；即使侧身也不等于侧背轮廓展示，不据此断言产品必然勒肉",
+    "side_back_silhouette": "有目的地展示侧面背面的版型、轮廓和衣长",
+    "mirror_check": "检查自身状态，普通展示候选优先排除；不能只凭身体朝向自动认定",
+    "beauty_pose": "表情自然、姿态已就位、衣服清楚，无指示领口、拉面料、讲解或整理动作",
+    "change_or_unbutton_process": "本期不保留费力、表情不佳的解扣脱衣过程；优先选择完成后的精美展示，不用倍速挽救废动作"
+  },
+  "visual_review": {
+    "prefer_frontal_body_and_camera_gaze_for_normal_showcase": true,
+    "review_face_body_clothing_and_cut_continuity_together": true,
+    "natural_blink_is_not_automatic_rejection": true,
+    "beauty_pose_requires_both_half_and_full_body_at_ending": true,
+    "no_detail_or_fit_instruction_after_beauty_ending_starts": true,
+    "reject_unintended_underwear_exposure": true,
+    "reject_categories": [
+      "无关摸鼻子或抓挠",
+      "检查镜子状态",
+      "失败重做",
+      "费力脱衣和不佳表情",
+      "意外露出内衣、胸罩或内裤"
+    ],
+    "expression_quality_is_human_reviewed_not_model_certified": true,
+    "normal_showcase_off_camera_gaze_tolerance_frames": 0,
+    "gaze_acceptance": "正面候选整段检查；短暂偏眼也弃选。不能仅以首中末帧或0.5秒抽样放行；疑似区间按输出逐帧定位，选段改动后重新核验。正常眨眼不自动等于偏眼；必要侧背动作单独标注，不作为普通正面镜头的例外。",
+    "transition_acceptance": "核对上一镜头结束动作、下一镜头开始动作、景别和同一讲解主题；不得为删除单帧偏眼制造明显动作跳跃，必要时替换完整动作片段。"
+  },
+  "reference_observations_20261106": {
+    "reference": "01_历史成片_含口播/4.mp4",
+    "report": "docs/analysis/素材4_创作者成片对照与剪辑逻辑_20261106.md",
+    "status": "抽帧与部分原素材对应复核；不是全片播放验收，尚未自动接入渲染",
+    "priority": "历史样本观察不能覆盖上述创作者明确规范",
+    "overview_and_body_order_are_independent": true,
+    "reserve_ending_candidates_before_assembling_body": true,
+    "pose_may_support_voiceover_before_final_ending": false,
+    "label_outfit_product_component_and_color_separately": true,
+    "label_view_direction_separately_from_action_purpose": true,
+    "speed_requires_contiguous_multi_point_correspondence": true,
+    "source_time_jump_is_not_speed_evidence": true,
+    "unmatched_reference_policy": "显式标记未找到；相似背景或颜色的最近邻不能直接成为EDL",
+    "historical_duration_exceptions": "本片风衣约41秒、灰色两件套约49秒；仅为观察，不放宽未来60秒下限",
+    "ending_evidence": "参考568–572秒的姜黄套装半身来自IMG_1587约5–9秒；时间仅为粗定位，非最终切点",
+    "unfinished_mapping": [
+      "粉格衬衣灰色套装",
+      "独立棕色半裙",
+      "身材维度原片"
+    ],
+    "pose_policy_correction": "历史观察不再作为中段插入纯摆拍的许可；按创作者对v3的最新反馈，讲解连续，纯展示放结尾。"
+  },
+  "pending_creator_reference": {
+    "task4_v2_03m44_playful_motion": "暂保留；待创作者本期成片后对照，禁止仅凭俏皮动作自动判废",
+    "user_timestamp_feedback": "局部反馈作为复核入口；精确边界和动作含义需看原素材，创作者成片可进一步校准"
+  },
+  "latest_feedback": {
+    "case": "姜黄套装v3",
+    "creator_assessment": "约80%效果，顺序改善；偏眼和讲解分组未过关",
+    "source": "用户文字、三张截图及18.13秒手机录屏",
+    "status": "问题复现与规范修订；尚未重新导出",
+    "affected_output_seconds": [
+      7,
+      12,
+      44,
+      60.7
+    ]
+  }
+}

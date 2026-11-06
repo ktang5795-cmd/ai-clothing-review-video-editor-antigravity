@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
+  "creator_editorial_profile": "config/creator-editorial-profile.json",
+  "precedence": "当次明确指令优先，其次2026-11-06创作者本人规范，再次历史参考推断；此配置不是已实现的视觉识别能力",
   "selection": {
     "minimum_clip_seconds": 1.0,
     "maximum_clip_seconds": null,
@@ -10,7 +12,10 @@
     "candidate_visual_roles": [
       "开场吸引力镜头",
       "正面全身",
-      "侧面或背面",
+      "侧背轮廓展示",
+      "吸气呼气与腹部穿着效果测试",
+      "精美半身摆拍",
+      "精美全身摆拍",
       "面料与结构细节",
       "活动展示",
       "颜色或搭配对比"
@@ -20,20 +25,65 @@
     "enabled": true,
     "placement": "after_title_before_first_garment",
     "target_total_seconds": {
-      "minimum": 7.0,
-      "maximum": 10.0
+      "minimum": null,
+      "maximum": null,
+      "formula": "1.2 * overview_garment_count"
     },
     "target_seconds_per_garment": {
-      "minimum": 0.8,
+      "minimum": 1.2,
       "maximum": 1.2
     },
+    "required_views_in_order": ["half_body", "full_body"],
+    "exact_seconds_per_view": 0.6,
+    "exact_frames_per_view_at_30fps": 18,
+    "selection_minimum_clip_seconds_override": 0.6,
     "ordering_policy": "user_override_then_visual_hook_score",
     "user_order_is_authoritative": true,
     "prioritize_first_n": 3,
     "require_one_distinct_look_per_garment": true,
+    "require_both_half_body_and_full_body_per_garment": true,
     "prefer_complete_pose_or_motion": true,
     "avoid_mid_motion_cut": true,
+    "inspect_first_middle_last_frame_of_every_overview_clip": true,
+    "inspect_face_crop_across_entire_overview_clip": true,
+    "face_review_sample_interval_seconds": 0.1,
+    "prefer_stable_gaze_and_natural_expression": true,
+    "reject_distracted_side_glances_in_overview": true,
+    "face_review_policy": "总览逐段放大脸部，约0.1秒抽样检查扫视、低头和表情变化，同时检查完整身姿与切口；正常眨眼不直接判废。抽样仅为人工辅助，不代表自动眼神识别或播放验收。",
+    "reject_side_or_turning_pose_when_reference_uses_frontal_showcase": true,
+    "reject_long_near_static_hold_in_fast_overview": true,
+    "check_adjacent_cut_playback_at_normal_speed": true,
     "allow_overview_order_to_differ_from_body_order": true
+  },
+  "pants_review": {
+    "source": "22号已发布成片的人工复盘；仅作为裤子合集候选规则，具体片段须逐条审核",
+    "opening": {
+      "sequence": ["主题引入", "独立排序的穿搭总览", "可选身材与腿型基线", "第一条裤子"],
+      "overview_order_must_not_be_inferred_from_body_order": true,
+      "baseline_policy": "参考成片使用且有可用原素材时保留；缺素材时标记待补，不用不相关画面冒充",
+      "title_or_overview_must_not_cut_into_body_action": true
+    },
+    "body": {
+      "do_not_use_fixed_clip_count_or_duration_per_garment": true,
+      "keep_each_garment_contiguous": true,
+      "review_beats": ["正面版型", "不同站姿", "腰腹及裤腰", "侧面和背面", "活动测试", "真实优缺点", "尺码裤长建议"],
+      "align_visual_to_voiceover_topic": true,
+      "keep_action_setup_and_result_together": true,
+      "tag_action_phases_before_selection": ["动作准备", "有效动作", "结果定姿", "重复或等待"],
+      "speed_policy": "逐动作比较参考成片与原素材的实际耗时；重复准备/等待优先删，需保留完整动作但参考成片压缩时才建议变速。倍速不得仅由素材时长猜测，人工确认后写入 EDL playback_rate。",
+      "do_not_claim_activity_test_from_side_or_back_pose_only": true,
+      "verify_all_claimed_actions_exist_inside_selected_source_interval": true,
+      "check_last_seconds_for_walk_to_camera_or_tag_fiddling": true,
+      "avoid_cutting_mid_turn_or_mid_test": true,
+      "avoid_repeated_near_identical_static_poses": true,
+      "do_not_replace_negative_evidence_with_only_flattering_frames": true
+    },
+    "review_gate": {
+      "require_action_level_inspection_before_full_render": true,
+      "require_opening_order_and_missing_baseline_review": true,
+      "silent_preview_is_not_style_match_without_voiceover_and_subtitles": true,
+      "require_manual_approval_before_final_export": true
+    }
   },
   "render": {
     "preview_height": 720,
@@ -41,7 +91,9 @@
   },
   "analysis": {
     "external_upload_allowed": false,
-    "speech_to_text_provider": null,
-    "scene_detection_provider": null
+    "speech_to_text_provider": "faster-whisper-local-optional",
+    "scene_detection_provider": "pyscenedetect-local-optional",
+    "motion_detection_provider": "auto-editor-cli-or-ffmpeg-frame-difference",
+    "advisory_only": true
   }
 }

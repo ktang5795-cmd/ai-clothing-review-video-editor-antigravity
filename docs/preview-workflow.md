@@ -24,6 +24,7 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
   "source_file": "25号/原文件名.mov",
   "start_time": 4.0,
   "end_time": 6.5,
+  "playback_rate": 1.0,
   "reason": "人物状态自然，衣服正面清楚",
   "confidence": 0.7,
   "garment_id": "浅色外套",
@@ -33,11 +34,22 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
 
 计划中的 `source_file` 必须采用草稿 `source_catalog` 给出的相对路径。总览顺序填在 `opening_overview.garment_order`，例如 `["浅色外套", "灰色套装"]`；人工指定时设置 `order_source` 为 `user`，并为每件衣服提供对应的总览选段。正文顺序按 `decisions` 的排列或 `display_order` 指定。
 
+`playback_rate` 默认 1.0，设成 2.0 表示选中的原素材区间以两倍速播放、输出时长减半；可填 0.25–8。它只改变视频速度，当前预览仍无源音频。不要把所有长片段机械设为 2 倍速：先对照成片确认动作起止，先剪掉等待、整理衣服和重复站姿，再只对确实需要保留的完整动作设置倍速。参考视频的时间压缩也可能由跳切造成，不能把抽帧对照直接当作精确倍速检测。问题与镜头差异持续记录在 `docs/feedback/`。
+
+正文片段可填写 `editorial_stage`：`intro`（整体引入）、`appearance_material`（外观/材质）、`fit_function`（功能/穿着效果）、`side_back`（侧背）、`beauty_ending`（精美摆拍）。审计会提示同一件衣服的阶段倒退；这些标签由审片者确认，程序无法凭标签验证画面内容或逐帧视线。最新创作者规范见 `config/creator-editorial-profile.json`。
+
 ```powershell
 & $py -m backend.planning validate --sources $sources --plan 'outputs\计划.json' --ffprobe $ffprobe
+& $py -m backend.plan_audit --plan 'outputs\计划.json' --reference-has-baseline
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe
+# 总览反复调整时可先只渲染开头，确认姿态和节奏后再重渲染整片：
+& $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\开头校验.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --section title --section opening_overview
 # 修改计划后：
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --force
 ```
 
 预览默认 720 高、30 fps、H.264、静音；用 `--height 1080` 可生成更高分辨率的 MP4。片段统一尺寸并保留画面比例，必要时加边。计划必须先有选段；目前不会自行从 8 套原始素材判断每件衣服、补拍用途或口播对应动作。原始文件只读，输出和缓存留在本地 `outputs/`，不会提交到 GitHub。
+
+裤子合集试剪请在渲染前对照成片检查：开头总览独立顺序、身材基线素材是否齐全、每件衣服的站姿/腰腹/侧背/活动/真实缺点、动作是否在完整循环后切走。`plan_audit` 只标记结构性疑点，不能代替逐段观看；若已有参考总览顺序，可用 `--reference-overview-order '["衣服A","衣服B"]'` 传入。没有可用基线原片时保留警告，不要用已发布成片的带字幕画面冒充新素材。静音审片稿不是风格复刻的最终效果。
+
+快切总览尤其要检查**每一段的首帧、中帧、末帧和两个相邻切口**：如果参考成片是正面完整展示，就不能仅因衣服识别正确而选侧身、掀上衣、走回机位或长时间静止的画面。先对开头做高密度抽帧并在正常速度下播放，再批准整片渲染。编码帧率正常也不代表观感顺畅。

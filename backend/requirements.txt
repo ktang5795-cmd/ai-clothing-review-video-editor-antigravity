@@ -11,4 +11,7 @@ opencv-python-headless==4.11.0.86
 Pillow==11.2.1
 scenedetect==0.7.2
 
+# Optional auto-editor CLI: pass --auto-editor after installing it separately.
+# FFmpeg frame-difference analysis is used when the CLI is not installed.
+
 

@@ -15,6 +15,7 @@
 - `contact_sheet.py`：每段素材多时间点抽样，附 JSON 索引，供人工核对衣服与补录片段。
 - `planning.py`：创建草稿并校验可编辑 EDL，包括来源、时间码、原因和人工总览顺序。
 - `render.py`：根据通过校验的 EDL 安全调用 FFmpeg，生成竖屏静音预览；支持修改计划后重渲染。
+- `assist_analysis.py`：本地参考切点、运动候选和口播时间轴；缺依赖时分别报告，输出仅为建议，不自动选片。命令与限制见 `docs/assist-analysis.md`。
 
 示例：
 
