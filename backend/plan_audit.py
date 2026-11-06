@@ -68,6 +68,29 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                 note("editorial_stage_backtrack",
                      f"{garment} 从 {previous_item.editorial_stage} 返回 {item.editorial_stage}；检查讲解主题是否倒退或摆拍后又讲解。")
 
+        kinds = {item.garment_kind for item in items if item.garment_kind}
+        if len(kinds) > 1:
+            note("inconsistent_garment_kind", f"{garment} 的 garment_kind 不一致：{sorted(kinds)}")
+        if kinds == {"outfit_set"}:
+            duration = sum((item.end_time - item.start_time) / item.playback_rate
+                           for item in items)
+            if duration < 90:
+                note("outfit_set_too_short",
+                     f"{garment} 正文仅 {duration:.1f}s；套装要给上下装分别留口播空间，目标 90–120s。")
+            elif duration > 120:
+                note("outfit_set_over_target",
+                     f"{garment} 正文约 {duration:.1f}s，超过套装 90–120s 目标；确认细节确有需要且没有重复填充。")
+            explanation = [item for item in items
+                           if item.editorial_stage in {"appearance_material", "fit_function"}]
+            components = {item.product_component for item in explanation
+                          if item.product_component in {"upper", "lower", "both"}}
+            covered = {"upper", "lower"} if "both" in components else components
+            missing = {"upper", "lower"} - covered
+            if missing:
+                labels = {"upper": "上装", "lower": "下装"}
+                note("outfit_set_component_missing",
+                     f"{garment} 缺少可配口播的{'、'.join(labels[x] for x in sorted(missing))}讲解画面。")
+
     sequence = [item.garment_id for item in body]
     seen: set[str | None] = set()
     previous = None

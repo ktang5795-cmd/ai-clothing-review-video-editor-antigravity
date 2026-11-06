@@ -17,6 +17,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "intro",
       "editorial_stage": "intro",
@@ -54,6 +56,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "intro",
       "editorial_stage": "intro",
@@ -91,6 +95,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "intro",
       "editorial_stage": "intro",
@@ -128,6 +134,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -165,6 +173,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -202,6 +212,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -239,6 +251,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -276,6 +290,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "lower",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -313,6 +329,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "lower",
       "take_id": null,
       "visual_role": "appearance_material",
       "editorial_stage": "appearance_material",
@@ -350,6 +368,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "fit_function",
       "editorial_stage": "fit_function",
@@ -387,6 +407,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "upper",
       "take_id": null,
       "visual_role": "fit_function",
       "editorial_stage": "fit_function",
@@ -424,6 +446,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "fit_function",
       "editorial_stage": "fit_function",
@@ -461,6 +485,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "side_back",
       "editorial_stage": "side_back",
@@ -498,6 +524,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "beauty_ending",
       "editorial_stage": "beauty_ending",
@@ -535,6 +563,8 @@
         "type": "mute"
       },
       "garment_id": "姜黄开衫与花裙套装",
+      "garment_kind": "outfit_set",
+      "product_component": "both",
       "take_id": null,
       "visual_role": "beauty_ending",
       "editorial_stage": "beauty_ending",

@@ -2,7 +2,7 @@
 
 ## 仓库能带走什么
 
-仓库保存程序、可编辑计划格式、创作者明确给出的剪辑规范、问题复盘和测试。最新规范见 `config/creator-editorial-profile.json`；姜黄套装 v3 的失败镜头及纠正见 `docs/feedback/姜黄套装v3_创作者复评与问题复现.md`。这些是供下一次剪辑参考的知识，不等于已经训练完成的自动模型。
+仓库保存程序、可编辑计划格式、创作者明确给出的剪辑规范、问题复盘和测试。根目录 `AGENTS.md` 会要求新的 Codex 使用 `.agents/skills/clothing-review-video-editor/SKILL.md`，再读取 `config/creator-editorial-profile.json` 和最新反馈。姜黄套装 v3 的失败镜头及纠正见 `docs/feedback/姜黄套装v3_创作者复评与问题复现.md`，v4 的结构通过与时长问题见 `docs/feedback/姜黄套装v4_重剪记录.md`。这些是供下一次剪辑执行的知识，不等于已经训练完成的自动模型。
 
 `editorial_stage` 可以在每条正文 EDL 中填写 `intro`、`appearance_material`、`fit_function`、`side_back`、`beauty_ending`。`python -m backend.plan_audit --plan <计划.json>` 会提示同一件衣服的讲解阶段倒退，例如功能讲解后又插面料，或摆拍后重新讲解。它只验证人工标注的顺序，不能判断画面是否真的对应标签。
 
@@ -12,6 +12,8 @@
 2. 将原始素材和参考成片从本地硬盘或其他私有存储复制到新电脑。Git 不含视频、音频、转写、模型、样片和任务输出；切勿把用户素材提交到 GitHub。
 3. 对新素材重新生成素材清单和本次 EDL。旧姜黄套装 v3 的专用脚本和输出计划位于本机被忽略的 `work/`、`outputs/`，从 Git 克隆无法得到，也不应把失败选段直接用于新素材。姜黄套装 v4 的文字计划和审片记录已另存于 `docs/examples/ginger-outfit-v4/`；配上相同原素材可复现该单品选段。
 4. 对候选片段连续审看：普通正面画面逐帧检查偏眼、表情、走光、整理衣服和切口动作；先确认讲解主题分组，再渲染静音预览，按实际口播时间复核。抽帧和结构检查不能证明“零偏眼帧”。
+
+不需要把本机 Python 环境、FFmpeg 压缩包、缓存或 `runtime.local.json` 上传到 Git；新电脑重新安装和配置即可。若还要继续从历史成片学习新的视觉或口播规律，历史成片及相应原素材需要通过私人存储另行复制，因为 Git 中只有已经提炼出的文字规则，没有视频画面和音轨。
 
 ## 当前可复现程度
 

@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "recorded_date": "2026-11-06",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
-  "implementation_status": "编辑规范已记录；现有 task4_v2 脚本未读取本文件，尚未接入自动约束检查",
+  "implementation_status": "编辑规范已记录；讲解阶段顺序、套装时长及上下装覆盖已接入 plan_audit，画面语义和逐帧眼神仍需人工审片",
   "opening": {
     "title_max_seconds": 5,
     "overview_views_per_garment": [
@@ -41,6 +41,25 @@
       "细节丰富的外套或上衣",
       "同版型多颜色对比"
     ],
+    "outfit_set_policy": {
+      "target_seconds": [
+        90,
+        120
+      ],
+      "reason": "套装需要给上装和下装分别留出完整口播空间；约60秒通常不足",
+      "require_upper_explanation": true,
+      "require_lower_explanation": true,
+      "component_sequence": "整体建立后，按实际内容分别完成上装与下装的外观材质、版型和穿着效果，再进入侧背与精美摆拍",
+      "do_not_pad": "时长不足时继续寻找有信息量的有效动作或补拍，不重复静止镜头、不放回偏眼、走光、整理和失败动作",
+      "audit_fields": {
+        "garment_kind": "outfit_set",
+        "product_component": [
+          "upper",
+          "lower",
+          "both"
+        ]
+      }
+    },
     "exception_requires_reason": true,
     "never_pad_with_repetition_or_unusable_actions": true,
     "color_policy": "同款各色连续呈现；共性细节集中讲，颜色差异有解释；禁止无说明地闪回上一颜色收尾",
@@ -106,15 +125,17 @@
     "user_timestamp_feedback": "局部反馈作为复核入口；精确边界和动作含义需看原素材，创作者成片可进一步校准"
   },
   "latest_feedback": {
-    "case": "姜黄套装v3",
-    "creator_assessment": "约80%效果，顺序改善；偏眼和讲解分组未过关",
-    "source": "用户文字、三张截图及18.13秒手机录屏",
-    "status": "问题复现与规范修订；尚未重新导出",
-    "affected_output_seconds": [
-      7,
-      12,
-      44,
-      60.7
+    "case": "姜黄套装v4",
+    "creator_assessment": "画面与逻辑可以；60.3秒太短。套装上下两个部分都要讲，一般应为90至120秒",
+    "source": "创作者经用户转述的整片评价",
+    "status": "结构方向通过；时长与上下装口播容量未通过，已写入套装规则和计划审计",
+    "accepted": [
+      "整体引入后集中讲解，再侧背与精美摆拍的顺序",
+      "本版画面选择达到可继续迭代的水平"
+    ],
+    "required_change": [
+      "套装正文目标90至120秒",
+      "上装与下装分别保留有信息量、可配口播的讲解画面"
     ]
   }
 }

@@ -1,0 +1,35 @@
+---
+name: clothing-review-video-editor
+description: Analyze, plan, review, and render voiceover-ready clothing review videos in this repository while preserving the creator's learned editing logic. Use for new raw footage, historical-reference comparison, EDL changes, preview generation, or incorporating creator feedback.
+---
+
+# Clothing Review Video Editor
+
+Create an explainable silent edit from raw footage so the creator can record voiceover against it. Treat the repository as accumulated editorial knowledge, not as a trained visual model.
+
+## Before selecting clips
+
+1. Read `config/creator-editorial-profile.json` and the newest entries linked from `docs/feedback/README.md`. If the task uses historical references, also read the relevant file under `docs/analysis/`.
+2. Inventory every raw file, including short retakes. Group by garment, category, component, color, and take. Capture date and filename are clues, not edit order.
+3. Keep reference videos and raw footage read-only. Never render from a published reference video or commit user media.
+
+## Build the plan
+
+- Create an editable EDL before rendering. Every selected range needs source file, source time, reason, confidence, visual role, `editorial_stage`, and suggested voiceover topic.
+- Arrange each garment by information: `intro` → `appearance_material` → `fit_function` → `side_back` → `beauty_ending`. Do not follow capture order when it conflicts with this structure.
+- Mark `garment_kind`. For `outfit_set`, target 90–120 seconds and label explanation clips with `product_component: upper`, `lower`, or `both`. Both upper and lower must have useful voiceover footage.
+- If the plan is short, search other takes or request a retake. Do not fill time with repeated poses, mirror checks, preparation, bad expressions, exposure, or unrelated actions.
+- Keep categories together in a multi-garment episode. Opening overview order may differ from body order. Each overview garment uses a 0.6-second half-body shot and a 0.6-second full-body shot unless the current instruction overrides it.
+
+## Review before delivery
+
+- Run plan validation, `backend.plan_audit`, and the evidence review. Fix stage backtracking, short outfit sets, and missing component coverage before treating the plan as ready.
+- Inspect selected clips in normal-speed continuous playback. For ordinary frontal footage, off-camera glances are not allowed; sampling is only a candidate screen. Check expression, exposure, preparation actions, and both sides of every cut.
+- Render a silent preview from raw footage, decode-check it, then have the creator mentally rehearse the real voiceover. Duration is accepted only after the intended topics fit naturally.
+- Report exactly what is automated and what remains human-reviewed. Do not claim that the repository can automatically reproduce a prior quality level on unseen footage.
+
+## Learn from feedback
+
+Record concrete feedback with output time, source range, cause, correction, and validation status. Update the creator profile when feedback changes a reusable decision, and add a meaningful audit or test when the rule can be checked mechanically. Preserve specific examples as evidence without turning every isolated exception into a universal rule.
+
+Read [references/quality-gates.md](references/quality-gates.md) before approving a complete episode or preparing a handoff to another computer.

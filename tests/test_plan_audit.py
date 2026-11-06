@@ -64,6 +64,31 @@ class PlanAuditTests(unittest.TestCase):
         codes = [row["code"] for row in audit_plan(plan)]
         self.assertEqual(codes.count("editorial_stage_backtrack"), 2)
 
+    def test_flags_short_set_and_missing_lower_explanation(self) -> None:
+        decisions = [item("set", index * 10, index * 10 + 10,
+                          "套装", "garment_body") for index in range(6)]
+        for decision in decisions:
+            decision.garment_kind = "outfit_set"
+            decision.editorial_stage = "appearance_material"
+            decision.product_component = "upper"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("set", "draft", decisions))}
+        self.assertIn("outfit_set_too_short", codes)
+        self.assertIn("outfit_set_component_missing", codes)
+
+    def test_set_with_upper_lower_coverage_and_target_duration_passes(self) -> None:
+        decisions = [item("set", index * 20, index * 20 + 20,
+                          "套装", "garment_body") for index in range(5)]
+        stages = ["intro", "appearance_material", "appearance_material",
+                  "fit_function", "beauty_ending"]
+        components = ["both", "upper", "lower", "both", "both"]
+        for decision, stage, component in zip(decisions, stages, components):
+            decision.garment_kind = "outfit_set"
+            decision.editorial_stage = stage
+            decision.product_component = component
+        codes = {row["code"] for row in audit_plan(EditDecisionList("set", "draft", decisions))}
+        self.assertNotIn("outfit_set_too_short", codes)
+        self.assertNotIn("outfit_set_component_missing", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,6 +42,10 @@ class EditDecision:
     subtitle: dict | None = None
     audio_action: dict | None = None
     garment_id: str | None = None
+    # Used by plan audits to apply duration and coverage rules appropriate to the item.
+    garment_kind: Literal["single_item", "outfit_set", "multi_color"] | None = None
+    # A set must reserve useful explanation footage for both its upper and lower parts.
+    product_component: Literal["upper", "lower", "both"] | None = None
     take_id: str | None = None
     visual_role: str | None = None
     # Manually assigned narrative stage; a plan audit can check ordering, not visual truth.
