@@ -10,14 +10,14 @@
 
 ## 在本机运行
 
-项目当前的 `work/pylibs` 有 PySceneDetect/OpenCV，`work/asr-libs` 有 faster-whisper，`work/model-cache` 中有一个本地 base 模型；它们都属于本地忽略目录，未提交 Git。若换电脑，需按 `backend/requirements.txt` 安装依赖并自行提供本地模型。下面从项目根目录运行，按实际路径替换 `$py`、`$ff`、`$fp` 和 `$input`：
+PySceneDetect/OpenCV 和 faster-whisper 按 `backend/requirements.txt` 安装在本机 Python 环境中；模型权重不进 Git。当前电脑把 base 模型放在数据盘 `E:\服装测评视频资料\本地工具\模型缓存`，避免大型缓存占用代码盘。若换电脑，需重新安装依赖并复制或下载模型，然后按实际路径替换 `$py`、`$ff`、`$fp`、`$input` 和 `$model`：
 
 ```powershell
 $py = 'C:\path\to\python.exe'
 $ff = 'C:\path\to\ffmpeg.exe'
 $fp = 'C:\path\to\ffprobe.exe'
 $input = 'C:\path\to\历史成片.mov'
-$model = 'C:\path\to\local-faster-whisper-model'
+$model = 'E:\服装测评视频资料\本地工具\模型缓存\models--Systran--faster-whisper-base\snapshots\<实际快照目录>'
 
 & $py -m backend.assist_analysis --input $input --kind reference `
   --output 'outputs\历史成片辅助分析.json' --ffmpeg $ff --ffprobe $fp `
@@ -35,3 +35,4 @@ $model = 'C:\path\to\local-faster-whisper-model'
 如果安装了 Auto-Editor，可额外传 `--auto-editor 'C:\path\to\auto-editor.exe'`，否则自动使用 FFmpeg 帧差。Auto-Editor v2 时间轴只解析时间和效果索引；其 `source` 路径不会被信任或用于文件操作。对同一个视频再次分析请指定新的报告名，命令不会覆盖已有报告。
 
 下一步才是**关联**这些信号：把转写出的“腰头、侧面、背面、蹲起”等口播时间，与参考成片切点及原素材动作候选对应；再由人确认动作起止、废镜头、是否跳切或变速，最后形成有原因的 EDL。不能因为检测到了“运动”就自动保留，也不能因画面暂时静止就自动删去。
+
