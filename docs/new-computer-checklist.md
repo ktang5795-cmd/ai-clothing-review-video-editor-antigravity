@@ -2,6 +2,8 @@
 
 本页是新 Codex 的执行入口。目标是复现**当前决策流程和验收标准**，不是声称不同模型能对未见素材作出完全相同的审美判断。
 
+新电脑的资料目录以 `docs/new-computer-folder-layout.md` 为准；可直接转发的接手指令见 `docs/wechat-handoff-message.md`。
+
 ## 1. Git 能带走的知识
 
 - `AGENTS.md` 与仓库技能：强制读取规则、反馈和质量门禁。
