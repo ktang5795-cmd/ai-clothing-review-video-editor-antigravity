@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "cases": [
     {
       "id": "opening_clothes_drop",
@@ -51,6 +51,61 @@
       "duration_seconds": 60.5,
       "rule": "记录为具体已认可案例；不是全体衣服强制60.5秒模板",
       "status": "创作者认可"
+    },
+    {
+      "id": "functional_button_demonstration",
+      "title": "有效扣合演示与无用整理分开",
+      "reference_seconds": [
+        862,
+        892
+      ],
+      "source": "SNHF9604.MOV",
+      "candidate_seconds": [
+        99,
+        115
+      ],
+      "rule": "敞开、部分扣合、全扣立领分别覆盖；操作若用于解释扣合功能需记录证据，优先干净细节和完成结果",
+      "status": "参考字幕/ASR与关键画面已核对；非逐帧选段",
+      "report": "docs/analysis/11月6号_创作者含口播成片对照.md"
+    },
+    {
+      "id": "decorative_button_limit",
+      "title": "尝试纽扣可能是在解释结构限制",
+      "reference_seconds": [
+        1009,
+        1019
+      ],
+      "source": "GZJS2629.MOV",
+      "candidate_seconds": [
+        36,
+        46
+      ],
+      "rule": "先理解没有扣眼的解释语境，不把有效查扣与撩发统一删掉；与视线规范冲突须另审",
+      "status": "参考与原片抽帧相符；候选尚未连续审片",
+      "report": "docs/analysis/11月6号_创作者含口播成片对照.md"
+    },
+    {
+      "id": "color_group_voiceover_capacity",
+      "title": "同款首色共性讲解与后色差异",
+      "reference_seconds": [
+        31,
+        213
+      ],
+      "rule": "粉黄绿同组；白黑小花同组；时长先按信息点分配，不能按文件数量套独立单品模板",
+      "status": "口播明确过色关系；具体切点仍需复核",
+      "report": "docs/analysis/11月6号_创作者含口播成片对照.md"
+    },
+    {
+      "id": "tucked_untucked_results",
+      "title": "长款与塞衣短款各留完成状态",
+      "reference_seconds": [
+        631,
+        648
+      ],
+      "source": "EVVD9840.MOV + KVFF4662.MOV",
+      "rule": "先列穿法状态，准备可删，稳定结果不能漏；不能把原衣长与塞后衣长混称",
+      "status": "参考两态已观察；原片精确边界待核对",
+      "report": "docs/analysis/11月6号_创作者含口播成片对照.md"
     }
   ]
 }
