@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "opening_clothes_drop",
+      "title": "抱衣开场必须保留扔下结果",
+      "source": "ARTB3884.MOV",
+      "candidate_seconds": [
+        4,
+        9.5
+      ],
+      "observed": "8秒抱衣，9秒衣服已脱手；旧稿4–6秒提前结束",
+      "rule": "抱衣引入→抛下/松手→衣服脱手且动作可理解→再切总览；不要保留随后整理头发",
+      "status": "规则已确认；精确切点待逐帧复核"
+    },
+    {
+      "id": "gaze_between_samples",
+      "title": "整数秒抽样漏掉偏眼",
+      "source": "ACOO8302.MOV",
+      "output_seconds": [
+        31.4,
+        31.7
+      ],
+      "approx_source_seconds": [
+        39.1,
+        39.4
+      ],
+      "rule": "普通正面偏眼禁用，连续审片并按帧定位；不可只查整数秒",
+      "status": "0.1秒抽样及用户截图确认存在；非完整坏帧边界"
+    },
+    {
+      "id": "stand_collar_state",
+      "title": "翻领与全扣立领分别覆盖",
+      "source": "SNHF9604.MOV",
+      "candidate_seconds": [
+        99,
+        115
+      ],
+      "rule": "分开扣扣子准备过程、全扣立领结果、重新敞开翻领；准备可删，要求展示的结果不能漏",
+      "status": "创作者确认展示意图；候选需精审"
+    },
+    {
+      "id": "hair_adjustment",
+      "title": "所有整理撩发动作排除",
+      "rule": "即使为展示背面而拨头发，也切掉拨发过程，从手离开头发后的稳定画面开始",
+      "status": "创作者明确规范"
+    },
+    {
+      "id": "approved_green_v2",
+      "title": "军绿单款v2已认可",
+      "duration_seconds": 60.5,
+      "rule": "记录为具体已认可案例；不是全体衣服强制60.5秒模板",
+      "status": "创作者认可"
+    }
+  ]
+}
