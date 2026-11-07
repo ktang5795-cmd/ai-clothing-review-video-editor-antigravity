@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "recorded_date": "2026-11-07",
   "priority_correction_20261107": {
     "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",
@@ -38,7 +38,7 @@
     "group_by_category": true,
     "category_order": "当期确定；同类连续，不交替穿插外套和上衣",
     "garment_stages": [
-      "整体引入：只用一个连续的全身精华片段建立款式，不在短时间内近景、远景、近景来回切换",
+      "整体引入：上衣用单段半身，套装裙裤用单段全身；不在开头近远近来回切换",
       "外观与材质讲解：集中上衣和半裙的面料、花纹、领口、袖口、纽扣等细节",
       "功能与穿着效果讲解：集中版型、衣长、腰腹、弹力、宽松等，不回插花纹面料",
       "侧背轮廓展示",
@@ -49,8 +49,8 @@
       "scope": "每件衣服正文内部；与整期视频最前面的多款快速总览分开",
       "opening_role": "购买兴趣钩子。部分观众只看前几秒就决定是否继续了解或购买，因此必须先让整件衣服清楚、好看、稳定地出现",
       "opening_clip_count": 1,
-      "opening_required_shot_scale": "full_body",
-      "opening_policy": "选择一个连续、构图稳定、表情和眼神合格的全身精华片段；不先半身再全身再半身，不用多个景别拼贴",
+      "opening_required_shot_scale": "by_category",
+      "opening_policy": "上衣半身，套装裙裤全身，单段稳定精华；总览双景别不套进单款开头",
       "middle_role": "信息讲解。允许按面料、版型和功能进行必要硬切，但主题与动作仍需连贯",
       "ending_role": "购买确认。讲解完成后再次集中展示衣服的貌美，可使用经过审片的半身和全身精华画面",
       "quality_priority": [
@@ -61,14 +61,14 @@
       "audit_field": "shot_scale"
     },
     "ordinary_target_seconds": [
-      60,
+      80,
       120
     ],
     "ordinary_bounds_seconds": [
       60,
       150
     ],
-    "maximum_interpretation": "用户口述两半暂按两分半即150秒记录；目标仍为1至2分钟",
+    "maximum_interpretation": "通常80–120秒；简单款有明确理由才60秒；历史150秒边界不替代容量和例外审查",
     "exceptions": [
       "套装",
       "细节丰富的外套或上衣",
@@ -182,5 +182,24 @@
     "wearing_states_require_separate_result_coverage": true,
     "green_v2_60_5_seconds": "creator_approved_case_only"
   },
-  "case_library": "docs/cases/index.json"
+  "case_library": "docs/cases/index.json",
+  "reference_observations_20261107": {
+    "report": "docs/analysis/11月6号_创作者含口播成片对照.md",
+    "evidence": "全片ASR与抽帧、重点原片对照；未全片连续视听验收",
+    "reference_is_not_rule_override": true,
+    "inventory_before_selection": [
+      "garment_group",
+      "color",
+      "wearing_state",
+      "voiceover_topic",
+      "visible_action",
+      "source_range",
+      "required_result",
+      "rejected_ranges"
+    ],
+    "functional_operation_policy": "无信息准备、功能演示和完成状态分开；不能按低头或手触衣服单一特征删片",
+    "color_group_policy": "共性主色讲，后色讲差异；不强迫每色重复六段",
+    "missing_source_policy": "花咖色和身材维度未建立原片映射，不从参考成片取画面",
+    "beauty_voiceover_policy": "精美结尾画面可承载总结口播，仍不能夹入介绍动作"
+  }
 }
