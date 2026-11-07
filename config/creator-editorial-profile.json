@@ -4,9 +4,17 @@
   "priority_correction_20261107": {
     "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",
     "supersedes": "下方旧全品类全身开头及 latest_feedback 套装案例泛化；冲突时本条优先",
-    "intro_scale_by_category": {"上衣": "half_body", "套装": "full_body", "裙子": "full_body", "裤子": "full_body"},
+    "intro_scale_by_category": {
+      "上衣": "half_body",
+      "套装": "full_body",
+      "裙子": "full_body",
+      "裤子": "full_body"
+    },
     "top_sequence": "半身上衣亮相→外观材质→版型功能→侧背→全身搭配展示→半身与全身精美收尾",
-    "ending_required_scales": ["half_body", "full_body"],
+    "ending_required_scales": [
+      "half_body",
+      "full_body"
+    ],
     "opening_does_not_count_as_ending_coverage": true,
     "implementation_status": "规范已修正，程序品类与结尾双景别检查待实现；视频v1待修订，本轮未生成新版"
   },
@@ -23,7 +31,8 @@
     "overview_seconds_per_garment": 1.2,
     "overview_total_policy": "1.2 × 本次总览展示款数，不固定衣服数量，不套用7至10秒总上限",
     "baseline_max_seconds": 7.3,
-    "baseline_policy": "身材维度独立于服装总览；有适用素材才选，不为凑结构生成或重复无关画面"
+    "baseline_policy": "身材维度独立于服装总览；有适用素材才选，不为凑结构生成或重复无关画面",
+    "action_completion_required": "保留抱衣到衣服扔下/脱手的完整结果后切总览；5秒内优先，无法兼顾时记录例外而非截断"
   },
   "body": {
     "group_by_category": true,
@@ -160,5 +169,18 @@
       "前后精华镜头按最高标准审片，中间讲解可按语义进行必要硬切",
       "套装正文仍需90至120秒并分别覆盖上下装讲解"
     ]
-  }
+  },
+  "priority_correction_v2_feedback": {
+    "source": "docs/feedback/整期v2_创作者复评_穿法与容量.md",
+    "ordinary_target_seconds": [
+      80,
+      120
+    ],
+    "simple_item_minimum_seconds": 60,
+    "shorter_requires_creator_reason": true,
+    "reject_all_hair_adjustments": true,
+    "wearing_states_require_separate_result_coverage": true,
+    "green_v2_60_5_seconds": "creator_approved_case_only"
+  },
+  "case_library": "docs/cases/index.json"
 }
