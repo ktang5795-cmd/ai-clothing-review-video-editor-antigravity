@@ -20,7 +20,7 @@ Create an explainable silent edit from raw footage so the creator can record voi
 
 - Create an editable EDL before rendering. Every selected range needs source file, source time, reason, confidence, visual role, `editorial_stage`, and suggested voiceover topic.
 - Arrange each garment by information: `intro` → `appearance_material` → `fit_function` → `side_back` → `beauty_ending`. Do not follow capture order when it conflicts with this structure.
-- Treat the per-garment `intro` separately from the episode-wide opening overview. A garment intro uses exactly one continuous, polished full-body clip and sets `shot_scale: full_body`; do not cut half-body → full-body → half-body in the first seconds. Half-body and detail footage begin after this hook.
+- Treat the per-garment `intro` separately from the episode-wide opening overview. A garment intro uses exactly one continuous, polished clip: tops use `half_body`; sets, dresses, skirts and trousers use `full_body`; do not cut half-body → full-body → half-body in the first seconds. Half-body and detail footage begin after this hook.
 - Mark `garment_kind`. For `outfit_set`, target 90–120 seconds and label explanation clips with `product_component: upper`, `lower`, or `both`. Both upper and lower must have useful voiceover footage.
 - If the plan is short, search other takes or request a retake. Do not fill time with repeated poses, mirror checks, preparation, bad expressions, exposure, or unrelated actions.
 - Keep categories together in a multi-garment episode. Opening overview order may differ from body order. Each overview garment uses a 0.6-second half-body shot and a 0.6-second full-body shot unless the current instruction overrides it.
@@ -38,3 +38,5 @@ Create an explainable silent edit from raw footage so the creator can record voi
 Record concrete feedback with output time, source range, cause, correction, and validation status. Update the creator profile when feedback changes a reusable decision, and add a meaningful audit or test when the rule can be checked mechanically. Preserve specific examples as evidence without turning every isolated exception into a universal rule.
 
 Read [references/quality-gates.md](references/quality-gates.md) before approving a complete episode or preparing a handoff to another computer.
+
+For narrated-reference analysis, read docs/analysis/11月6号_创作者含口播成片对照.md and retrieve applicable cases. Map spoken topics to visible actions and wearing states, distinguish functional manipulation from preparation, and preserve completed states. Ordinary duration target is 80–120 seconds; a 60-second simple-item exception requires a reason. Historical exceptions never silently override current creator instructions.
