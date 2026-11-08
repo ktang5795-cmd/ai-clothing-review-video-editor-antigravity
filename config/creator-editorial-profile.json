@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "recorded_date": "2026-11-07",
   "priority_correction_20261107": {
     "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",
@@ -201,5 +201,23 @@
     "color_group_policy": "共性主色讲，后色讲差异；不强迫每色重复六段",
     "missing_source_policy": "花咖色和身材维度未建立原片映射，不从参考成片取画面",
     "beauty_voiceover_policy": "精美结尾画面可承载总结口播，仍不能夹入介绍动作"
+  },
+  "creator_clarification_20261108": {
+    "source": "docs/analysis/11月6号_全款对应与取舍核对_20261108.md",
+    "necessary_functional_operations_allowed": true,
+    "purposeful_downward_gaze_is_not_idle_glance": true,
+    "capacity_priority": [
+      "精美服装展示",
+      "有效功能和动作演示"
+    ],
+    "multiple_beauty_angles_may_be_kept_without_new_selling_point": true,
+    "no_per_item_creator_form_required": true,
+    "still_reject": [
+      "撩发",
+      "无目的偏眼",
+      "无用整理",
+      "意外暴露"
+    ],
+    "review_scope": "全款语义与锚点核对，不是全片逐帧视觉验收"
   }
 }
