@@ -111,6 +111,36 @@ class PlanAuditTests(unittest.TestCase):
         self.assertNotIn("intro_not_full_body", codes)
         self.assertNotIn("intro_scale_unlabeled", codes)
 
+    def test_intro_scale_follows_product_category(self) -> None:
+        expected = {"top": "half_body", "trousers": "full_body",
+                    "skirt": "full_body", "dress": "full_body",
+                    "outfit_set": "full_body"}
+        for category, scale in expected.items():
+            with self.subTest(category=category):
+                intro = item(category, 0, 5, category, "garment_body")
+                intro.editorial_stage = "intro"
+                intro.product_category = category
+                intro.shot_scale = scale
+                plan = EditDecisionList("category", "draft", [intro], version=3)
+                codes = {row["code"] for row in audit_plan(plan)}
+                self.assertNotIn("intro_scale_mismatch", codes)
+                self.assertNotIn("product_category_required", codes)
+                intro.shot_scale = "full_body" if scale == "half_body" else "half_body"
+                codes = {row["code"] for row in audit_plan(plan)}
+                self.assertIn("intro_scale_mismatch", codes)
+
+    def test_new_plan_requires_category_but_legacy_plan_does_not_invent_one(self) -> None:
+        intro = item("unknown", 0, 5, "unknown", "garment_body")
+        intro.editorial_stage = "intro"
+        intro.shot_scale = "half_body"
+        current = {row["code"] for row in audit_plan(
+            EditDecisionList("new", "draft", [intro], version=3))}
+        legacy = {row["code"] for row in audit_plan(
+            EditDecisionList("old", "draft", [intro], version=1))}
+        self.assertIn("product_category_required", current)
+        self.assertNotIn("product_category_required", legacy)
+        self.assertNotIn("intro_scale_mismatch", legacy)
+
     def test_overview_requires_one_half_and_one_full_body_view(self) -> None:
         half = item("set", 0, .6, "套装", "opening_overview")
         half.shot_scale = "half_body"

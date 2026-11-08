@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "recorded_date": "2026-11-07",
+  "recorded_date": "2026-11-08",
   "priority_correction_20261107": {
     "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",
     "supersedes": "下方旧全品类全身开头及 latest_feedback 套装案例泛化；冲突时本条优先",
@@ -8,7 +8,8 @@
       "上衣": "half_body",
       "套装": "full_body",
       "裙子": "full_body",
-      "裤子": "full_body"
+      "裤子": "full_body",
+      "连衣裙": "full_body"
     },
     "top_sequence": "半身上衣亮相→外观材质→版型功能→侧背→全身搭配展示→半身与全身精美收尾",
     "ending_required_scales": [
@@ -219,5 +220,16 @@
       "意外暴露"
     ],
     "review_scope": "全款语义与锚点核对，不是全片逐帧视觉验收"
+  },
+  "priority_correction_20261108": {
+    "source": "docs/feedback/20261108_正文开头按品类确认.md",
+    "intro_scale_by_category": {
+      "上衣": "half_body",
+      "裤子": "full_body",
+      "裙子": "full_body",
+      "连衣裙": "full_body",
+      "套装": "full_body"
+    },
+    "new_plan_category_required_since_version": 3
   }
 }

@@ -13,7 +13,8 @@ from backend.planning import PlanError, load_plan, validate_plan
 
 COMMON_BLOCKERS = {
     "missing_garment_id", "missing_story_beat", "missing_garment_intro",
-    "fragmented_garment_intro", "intro_scale_unlabeled", "intro_not_full_body",
+    "fragmented_garment_intro", "intro_scale_unlabeled", "intro_scale_mismatch",
+    "inconsistent_product_category", "product_category_required",
     "editorial_stage_backtrack", "inconsistent_garment_kind", "outfit_set_too_short",
     "outfit_set_component_missing", "single_item_too_short", "missing_beauty_ending",
     "interleaved_garments", "rejected_overlap", "unreviewed_clip", "stale_evidence",

@@ -126,7 +126,7 @@ def create_draft(source_root: Path, task_id: str, ffprobe: str | Path) -> dict:
     if not catalog:
         raise PlanError("素材目录没有可读取的视频")
     draft = EditDecisionList(task_id=task_id, status="draft", decisions=[],
-                             opening_overview=OpeningOverviewPlan())
+                             opening_overview=OpeningOverviewPlan(), version=3)
     return {**asdict(draft), "source_catalog": catalog, "source_errors": errors}
 
 
