@@ -5,7 +5,7 @@ description: Analyze, plan, review, and render voiceover-ready clothing review v
 
 # Clothing Review Video Editor
 
-Priority correction (2026-11-07): choose the intro scale by the product category. Tops use one continuous polished half-body intro focused on the top; sets, dresses, skirts and trousers use full-body intros. For tops, show full-body styling after the explanation, and include both half-body and full-body beauty views in the closing section. The older unconditional full-body intro rule below is superseded. Current code audits have not implemented this category distinction or closing dual-view coverage; verify manually and follow docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md.
+Priority correction (2026-11-08): choose the intro scale by the selling product category. Tops use one continuous polished half-body intro; trousers, dresses, skirts and sets use full-body intros. For tops, show full-body styling after the explanation, and include both half-body and full-body beauty views in the closing section. The code audits the intro scale when product_category is explicitly labeled; it cannot verify the visual truth or the closing dual-view coverage. Follow docs/feedback/20261108_正文开头按品类确认.md.
 
 Create an explainable silent edit from raw footage so the creator can record voiceover against it. Treat the repository as accumulated editorial knowledge, not as a trained visual model.
 
