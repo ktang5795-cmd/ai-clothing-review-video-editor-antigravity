@@ -1,5 +1,7 @@
 # 换电脑继续剪辑
 
+本页保留早期能力记录；实际换机步骤以 `docs/new-computer-checklist.md` 和 `docs/local-capability-transfer.md` 为准，现行剪辑判断以 `docs/editorial-playbook.md` 为准。下文旧“单段全身开头”等审计描述不适用于上衣：上衣正文应半身开头；当前程序尚不能自动验收此品类差异。手机原片与配音母版流程见 `docs/phone-transfer-and-master.md`。
+
 ## 仓库能带走什么
 
 仓库保存程序、可编辑计划格式、创作者明确给出的剪辑规范、问题复盘和测试。根目录 `AGENTS.md` 会要求新的 Codex 使用 `.agents/skills/clothing-review-video-editor/SKILL.md`，再读取 `config/creator-editorial-profile.json` 和最新反馈。姜黄套装 v3 的失败镜头及纠正见 `docs/feedback/姜黄套装v3_创作者复评与问题复现.md`，v4 的结构通过与时长问题见 `docs/feedback/姜黄套装v4_重剪记录.md`。这些是供下一次剪辑执行的知识，不等于已经训练完成的自动模型。
