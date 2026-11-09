@@ -88,6 +88,20 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
         if item.transition is not None and (not isinstance(item.transition, dict) or
                                             item.transition.get("type", "cut") != "cut"):
             raise PlanError(f"第 {number} 段暂只支持硬切转场")
+        if item.garment_kind not in {None, "single_item", "outfit_set", "multi_color"}:
+            raise PlanError(f"第 {number} 段 garment_kind 无效")
+        if item.product_category not in {None, "top", "trousers", "skirt", "dress", "outfit_set"}:
+            raise PlanError(f"第 {number} 段 product_category 无效")
+        if item.product_component not in {None, "upper", "lower", "both"}:
+            raise PlanError(f"第 {number} 段 product_component 无效")
+        if item.shot_scale not in {None, "full_body", "half_body", "detail", "mixed_continuous"}:
+            raise PlanError(f"第 {number} 段 shot_scale 无效")
+        if item.editorial_stage not in {None, "intro", "appearance_material", "fit_function",
+                                      "side_back", "beauty_ending"}:
+            raise PlanError(f"第 {number} 段 editorial_stage 无效")
+        if item.wearing_state is not None and (not isinstance(item.wearing_state, str) or
+                                               not item.wearing_state.strip()):
+            raise PlanError(f"第 {number} 段 wearing_state 必须是非空字符串")
         source = resolve_source(source_root, item.source_file)
         if source not in durations:
             try:
@@ -126,7 +140,7 @@ def create_draft(source_root: Path, task_id: str, ffprobe: str | Path) -> dict:
     if not catalog:
         raise PlanError("素材目录没有可读取的视频")
     draft = EditDecisionList(task_id=task_id, status="draft", decisions=[],
-                             opening_overview=OpeningOverviewPlan(), version=3)
+                             opening_overview=OpeningOverviewPlan(), version=4)
     return {**asdict(draft), "source_catalog": catalog, "source_errors": errors}
 
 

@@ -51,7 +51,7 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
             else:
                 selected = next(item for item in items if item.shot_scale == scale)
                 seconds = (selected.end_time - selected.start_time) / selected.playback_rate
-                if abs(seconds - 0.6) > 1 / 30 + 0.001:
+                if abs(seconds - 0.6) > 0.001:
                     note("overview_view_duration",
                          f"{garment} 的{label}总览为 {seconds:.2f}s；创作者要求每段 0.6s（30fps 为 18 帧）。")
     if reference_has_baseline and not baseline:
@@ -106,6 +106,8 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
         kinds = {item.garment_kind for item in items if item.garment_kind}
         if len(kinds) > 1:
             note("inconsistent_garment_kind", f"{garment} 的 garment_kind 不一致：{sorted(kinds)}")
+        if plan.version >= 3 and not kinds:
+            note("garment_kind_required", f"{garment} 未标记 garment_kind，无法执行单品、套装或过色时长规则。")
         if kinds == {"outfit_set"}:
             duration = sum((item.end_time - item.start_time) / item.playback_rate
                            for item in items)
@@ -130,13 +132,35 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                            for item in items)
             if duration < 60:
                 note("single_item_too_short",
-                     f"{garment} 正文仅 {duration:.1f}s；普通单品目标 60–120s，不能因素材乱就压缩口播空间。")
+                     f"{garment} 正文仅 {duration:.1f}s；低于简单款有理由例外的 60s 下限。")
+            elif duration < 80:
+                note("single_item_below_target",
+                     f"{garment} 正文约 {duration:.1f}s；普通单品现行目标 80–120s，交付时须记录创作者认可的短款理由。")
             elif duration > 120:
                 note("single_item_over_target",
-                     f"{garment} 正文约 {duration:.1f}s，超过普通单品 60–120s 目标；确认确有信息量且无重复填充。")
+                     f"{garment} 正文约 {duration:.1f}s，超过普通单品 80–120s 目标；确认确有信息量且无重复填充。")
 
-        if not any(item.editorial_stage == "beauty_ending" for item in items):
+        endings = [item for item in items if item.editorial_stage == "beauty_ending"]
+        if not endings:
             note("missing_beauty_ending", f"{garment} 缺少讲解后的精美摆拍收尾。")
+        else:
+            ending_scales = {item.shot_scale for item in endings}
+            if "half_body" not in ending_scales:
+                note("ending_half_body_missing", f"{garment} 的精美收尾缺少半身展示。")
+            if "full_body" not in ending_scales:
+                note("ending_full_body_missing", f"{garment} 的精美收尾缺少全身展示；开头或总览不能抵扣。")
+
+        by_source: dict[str, list] = defaultdict(list)
+        for item in items:
+            by_source[item.source_file].append(item)
+        for source_file, source_items in by_source.items():
+            source_items.sort(key=lambda item: (item.start_time, item.end_time))
+            for previous, current in zip(source_items, source_items[1:]):
+                overlap = min(previous.end_time, current.end_time) - max(previous.start_time, current.start_time)
+                if overlap > 0.001:
+                    note("overlapping_body_ranges",
+                         f"{garment} 在 {source_file} 的 {previous.start_time:g}–{previous.end_time:g}s 与 "
+                         f"{current.start_time:g}–{current.end_time:g}s 重叠 {overlap:.2f}s；检查是否重复动作。")
     for garment in groups:
         if garment not in overview_groups:
             note("garment_missing_from_overview", f"{garment} 有正文，但总览没有对应镜头。")

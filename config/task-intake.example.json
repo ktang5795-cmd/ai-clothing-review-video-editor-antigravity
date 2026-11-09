@@ -19,6 +19,7 @@
       "source_hints": ["IMG_1587.MOV"],
       "required_components": ["upper", "lower"],
       "required_topics": ["整体", "上装面料版型", "下装花纹与腰腹", "侧背", "精美收尾"],
+      "required_wearing_states": [],
       "special_instructions": []
     }
   ],

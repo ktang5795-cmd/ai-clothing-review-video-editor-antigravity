@@ -38,17 +38,20 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
 
 `playback_rate` 默认 1.0，设成 2.0 表示选中的原素材区间以两倍速播放、输出时长减半；可填 0.25–8。它只改变视频速度，当前预览仍无源音频。不要把所有长片段机械设为 2 倍速：先对照成片确认动作起止，先剪掉等待、整理衣服和重复站姿，再只对确实需要保留的完整动作设置倍速。参考视频的时间压缩也可能由跳切造成，不能把抽帧对照直接当作精确倍速检测。问题与镜头差异持续记录在 `docs/feedback/`。
 
-正文片段可填写 `editorial_stage`：`intro`（整体引入）、`appearance_material`（外观/材质）、`fit_function`（功能/穿着效果）、`side_back`（侧背）、`beauty_ending`（精美摆拍）。审计会提示同一件衣服的阶段倒退；这些标签由审片者确认，程序无法凭标签验证画面内容或逐帧视线。最新创作者规范见 `config/creator-editorial-profile.json`。
+正文片段填写 `garment_kind`、`product_category`、`shot_scale` 和 `editorial_stage`。`editorial_stage` 使用 `intro`（整体引入）、`appearance_material`（外观/材质）、`fit_function`（功能/穿着效果）、`side_back`（侧背）、`beauty_ending`（精美摆拍）。需要分别覆盖的穿法结果填写 `wearing_state`，如 `folded_collar` 与 `stand_collar`；准备过程不能冒充完成状态。审计会检查元数据和阶段倒退，但程序无法凭标签验证画面内容或逐帧视线。最新创作者规范见 `config/creator-editorial-profile.json`。
 
 ```powershell
 & $py -m backend.planning validate --sources $sources --plan 'outputs\计划.json' --ffprobe $ffprobe
 & $py -m backend.quality_gate --plan 'outputs\计划.json' --scope episode --sources $sources --ffprobe $ffprobe --review 'outputs\审片记录.json' --reference-has-baseline
+& $py -m backend.delivery_check --plan 'outputs\计划.json' --sources $sources --ffprobe $ffprobe --review 'outputs\审片记录.json' --requirements 'outputs\交付要求.json' --output 'outputs\交付检查.json'
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe
 # 总览反复调整时可先只渲染开头，确认姿态和节奏后再重渲染整片：
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\开头校验.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --section title --section opening_overview
 # 修改计划后：
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --force
 ```
+
+`交付要求.json` 从 `config/delivery-requirements.example.json` 复制。普通单品默认至少80秒；创作者明确认可的简单款可把 `minimum_seconds` 写成60，并填写真实的 `creator_exception_reason`。需要分别出现的穿法写入 `required_wearing_states`，EDL 中对应稳定结果使用相同 `wearing_state`。内部草稿可以只跑前两项；对外声称可交付前必须运行严格交付检查。
 
 预览默认 720 高、30 fps、H.264、静音；用 `--height 1080` 可生成更高分辨率的 MP4。片段统一尺寸并保留画面比例，必要时加边。计划必须先有选段；目前不会自行从 8 套原始素材判断每件衣服、补拍用途或口播对应动作。原始文件只读，输出和缓存留在本地 `outputs/`，不会提交到 GitHub。
 

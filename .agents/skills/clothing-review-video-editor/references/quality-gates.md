@@ -7,9 +7,11 @@ Run `python -m backend.quality_gate --scope episode` as the machine-checkable pa
 - Every raw file is catalogued; short retakes remain candidates.
 - Garments are grouped by category, with no unexplained interleaving.
 - Opening overview contains half-body and full-body views for every included garment.
-- Each garment begins with exactly one continuous full-body beauty clip. The per-garment hook does not alternate near/far framing; half-body and detail footage begin with the explanation.
+- Each garment begins with exactly one continuous polished clip. Tops use half-body; trousers, skirts, dresses and sets use full-body. The hook does not alternate near/far framing.
 - After the hook, each garment keeps material topics together, keeps fit/function topics together, then shows side/back and ends with clean beauty footage.
-- Ordinary single items generally retain 60–120 seconds when the material supports it. Outfit sets retain 90–120 seconds and contain distinct upper and lower explanation footage.
+- Ordinary single items generally target 80–120 seconds. A 60–79 second simple-item exception records the creator reason. Outfit sets retain 90–120 seconds and contain distinct upper and lower explanation footage.
+- Every garment closes with reviewed half-body and full-body beauty footage; opening or overview clips do not satisfy closing coverage.
+- Required wearing states such as open/closed, stand/folded collar, tucked/untucked, and inner/outer are listed before delivery and covered by stable result footage.
 - No segment is kept merely to reach a duration target. Missing useful material is reported as missing or retake-needed.
 - Normal frontal clips have been watched continuously for gaze, expression, exposure, grooming, mirror checks, failed takes, and cut boundaries.
 - Opening and ending beauty footage receives the strictest review because it drives initial interest and final purchase confidence. Middle explanation cuts may be more frequent when the topic and action remain coherent.

@@ -47,6 +47,9 @@ class EditDecision:
     product_category: Literal["top", "trousers", "skirt", "dress", "outfit_set"] | None = None
     # A set must reserve useful explanation footage for both its upper and lower parts.
     product_component: Literal["upper", "lower", "both"] | None = None
+    # Stable result being demonstrated, such as stand_collar, open_front or tucked.
+    # Preparation and completed states must use different labels when both are kept.
+    wearing_state: str | None = None
     take_id: str | None = None
     visual_role: str | None = None
     # Framing is explicit so the per-garment hook can be checked separately from details.

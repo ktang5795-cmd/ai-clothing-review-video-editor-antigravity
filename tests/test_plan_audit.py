@@ -152,6 +152,14 @@ class PlanAuditTests(unittest.TestCase):
         codes = {row["code"] for row in audit_plan(EditDecisionList("overview", "draft", [half, full]))}
         self.assertNotIn("missing_overview_view", codes)
 
+    def test_overview_duration_is_exactly_point_six_seconds(self) -> None:
+        half = item("set", 0, .6, "套装", "opening_overview")
+        half.shot_scale = "half_body"
+        full = item("set", .6, 1.21, "套装", "opening_overview")
+        full.shot_scale = "full_body"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("overview", "draft", [half, full]))}
+        self.assertIn("overview_view_duration", codes)
+
     def test_single_item_duration_and_beauty_ending_are_checked(self) -> None:
         intro = item("top", 0, 5, "上衣", "garment_body")
         intro.garment_kind = "single_item"
@@ -160,6 +168,47 @@ class PlanAuditTests(unittest.TestCase):
         codes = {row["code"] for row in audit_plan(EditDecisionList("single", "draft", [intro]))}
         self.assertIn("single_item_too_short", codes)
         self.assertIn("missing_beauty_ending", codes)
+
+    def test_ending_requires_half_and_full_body_after_explanation(self) -> None:
+        intro = item("top", 0, 5, "上衣", "garment_body")
+        intro.editorial_stage = "intro"
+        intro.shot_scale = "half_body"
+        intro.product_category = "top"
+        intro.garment_kind = "single_item"
+        ending = item("top", 70, 80, "上衣", "garment_body")
+        ending.editorial_stage = "beauty_ending"
+        ending.shot_scale = "half_body"
+        ending.product_category = "top"
+        ending.garment_kind = "single_item"
+        codes = {row["code"] for row in audit_plan(
+            EditDecisionList("ending", "draft", [intro, ending], version=3))}
+        self.assertIn("ending_full_body_missing", codes)
+        ending_full = item("top", 80, 90, "上衣", "garment_body")
+        ending_full.editorial_stage = "beauty_ending"
+        ending_full.shot_scale = "full_body"
+        ending_full.product_category = "top"
+        ending_full.garment_kind = "single_item"
+        codes = {row["code"] for row in audit_plan(
+            EditDecisionList("ending", "draft", [intro, ending, ending_full], version=3))}
+        self.assertNotIn("ending_full_body_missing", codes)
+        self.assertNotIn("ending_half_body_missing", codes)
+
+    def test_overlapping_body_ranges_are_blocked(self) -> None:
+        first = item("same.mov", 10, 20, "上衣", "garment_body")
+        first.editorial_stage = "intro"
+        second = item("same.mov", 19, 25, "上衣", "garment_body")
+        second.editorial_stage = "appearance_material"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("overlap", "draft", [first, second]))}
+        self.assertIn("overlapping_body_ranges", codes)
+
+    def test_new_plan_requires_garment_kind_for_duration_rules(self) -> None:
+        intro = item("top", 0, 5, "上衣", "garment_body")
+        intro.editorial_stage = "intro"
+        intro.shot_scale = "half_body"
+        intro.product_category = "top"
+        codes = {row["code"] for row in audit_plan(
+            EditDecisionList("kind", "draft", [intro], version=3))}
+        self.assertIn("garment_kind_required", codes)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from backend.contracts import EditDecision, EditDecisionList, OpeningOverviewPlan
-from backend.planning import PlanError, ordered_decisions, resolve_source, validate_plan
+from backend.planning import PlanError, create_draft, ordered_decisions, resolve_source, validate_plan
 
 
 class PlanningTests(unittest.TestCase):
@@ -53,6 +53,29 @@ class PlanningTests(unittest.TestCase):
         plan = EditDecisionList("test", "draft", items)
         self.assertEqual([d.reason for d in ordered_decisions(plan)],
                          ["总览", "身材基线", "正文"])
+
+    def test_rejects_empty_wearing_state_and_invalid_category(self) -> None:
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            root = Path(directory)
+            (root / "source.mov").touch()
+            decision = EditDecision("s1", "source.mov", 0, 2, "展示", .8,
+                                    wearing_state=" ")
+            with patch("backend.planning.probe_media") as probe:
+                probe.return_value.duration_seconds = 10
+                with self.assertRaisesRegex(PlanError, "wearing_state"):
+                    validate_plan(EditDecisionList("test", "draft", [decision]), root, "ffprobe")
+            decision.wearing_state = "normal"
+            decision.product_category = "coat"
+            with self.assertRaisesRegex(PlanError, "product_category"):
+                validate_plan(EditDecisionList("test", "draft", [decision]), root, "ffprobe")
+
+    def test_new_draft_uses_current_schema_version(self) -> None:
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            root = Path(directory)
+            (root / "source.mov").touch()
+            with patch("backend.planning.media_info_dict", return_value={"duration_seconds": 10}):
+                draft = create_draft(root, "new", "ffprobe")
+        self.assertEqual(draft["version"], 4)
 
 
 if __name__ == "__main__":

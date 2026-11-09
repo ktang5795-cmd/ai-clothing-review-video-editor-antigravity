@@ -35,7 +35,7 @@ Git 不带视频、历史成片、转写、抽帧、预览、模型、FFmpeg、P
 python -m backend.quality_gate --plan outputs/计划.json --scope episode --sources D:/本期原素材 --ffprobe ffprobe --review outputs/审片记录.json
 ```
 
-7. `ready: true` 只表示可机器检查项通过；整期还需运行 `backend.delivery_check` 并完成连续审片、疑点逐帧和逐切口核验。再渲染静音预览，按真实口播默念。创作者未确认前不得标为最终完成。视频回传与高画质母版见 `docs/phone-transfer-and-master.md`。
+7. 从 `config/delivery-requirements.example.json` 复制本期交付要求，列出每款最低时长、短款创作者理由和必须覆盖的穿法状态。`ready: true` 只表示基础机器检查通过；整期还需运行 `backend.delivery_check` 并完成连续审片、疑点逐帧和逐切口核验。再渲染静音预览，按真实口播默念。创作者未确认前不得标为最终完成。视频回传与高画质母版见 `docs/phone-transfer-and-master.md`。
 
 ## 4. 换机后能达到什么程度
 
