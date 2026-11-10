@@ -69,8 +69,14 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
             raise RenderError('审片未通过：' + '；'.join(f['message'] for f in blockers[:8]))
     source_root = source_root.resolve()
     output = output.resolve()
-    if output.is_relative_to(source_root) or output == plan_path.resolve():
-        raise RenderError("输出不能覆盖原始素材或计划文件")
+    if output == plan_path.resolve():
+        raise RenderError("输出不能覆盖剪辑计划文件")
+    # Some tasks keep raw files directly in the task root and renders in a child
+    # results directory. A new child output is safe; an existing file there
+    # could be original media, so never allow --force to replace it.
+    if output.is_relative_to(source_root):
+        if output.parent == source_root or output.exists():
+            raise RenderError("素材目录内只能新建子目录输出，不能覆盖已有文件")
     if output.exists() and not force:
         raise RenderError(f"输出已存在；确认重渲染后使用 --force：{output}")
     if output.suffix.lower() != ".mp4":

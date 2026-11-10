@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from backend.media_probe import probe_media
-from backend.render import render_plan
+from backend.render import RenderError, render_plan
 
 
 def executable(name: str) -> str | None:
@@ -37,6 +37,16 @@ class RenderSpeedTests(unittest.TestCase):
             output = render_plan(plan, sources, folder / "preview.mp4", ffmpeg, ffprobe,
                                  height=320)
             self.assertAlmostEqual(probe_media(output, ffprobe).duration_seconds, 2, delta=0.2)
+
+            nested_output = sources / "results" / "preview.mp4"
+            render_plan(plan, sources, nested_output, ffmpeg, ffprobe, height=320)
+            self.assertTrue(nested_output.is_file())
+            with self.assertRaises(RenderError):
+                render_plan(plan, sources, nested_output, ffmpeg, ffprobe,
+                            height=320, force=True)
+            with self.assertRaises(RenderError):
+                render_plan(plan, sources, source, ffmpeg, ffprobe,
+                            height=320, force=True)
 
 
 if __name__ == "__main__":
