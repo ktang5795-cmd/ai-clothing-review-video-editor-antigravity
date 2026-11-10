@@ -20,7 +20,7 @@
     "implementation_status": "规范已修正，程序已检查品类开头与结尾双景别元数据；标签真实画面仍需连续审片。视频v1待修订，本轮未生成新版"
   },
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
-  "implementation_status": "编辑规范已记录；总览精确0.6秒、按品类正文开头、单品与套装时长、套装上下装覆盖、精美结尾双景别、正文区间重叠及交付穿法状态已接入检查，画面语义和逐帧眼神仍需人工审片",
+  "implementation_status": "编辑规范已记录；总览精确0.6秒、按品类正文开头、套装上下装覆盖、精美结尾双景别、正文区间重叠及交付穿法状态已接入检查；时长范围仅作容量提示，画面语义和逐帧眼神仍需人工审片",
   "opening": {
     "title_max_seconds": 5,
     "overview_views_per_garment": [
@@ -69,7 +69,9 @@
       60,
       150
     ],
-    "maximum_interpretation": "通常80–120秒；简单款有明确理由才60秒；历史150秒边界不替代容量和例外审查",
+    "maximum_interpretation": "80–120秒仅为容量参考；默认保留全部独立有效内容形成充分长版，由创作者按真实口播做减法，不设机械上下限",
+    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
+    "duration_gate_policy": "advisory_only",
     "exceptions": [
       "套装",
       "细节丰富的外套或上衣",
@@ -80,11 +82,11 @@
         90,
         120
       ],
-      "reason": "套装需要给上装和下装分别留出完整口播空间；约60秒通常不足",
+      "reason": "套装需要给上装和下装分别留出完整口播空间；90–120秒只作容量参考，信息覆盖优先",
       "require_upper_explanation": true,
       "require_lower_explanation": true,
       "component_sequence": "整体建立后，按实际内容分别完成上装与下装的外观材质、版型和穿着效果，再进入侧背与精美摆拍",
-      "do_not_pad": "时长不足时继续寻找有信息量的有效动作或补拍，不重复静止镜头、不放回偏眼、走光、整理和失败动作",
+      "do_not_pad": "继续寻找有信息量的有效动作；不重复静止镜头、不放回偏眼、走光、整理和失败动作。超过120秒的独立有效内容可留给创作者做减法",
       "audit_fields": {
         "garment_kind": "outfit_set",
         "product_component": [
@@ -173,12 +175,12 @@
   },
   "priority_correction_v2_feedback": {
     "source": "docs/feedback/整期v2_创作者复评_穿法与容量.md",
+    "duration_guidance_status": "已由priority_correction_20261110修正为容量参考，不作为硬门禁",
     "ordinary_target_seconds": [
       80,
       120
     ],
-    "simple_item_minimum_seconds": 60,
-    "shorter_requires_creator_reason": true,
+    "historical_simple_item_reference_seconds": 60,
     "reject_all_hair_adjustments": true,
     "wearing_states_require_separate_result_coverage": true,
     "green_v2_60_5_seconds": "creator_approved_case_only"
@@ -220,6 +222,20 @@
       "意外暴露"
     ],
     "review_scope": "全款语义与锚点核对，不是全片逐帧视觉验收"
+  },
+  "priority_correction_20261110": {
+    "source": "docs/feedback/20261110_充分长版与时长规则确认.md",
+    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
+    "duration_ranges_are_advisory": true,
+    "do_not_cut_useful_content_at_target_maximum": true,
+    "do_not_pad_to_target_minimum": true,
+    "hard_requirements_remain": [
+      "废镜头由剪辑方先排除",
+      "套装上下装信息覆盖",
+      "必需穿法稳定结果",
+      "主题与动作顺序",
+      "连续审片与切口复核"
+    ]
   },
   "priority_correction_20261108": {
     "source": "docs/feedback/20261108_正文开头按品类确认.md",

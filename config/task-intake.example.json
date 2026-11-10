@@ -3,6 +3,8 @@
   "source_root": "请在本机填写，不提交绝对路径",
   "reference_root": "可选：历史成片或对应原素材的本机目录",
   "episode": {
+    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
+    "creator_requested_duration_seconds": null,
     "category_groups": ["外套", "上衣", "套装"],
     "body_order": [],
     "overview_order": [],

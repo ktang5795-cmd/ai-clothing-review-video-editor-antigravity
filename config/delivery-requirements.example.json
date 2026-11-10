@@ -1,11 +1,10 @@
 {
   "姜黄套装": {
-    "minimum_seconds": 90,
+    "target_seconds": [90, 120],
     "required_wearing_states": ["normal_front", "side_back_result"]
   },
   "简单上衣": {
-    "minimum_seconds": 60,
-    "creator_exception_reason": "仅在创作者明确确认该款讲解较少时填写",
+    "target_seconds": [80, 120],
     "required_wearing_states": ["folded_collar", "stand_collar"]
   }
 }

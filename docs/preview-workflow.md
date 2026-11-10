@@ -51,7 +51,7 @@ $reference = 'D:\历史成片.mov' # 可选；只处理本次素材时省略 --r
 & $py -m backend.render --sources $sources --plan 'outputs\计划.json' --output 'outputs\无口播预览.mp4' --ffmpeg $ffmpeg --ffprobe $ffprobe --force
 ```
 
-`交付要求.json` 从 `config/delivery-requirements.example.json` 复制。普通单品默认至少80秒；创作者明确认可的简单款可把 `minimum_seconds` 写成60，并填写真实的 `creator_exception_reason`。需要分别出现的穿法写入 `required_wearing_states`，EDL 中对应稳定结果使用相同 `wearing_state`。内部草稿可以只跑前两项；对外声称可交付前必须运行严格交付检查。
+`交付要求.json` 从 `config/delivery-requirements.example.json` 复制。`target_seconds` 是容量参考，超出范围只写入 `duration_advisories`，不阻断交付；旧文件的 `minimum_seconds` 也只按兼容性提示处理。需要分别出现的穿法写入 `required_wearing_states`，EDL 中对应稳定结果使用相同 `wearing_state`。内部草稿可以只跑前两项；对外声称可交付前必须运行严格交付检查。
 
 预览默认 720 高、30 fps、H.264、静音；用 `--height 1080` 可生成更高分辨率的 MP4。片段统一尺寸并保留画面比例，必要时加边。计划必须先有选段；目前不会自行从 8 套原始素材判断每件衣服、补拍用途或口播对应动作。原始文件只读，输出和缓存留在本地 `outputs/`，不会提交到 GitHub。
 

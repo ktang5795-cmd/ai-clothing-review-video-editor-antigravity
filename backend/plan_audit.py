@@ -107,16 +107,16 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
         if len(kinds) > 1:
             note("inconsistent_garment_kind", f"{garment} 的 garment_kind 不一致：{sorted(kinds)}")
         if plan.version >= 3 and not kinds:
-            note("garment_kind_required", f"{garment} 未标记 garment_kind，无法执行单品、套装或过色时长规则。")
+            note("garment_kind_required", f"{garment} 未标记 garment_kind，无法执行容量提示、套装覆盖或过色规则。")
         if kinds == {"outfit_set"}:
             duration = sum((item.end_time - item.start_time) / item.playback_rate
                            for item in items)
             if duration < 90:
                 note("outfit_set_too_short",
-                     f"{garment} 正文仅 {duration:.1f}s；套装要给上下装分别留口播空间，目标 90–120s。")
+                     f"{garment} 正文约 {duration:.1f}s，低于套装90–120s容量参考；继续核对上下装信息是否完整，不能据此自动判废或塞镜头。")
             elif duration > 120:
                 note("outfit_set_over_target",
-                     f"{garment} 正文约 {duration:.1f}s，超过套装 90–120s 目标；确认细节确有需要且没有重复填充。")
+                     f"{garment} 正文约 {duration:.1f}s，超过套装90–120s容量参考；有效独立内容可保留供创作者做减法，仅检查废片和同义重复。")
             explanation = [item for item in items
                            if item.editorial_stage in {"appearance_material", "fit_function"}]
             components = {item.product_component for item in explanation
@@ -132,13 +132,13 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                            for item in items)
             if duration < 60:
                 note("single_item_too_short",
-                     f"{garment} 正文仅 {duration:.1f}s；低于简单款有理由例外的 60s 下限。")
+                     f"{garment} 正文约 {duration:.1f}s，容量偏短；继续检查是否漏掉独立有效内容，但不以固定秒数判定不合格。")
             elif duration < 80:
                 note("single_item_below_target",
-                     f"{garment} 正文约 {duration:.1f}s；普通单品现行目标 80–120s，交付时须记录创作者认可的短款理由。")
+                     f"{garment} 正文约 {duration:.1f}s，低于80–120s容量参考；核对信息覆盖和实际口播，不要求为秒数补片。")
             elif duration > 120:
                 note("single_item_over_target",
-                     f"{garment} 正文约 {duration:.1f}s，超过普通单品 80–120s 目标；确认确有信息量且无重复填充。")
+                     f"{garment} 正文约 {duration:.1f}s，超过80–120s容量参考；独立有效内容可进入充分长版供创作者删减。")
 
         endings = [item for item in items if item.editorial_stage == "beauty_ending"]
         if not endings:

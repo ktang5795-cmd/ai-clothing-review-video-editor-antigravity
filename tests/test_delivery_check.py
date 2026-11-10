@@ -25,7 +25,7 @@ class DeliveryCheckTests(unittest.TestCase):
         self.assertFalse(report["delivery_ready"])
         self.assertIn("上衣: wearing_state_missing: stand_collar", report["delivery_failures"])
 
-    def test_short_exception_requires_creator_reason(self):
+    def test_duration_target_is_advisory_not_delivery_failure(self):
         evidence = {"status": "playback_reviewed", "observation": "简单款已确认",
                     "selection": ["a.mov", 0, 60, 1], "event_ids": []}
         clip = EditDecision("s1", "a.mov", 0, 60, "简单款", .9,
@@ -35,15 +35,29 @@ class DeliveryCheckTests(unittest.TestCase):
         with patch("backend.delivery_check.run_quality_gate",
                    side_effect=[{"ready": True}, {"ready": True}]), \
                 patch("backend.delivery_check.load_plan", return_value=plan):
-            missing = check_delivery("plan.json", "sources", "review.json", {
-                "上衣": {"minimum_seconds": 60}
+            report = check_delivery("plan.json", "sources", "review.json", {
+                "上衣": {"target_seconds": [80, 120]}
             })
-            accepted = check_delivery("plan.json", "sources", "review.json", {
-                "上衣": {"minimum_seconds": 60,
-                         "creator_exception_reason": "创作者确认简单款60秒足够"}
+        self.assertTrue(report["delivery_ready"])
+        self.assertEqual(report["delivery_failures"], [])
+        self.assertIn("上衣: 60.0s outside advisory 80–120s",
+                      report["duration_advisories"])
+
+    def test_legacy_minimum_is_advisory_for_old_requirement_files(self):
+        evidence = {"status": "playback_reviewed", "observation": "有效内容已审",
+                    "selection": ["a.mov", 0, 50, 1], "event_ids": []}
+        clip = EditDecision("s1", "a.mov", 0, 50, "有效内容", .9,
+                            garment_id="上衣", review_evidence=evidence)
+        plan = EditDecisionList("delivery", "draft", [clip], version=3)
+        with patch("backend.delivery_check.run_quality_gate",
+                   return_value={"ready": True}), \
+                patch("backend.delivery_check.load_plan", return_value=plan):
+            report = check_delivery("plan.json", "sources", "review.json", {
+                "上衣": {"minimum_seconds": 80}
             })
-        self.assertIn("上衣: unexplained_short_exception", missing["delivery_failures"])
-        self.assertTrue(accepted["delivery_ready"])
+        self.assertTrue(report["delivery_ready"])
+        self.assertIn("上衣: 50.0s below legacy advisory 80s",
+                      report["duration_advisories"])
 
     def test_requirement_for_missing_garment_is_blocking(self):
         plan = EditDecisionList("delivery", "draft", [], version=4)

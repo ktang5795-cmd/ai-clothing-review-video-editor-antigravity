@@ -27,6 +27,7 @@ def check_delivery(plan_path, sources, review_path, requirements, ffprobe="ffpro
     totals = defaultdict(float)
     states = defaultdict(set)
     failures = []
+    duration_advisories = []
 
     for decision in plan.decisions:
         if decision.timeline_section == "garment_body":
@@ -47,14 +48,31 @@ def check_delivery(plan_path, sources, review_path, requirements, ffprobe="ffpro
         requirement = requirements.get(garment, {})
         if not isinstance(requirement, dict):
             raise ValueError(f"{garment}: requirement must be an object")
-        minimum = requirement.get("minimum_seconds", 80)
-        if (not isinstance(minimum, (int, float)) or isinstance(minimum, bool)
-                or minimum < 60):
-            raise ValueError("minimum_seconds must be at least 60")
-        if minimum < 80 and not requirement.get("creator_exception_reason"):
-            failures.append(f"{garment}: unexplained_short_exception")
-        if seconds + 1e-6 < minimum:
-            failures.append(f"{garment}: {seconds:.1f}s < {minimum}s")
+        target = requirement.get("target_seconds")
+        legacy_minimum = requirement.get("minimum_seconds")
+        if target is not None:
+            if (not isinstance(target, list) or len(target) != 2
+                    or not all(isinstance(value, (int, float))
+                               and not isinstance(value, bool) and value > 0
+                               for value in target)
+                    or target[0] > target[1]):
+                raise ValueError(
+                    f"{garment}: target_seconds must be [positive_min, positive_max]"
+                )
+            if seconds < target[0] or seconds > target[1]:
+                duration_advisories.append(
+                    f"{garment}: {seconds:.1f}s outside advisory "
+                    f"{target[0]}–{target[1]}s"
+                )
+        elif legacy_minimum is not None:
+            if (not isinstance(legacy_minimum, (int, float))
+                    or isinstance(legacy_minimum, bool) or legacy_minimum <= 0):
+                raise ValueError("minimum_seconds must be positive")
+            if seconds + 1e-6 < legacy_minimum:
+                duration_advisories.append(
+                    f"{garment}: {seconds:.1f}s below legacy advisory "
+                    f"{legacy_minimum}s"
+                )
 
         required_states = requirement.get("required_wearing_states", [])
         if (not isinstance(required_states, list) or
@@ -67,6 +85,7 @@ def check_delivery(plan_path, sources, review_path, requirements, ffprobe="ffpro
                 failures.append(f"{garment}: wearing_state_missing: {state}")
 
     report["delivery_failures"] = list(dict.fromkeys(failures))
+    report["duration_advisories"] = list(dict.fromkeys(duration_advisories))
     report["delivery_ready"] = report["ready"] and not failures
     return report
 

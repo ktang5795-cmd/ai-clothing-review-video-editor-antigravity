@@ -3,6 +3,11 @@
   "creator_editorial_profile": "config/creator-editorial-profile.json",
   "precedence": "当次明确指令优先，其次2026-11-06创作者本人规范，再次历史参考推断；此配置不是已实现的视觉识别能力",
   "selection": {
+    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
+    "duration_ranges_are_advisory": true,
+    "keep_independently_useful_reviewed_material": true,
+    "do_not_cut_at_target_maximum": true,
+    "do_not_pad_to_target_minimum": true,
     "minimum_clip_seconds": 1.0,
     "maximum_clip_seconds": null,
     "require_explanation": true,
