@@ -2,6 +2,28 @@
   "version": 2,
   "cases": [
     {
+      "id": "black_trouser_waist_drawstring_distinction",
+      "title": "裤腰短暂拉动与系绳调节不可混称弹力",
+      "triggers": ["裤腰", "系绳", "腰腹展示", "功能演示"],
+      "source": "IMG_1851.MOV",
+      "candidate_seconds": [43.5, 51.5],
+      "observed": "约45.5秒有短暂裤腰动作；47.5和49秒高分辨率帧可见手持系绳向外拉。普通腰腹皮肤可见，所查三帧未见内衣。",
+      "previous_error": "只看全身缩略抽帧，把整段笼统写成拉裤腰和松量；容易误配弹力口播",
+      "rule": "先辨认手实际抓的是裤腰、系绳还是衣服，再写口播提示。普通腰部皮肤露出不自动弃选；意外内衣暴露仍需连续检查。",
+      "status": "局部高分辨率抽帧确认物件；完整动作、走光和切口待连续审片",
+      "report": "docs/analysis/20261112_黑裤加密抽帧动作边界.md"
+    },
+    {
+      "id": "black_trouser_face_screen_invalidates_wide_candidates",
+      "title": "全身缩略图不能放行宽区间眼神",
+      "source": "IMG_1850.MOV + IMG_1851.MOV",
+      "candidate_seconds": [10.5, 17.8],
+      "observed": "脸部放大抽帧发现1850原开头多次偏眼/低头，1851原91-100秒结尾也有类似画面；v1宽区间已撤",
+      "rule": "普通正面片段先逐段放大脸部筛查，再正常速度连续播放和逐帧确认；缩窄后要重新核容量，不能把被撤的废帧加回。",
+      "status": "v2候选缩窄，仍未逐帧验收或创作者确认",
+      "report": "docs/analysis/20261112_黑裤加密抽帧动作边界.md"
+    },
+    {
       "id": "bilateral_mobility_complete",
       "title": "下蹲及两侧抬腿是完整功能演示，不能只保留一侧",
       "triggers": ["套装", "裤子", "抬腿", "下蹲", "活动空间", "弹力测试"],
