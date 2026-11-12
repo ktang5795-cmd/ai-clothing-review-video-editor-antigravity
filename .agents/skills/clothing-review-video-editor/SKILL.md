@@ -12,6 +12,7 @@ Create an explainable silent edit from raw footage so the creator can record voi
 ## Before selecting clips
 
 1. On a new computer, run `python -m backend.doctor` first and follow `docs/new-computer-checklist.md`. Read `config/creator-editorial-profile.json` and the newest entries linked from `docs/feedback/README.md`. If the task uses historical references, also read the relevant file under `docs/analysis/`.
+   Check `docs/analysis/20261112_历史对照复盘覆盖与待办.md` before calling any historical comparison complete; sampled source anchors and full-length ASR do not establish shot-by-shot, frame-accurate review.
 2. Copy and fill `config/task-intake.example.json` for the local task. Explicit creator instructions and garment/category/component mapping take priority over filename guesses.
 3. Inventory every raw file, including short retakes. Group by garment, category, component, color, and take. Capture date and filename are clues, not edit order.
 4. Keep reference videos and raw footage read-only. Never render from a published reference video or commit user media.
