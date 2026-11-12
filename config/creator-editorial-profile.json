@@ -1,5 +1,15 @@
 {
   "version": 6,
+  "priority_correction_20261112": {
+    "source": "docs/feedback/20261112_先解决返工与逐期学习闭环.md",
+    "source_events_before_edl": true,
+    "do_not_shrink_required_events_to_fit_selected_ranges": true,
+    "unknown_action_policy": "登记uncertain_ranges及疑问；不是明确弃选，也不能自动选用",
+    "skin_visibility_policy": "露腰或普通皮肤露出不自动等同意外内衣暴露；结合功能用途、可见物和创作者案例判断，不确定则待判",
+    "episode_policy": "逐款按单款修订同等标准连续审片通过，再组装整期；基础筛废不转交创作者",
+    "learning_policy": "每期参考成片→原片→我方EDL核对，追查误删和待判画面，更新有条件案例与可检查测试；下一期首次结果才验证迁移",
+    "gray_v9_status": "第二侧抬腿被误删，仍不合格，不作验收模板"
+  },
   "recorded_date": "2026-11-08",
   "priority_correction_20261107": {
     "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",

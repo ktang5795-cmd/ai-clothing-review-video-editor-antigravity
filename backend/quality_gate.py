@@ -20,6 +20,7 @@ COMMON_BLOCKERS = {
     "ending_half_body_missing", "ending_full_body_missing", "overlapping_body_ranges",
     "interleaved_garments", "rejected_overlap", "unreviewed_clip", "stale_evidence",
     "invalid_event_claim", "missing_required_action", "invalid_ledger",
+    "selected_uncertain_range",
 }
 EPISODE_BLOCKERS = {
     "missing_title", "missing_overview", "missing_overview_view",
@@ -35,7 +36,7 @@ def classify_findings(findings: list[dict], scope: str, status: str) -> list[dic
         code = finding["code"]
         severity = "blocker" if code in blocking else "warning"
         if code == "playback_pending":
-            severity = "warning" if status == "draft" else "blocker"
+            severity = "blocker"
         result.append({**finding, "severity": severity})
     return result
 

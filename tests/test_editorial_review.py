@@ -57,6 +57,29 @@ class EditorialReviewTests(unittest.TestCase):
         self.ledger['rejected_ranges'][0]['end_time'] = float('nan')
         self.assertEqual(self.codes(self.clip), {'invalid_ledger'})
 
+    def test_uncertain_is_not_rejected_but_cannot_be_selected(self):
+        self.ledger['uncertain_ranges'] = [{'source_file': 'a.mov', 'start_time': 96,
+            'end_time': 98, 'reason': '尚未区分功能操作与整理'}]
+        self.assertIn('selected_uncertain_range', self.codes(self.clip))
+        self.assertNotIn('rejected_overlap', self.codes(self.clip))
+        self.assert_render_blocked(EditDecisionList('test', 'draft', [self.clip]), True)
+
+    def test_invalid_uncertainty_range_fails_closed(self):
+        self.ledger['uncertain_ranges'] = [{'source_file': 'a.mov', 'start_time': 96,
+            'end_time': 95, 'reason': '未知动作'}]
+        self.assertEqual(self.codes(self.clip), {'invalid_ledger'})
+
+    def test_bilateral_test_cannot_drop_second_leg_for_smooth_cut(self):
+        # Required events originate in the source audit, before editing the EDL.
+        self.ledger['events'].append({'id': 'second_leg', 'source_file': 'a.mov',
+            'start_time': 99, 'end_time': 102, 'required': True, 'reason': '另一只脚抬起到落地'})
+        self.assertIn('missing_required_action', self.codes(self.clip))
+        second = replace(self.clip, start_time=99, end_time=102,
+            review_evidence={'selection': ['a.mov', 99, 102, 1], 'status': 'sampled',
+                             'observation': '另一只脚完整测试', 'event_ids': ['second_leg']})
+        codes = {x['code'] for x in review_findings(EditDecisionList('test', 'draft', [self.clip, second]), self.ledger)}
+        self.assertNotIn('missing_required_action', codes)
+
     def test_render_blocks_rejected_range_before_encoding(self):
         clip = replace(self.clip, start_time=103, end_time=109)
         self.assert_render_blocked(EditDecisionList('test', 'draft', [clip]), True)
@@ -66,6 +89,11 @@ class EditorialReviewTests(unittest.TestCase):
 
     def test_approved_requires_playback_review(self):
         self.assert_render_blocked(EditDecisionList('test', 'approved', [self.clip]), True)
+
+    def test_episode_draft_cannot_skip_or_downgrade_review(self):
+        clips = [replace(self.clip, garment_id='first'), replace(self.clip, garment_id='second')]
+        for with_ledger in (False, True):
+            self.assert_render_blocked(EditDecisionList('test', 'draft', clips), with_ledger)
 
     def assert_render_blocked(self, plan, with_ledger):
         with TemporaryDirectory(dir=Path.cwd()) as directory:

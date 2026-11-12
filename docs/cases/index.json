@@ -2,6 +2,18 @@
   "version": 2,
   "cases": [
     {
+      "id": "bilateral_mobility_complete",
+      "title": "下蹲及两侧抬腿是完整功能演示，不能只保留一侧",
+      "triggers": ["套装", "裤子", "抬腿", "下蹲", "活动空间", "弹力测试"],
+      "source": "IMG_1841.MOV",
+      "candidate_seconds": [40, 46.5],
+      "previous_error": "v9为修正切口将动作截到43秒，只留下第一侧；又同步缩短required事件，导致机器检查未发现缺失",
+      "rule": "先理解下蹲、起身、两侧抬腿及各自回落，分别建立必需事件；切点必须服务完整演示。不能为顺滑删除另一侧或更改事件定义掩盖遗漏。后续撩发单独排除。",
+      "counterexample": "若创作者明确只需一侧，按本次指令；不能泛化成所有衣服都必须抬两只脚",
+      "status": "用户确认两侧都要；候选切点仍未连续验收，v9不合格",
+      "report": "docs/feedback/20261112_先解决返工与逐期学习闭环.md"
+    },
+    {
       "id": "opening_clothes_drop",
       "title": "抱衣开场必须保留扔下结果",
       "source": "ARTB3884.MOV",

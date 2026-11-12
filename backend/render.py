@@ -54,6 +54,10 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
     plan = load_plan(plan_path)
     validate_plan(plan, source_root, ffprobe)
     selected = select_render_decisions(plan, sections)
+    multiple_garments = len({item.garment_id for item in selected
+                            if item.timeline_section == 'garment_body'}) > 1
+    if multiple_garments and review_path is None:
+        raise RenderError('整期拼接必须提供逐款审片记录，不能用草稿模式跳过')
     if plan.status != 'draft' and review_path is None:
         raise RenderError('已批准计划必须提供 --review 动作与弃选记录')
     if review_path is not None:
@@ -64,7 +68,8 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
             findings = review_findings(plan, ledger)
         except (OSError, ValueError) as exc:
             raise RenderError(f'无法读取审片记录：{exc}') from exc
-        blockers = [f for f in findings if f['code'] != 'playback_pending' or plan.status != 'draft']
+        blockers = [f for f in findings if f['code'] != 'playback_pending'
+                    or plan.status != 'draft' or multiple_garments]
         if blockers:
             raise RenderError('审片未通过：' + '；'.join(f['message'] for f in blockers[:8]))
     source_root = source_root.resolve()

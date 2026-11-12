@@ -17,10 +17,11 @@ def review_findings(plan, ledger: dict) -> list[dict]:
 
     events = ledger.get('events', [])
     rejected = ledger.get('rejected_ranges', [])
-    if not isinstance(events, list) or not isinstance(rejected, list):
+    uncertain = ledger.get('uncertain_ranges', [])
+    if not all(isinstance(items, list) for items in (events, rejected, uncertain)):
         return [{'code': 'invalid_ledger', 'message': '动作与弃选区间必须是列表'}]
     ids = set()
-    for entry in events + rejected:
+    for entry in events + rejected + uncertain:
         if not isinstance(entry, dict):
             return [{'code': 'invalid_ledger', 'message': '区间必须是对象'}]
         if entry.get('timeline_section') is not None and entry['timeline_section'] not in SECTION_ORDER:
@@ -39,6 +40,11 @@ def review_findings(plan, ledger: dict) -> list[dict]:
 
     covered = set()
     for index, clip in enumerate(plan.decisions, 1):
+        for pending in uncertain:
+            if (pending.get('timeline_section') in (None, clip.timeline_section) and
+                    clip.source_file == pending['source_file'] and
+                    min(clip.end_time, pending['end_time']) - max(clip.start_time, pending['start_time']) > 0.001):
+                note('selected_uncertain_range', f'第 {index} 段使用尚未理解或确认的画面：{pending["reason"]}')
         for bad in rejected:
             if (bad.get('timeline_section') in (None, clip.timeline_section) and
                     clip.source_file == bad['source_file'] and

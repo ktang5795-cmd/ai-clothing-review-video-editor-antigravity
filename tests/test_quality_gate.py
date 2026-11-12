@@ -20,9 +20,14 @@ class QualityGateTests(unittest.TestCase):
         self.assertEqual(classify_findings(findings, "garment", "draft")[0]["severity"],
                          "warning")
 
-    def test_playback_pending_blocks_only_after_approval(self):
+    def test_playback_pending_blocks_draft_and_approved_readiness(self):
         finding = [{"code": "playback_pending", "message": "待播放"}]
         self.assertEqual(classify_findings(finding, "garment", "draft")[0]["severity"],
-                         "warning")
+                         "blocker")
         self.assertEqual(classify_findings(finding, "garment", "approved")[0]["severity"],
                          "blocker")
+
+    def test_uncertain_selected_action_blocks_both_scopes(self):
+        finding = [{"code": "selected_uncertain_range", "message": "动作含义未知"}]
+        for scope in ("garment", "episode"):
+            self.assertEqual(classify_findings(finding, scope, "draft")[0]["severity"], "blocker")
