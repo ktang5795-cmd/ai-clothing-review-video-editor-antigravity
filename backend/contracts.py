@@ -56,6 +56,8 @@ class EditDecision:
     shot_scale: Literal["full_body", "half_body", "detail", "mixed_continuous"] | None = None
     # Manually assigned narrative stage; a plan audit can check ordering, not visual truth.
     editorial_stage: Literal["intro", "appearance_material", "fit_function", "side_back", "beauty_ending"] | None = None
+    # Explicitly documented case-specific order, never inferred from a role label.
+    sequence_exception: Literal["mobility_after_side_back"] | None = None
     suggested_voiceover_cue: str | None = None
     timeline_section: Literal["title", "opening_overview", "baseline", "garment_body", "ending"] = "garment_body"
     display_order: int | None = None

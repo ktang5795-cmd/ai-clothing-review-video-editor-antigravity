@@ -2,6 +2,16 @@
   "version": 2,
   "cases": [
     {
+      "id": "trouser_mobility_after_side_back",
+      "title": "黑裤参考先展示侧背再做活动测试",
+      "triggers": ["裤子", "侧背", "蹲起", "抬腿", "口播顺序"],
+      "reference_approx_seconds": [693, 705],
+      "source": "IMG_1851.MOV",
+      "rule": "当期口播先侧背后活动时，可在裤子EDL的活动段显式写 sequence_exception=mobility_after_side_back；必需完整动作与切口仍要验收。不能据此允许材质回插或结尾后再讲解。",
+      "status": "压缩参考每3秒字幕/画面索引确认主题顺序；精确镜头切口及源片仍待连续审片",
+      "report": "docs/analysis/20261112_黑裤加密抽帧动作边界.md"
+    },
+    {
       "id": "black_trouser_waist_drawstring_distinction",
       "title": "裤腰短暂拉动与系绳调节不可混称弹力",
       "triggers": ["裤腰", "系绳", "腰腹展示", "功能演示"],

@@ -15,7 +15,7 @@ COMMON_BLOCKERS = {
     "missing_garment_id", "missing_story_beat", "missing_garment_intro",
     "fragmented_garment_intro", "intro_scale_unlabeled", "intro_scale_mismatch",
     "inconsistent_product_category", "product_category_required", "garment_kind_required",
-    "editorial_stage_backtrack", "inconsistent_garment_kind",
+    "editorial_stage_backtrack", "invalid_sequence_exception", "inconsistent_garment_kind",
     "outfit_set_component_missing", "missing_beauty_ending",
     "ending_half_body_missing", "ending_full_body_missing", "overlapping_body_ranges",
     "interleaved_garments", "rejected_overlap", "unreviewed_clip", "stale_evidence",

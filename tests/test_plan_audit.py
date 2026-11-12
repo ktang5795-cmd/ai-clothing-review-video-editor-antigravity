@@ -64,6 +64,42 @@ class PlanAuditTests(unittest.TestCase):
         codes = [row["code"] for row in audit_plan(plan)]
         self.assertEqual(codes.count("editorial_stage_backtrack"), 2)
 
+    def test_explicit_trouser_mobility_may_follow_side_back(self) -> None:
+        side = item("pants.mov", 10, 15, "黑裤", "garment_body", "侧背裤型")
+        side.editorial_stage = "side_back"
+        side.product_category = "trousers"
+        activity = item("pants.mov", 20, 25, "黑裤", "garment_body", "蹲起抬腿", "活动空间")
+        activity.editorial_stage = "fit_function"
+        activity.product_category = "trousers"
+        activity.sequence_exception = "mobility_after_side_back"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("pants", "draft", [side, activity]))}
+        self.assertNotIn("editorial_stage_backtrack", codes)
+        self.assertNotIn("invalid_sequence_exception", codes)
+
+        activity.sequence_exception = None
+        codes = {row["code"] for row in audit_plan(EditDecisionList("pants", "draft", [side, activity]))}
+        self.assertIn("editorial_stage_backtrack", codes)
+
+    def test_mobility_exception_does_not_hide_unrelated_backtrack(self) -> None:
+        beauty = item("top.mov", 10, 15, "上衣", "garment_body")
+        beauty.editorial_stage = "beauty_ending"
+        beauty.product_category = "top"
+        activity = item("top.mov", 20, 25, "上衣", "garment_body")
+        activity.editorial_stage = "fit_function"
+        activity.product_category = "top"
+        activity.sequence_exception = "mobility_after_side_back"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("top", "draft", [beauty, activity]))}
+        self.assertIn("editorial_stage_backtrack", codes)
+        self.assertIn("invalid_sequence_exception", codes)
+
+    def test_mobility_exception_requires_preceding_side_back(self) -> None:
+        activity = item("pants.mov", 20, 25, "黑裤", "garment_body")
+        activity.editorial_stage = "fit_function"
+        activity.product_category = "trousers"
+        activity.sequence_exception = "mobility_after_side_back"
+        codes = {row["code"] for row in audit_plan(EditDecisionList("pants", "draft", [activity]))}
+        self.assertIn("invalid_sequence_exception", codes)
+
     def test_flags_short_set_and_missing_lower_explanation(self) -> None:
         decisions = [item("set", index * 10, index * 10 + 10,
                           "套装", "garment_body") for index in range(6)]

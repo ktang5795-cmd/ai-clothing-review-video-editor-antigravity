@@ -98,10 +98,23 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
 
         ranked = [(item, stage_rank[item.editorial_stage]) for item in items
                   if item.editorial_stage in stage_rank]
-        for (previous_item, previous_rank), (item, rank) in zip(ranked, ranked[1:]):
-            if rank < previous_rank:
-                note("editorial_stage_backtrack",
-                     f"{garment} 从 {previous_item.editorial_stage} 返回 {item.editorial_stage}；检查讲解主题是否倒退或摆拍后又讲解。")
+        for index, (item, rank) in enumerate(ranked):
+            previous_item, previous_rank = ranked[index - 1] if index else (None, None)
+            mobility_exception = (
+                item.sequence_exception == "mobility_after_side_back"
+                and category == "trousers"
+                and previous_item is not None
+                and previous_item.editorial_stage == "side_back"
+                and item.editorial_stage == "fit_function"
+            )
+            if item.sequence_exception is not None and not mobility_exception:
+                note("invalid_sequence_exception",
+                     f"{garment} 在 {item.source_file} {item.start_time:g}s 的顺序例外不适用；"
+                     "仅裤子侧背之后的活动测试可显式使用 mobility_after_side_back。")
+            if previous_rank is not None and rank < previous_rank:
+                if not mobility_exception:
+                    note("editorial_stage_backtrack",
+                         f"{garment} 从 {previous_item.editorial_stage} 返回 {item.editorial_stage}；检查讲解主题是否倒退或摆拍后又讲解。")
 
         kinds = {item.garment_kind for item in items if item.garment_kind}
         if len(kinds) > 1:

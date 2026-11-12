@@ -31,3 +31,7 @@ class QualityGateTests(unittest.TestCase):
         finding = [{"code": "selected_uncertain_range", "message": "动作含义未知"}]
         for scope in ("garment", "episode"):
             self.assertEqual(classify_findings(finding, scope, "draft")[0]["severity"], "blocker")
+
+    def test_invalid_sequence_exception_blocks(self):
+        finding = [{"code": "invalid_sequence_exception", "message": "顺序例外不适用"}]
+        self.assertEqual(classify_findings(finding, "garment", "draft")[0]["severity"], "blocker")

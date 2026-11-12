@@ -99,6 +99,8 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
         if item.editorial_stage not in {None, "intro", "appearance_material", "fit_function",
                                       "side_back", "beauty_ending"}:
             raise PlanError(f"第 {number} 段 editorial_stage 无效")
+        if item.sequence_exception not in {None, "mobility_after_side_back"}:
+            raise PlanError(f"第 {number} 段 sequence_exception 无效")
         if item.wearing_state is not None and (not isinstance(item.wearing_state, str) or
                                                not item.wearing_state.strip()):
             raise PlanError(f"第 {number} 段 wearing_state 必须是非空字符串")

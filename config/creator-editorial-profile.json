@@ -56,6 +56,9 @@
       "精美摆拍收尾：半身与全身，无介绍动作"
     ],
     "order_by_information_not_capture_time": true,
+    "conditional_sequence_exception": {
+      "mobility_after_side_back": "裤子在侧背轮廓之后紧接蹲起抬腿时，可按当期口播采用；EDL 必须显式标记，活动动作仍须完整且切口连贯。11月10号黑裤参考如此排列，不自动推广到其他品类。"
+    },
     "segment_bookends": {
       "scope": "每件衣服正文内部；与整期视频最前面的多款快速总览分开",
       "opening_role": "购买兴趣钩子。部分观众只看前几秒就决定是否继续了解或购买，因此必须先让整件衣服清楚、好看、稳定地出现",
