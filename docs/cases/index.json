@@ -46,6 +46,16 @@
       "status": "创作者明确规范"
     },
     {
+      "id": "gray_outfit_blanket_rejection",
+      "title": "弃选区间不能盖住独立有效的裤子总结",
+      "source": "IMG_1841.MOV",
+      "rejected_candidate_seconds": [47, 49],
+      "useful_candidate_seconds": [50, 54.5],
+      "rule": "撩发与随后已稳定的裤子正面定姿分开划界；低运动量画面若能承载穿着感总结，不能整段称为同义静站。候选仍须连续审片，不能照抄源时间。",
+      "status": "v9抽帧初筛及创作者参考片主题对应；尚未连续播放和创作者确认",
+      "report": "docs/analysis/20261111_灰色套装_重点三方复盘.md"
+    },
+    {
       "id": "approved_green_v2",
       "title": "军绿单款v2已认可",
       "duration_seconds": 60.5,
