@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "priority_correction_20261112": {
     "source": "docs/feedback/20261112_先解决返工与逐期学习闭环.md",
     "source_events_before_edl": true,
@@ -78,10 +78,6 @@
       80,
       120
     ],
-    "ordinary_bounds_seconds": [
-      60,
-      150
-    ],
     "maximum_interpretation": "80–120秒仅为容量参考；默认保留全部独立有效内容形成充分长版，由创作者按真实口播做减法，不设机械上下限",
     "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
     "duration_gate_policy": "advisory_only",
@@ -112,7 +108,7 @@
     "exception_requires_reason": true,
     "never_pad_with_repetition_or_unusable_actions": true,
     "color_policy": "同款各色连续呈现；共性细节集中讲，颜色差异有解释；禁止无说明地闪回上一颜色收尾",
-    "unavailable_required_view_policy": "标记缺镜头并寻找其他take，不用不相关镜头冒充，不将整件单品偷偷压缩到一分钟以下",
+    "unavailable_required_view_policy": "标记缺镜头并寻找其他take，不用不相关镜头冒充；若有效内容不足则报告缺口，不以机械时长下限补废片",
     "topic_continuity": {
       "require_topic_block": true,
       "material_after_function_disallowed": true,
@@ -160,7 +156,7 @@
     "speed_requires_contiguous_multi_point_correspondence": true,
     "source_time_jump_is_not_speed_evidence": true,
     "unmatched_reference_policy": "显式标记未找到；相似背景或颜色的最近邻不能直接成为EDL",
-    "historical_duration_exceptions": "本片风衣约41秒、灰色两件套约49秒；仅为观察，不放宽未来60秒下限",
+    "historical_duration_exceptions": "本片风衣约41秒、灰色两件套约49秒；仅为历史观察。现行规则无机械时长下限，按独立有效内容与实际口播容量判断",
     "ending_evidence": "参考568–572秒的姜黄套装半身来自IMG_1587约5–9秒；时间仅为粗定位，非最终切点",
     "unfinished_mapping": [
       "粉格衬衣灰色套装",
@@ -180,10 +176,10 @@
     "observed_evidence": "录屏约1.90秒和3.17秒发生明显切换，形成近、远、近的景别反转",
     "status": "已写入单件正文前后书挡规则、shot_scale字段和计划审计；视觉美感仍需人工连续播放验收",
     "required_change": [
-      "每件衣服正文开头只保留一个连续全身精华片段",
+      "每件衣服正文开头只保留一个连续精华片段；上衣半身，套装及裙裤全身",
       "禁止在开头几秒近景、远景、近景来回切换",
       "前后精华镜头按最高标准审片，中间讲解可按语义进行必要硬切",
-      "套装正文仍需90至120秒并分别覆盖上下装讲解"
+      "套装90至120秒仅作容量参考；上下装讲解分别覆盖是硬要求"
     ]
   },
   "priority_correction_v2_feedback": {

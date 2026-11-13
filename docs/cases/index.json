@@ -2,6 +2,18 @@
   "version": 2,
   "cases": [
     {
+      "id": "mirror_waistband_adjustment_not_product_demo",
+      "title": "侧身看镜子提裤腰不等于面向观众的功能演示",
+      "triggers": ["套装", "裤腰", "侧身", "镜子", "功能演示"],
+      "source": "IMG_1842.MOV",
+      "candidate_seconds": [142, 147],
+      "previous_error": "只按侧身和手提裤腰的动作外形，把镜前自查误标为侧面腰围效果讲解，进入灰套装v5约34.7–39.7秒",
+      "rule": "结合视线目标、动作前后状态和观众能否看到结果判断目的。镜前自查及顺手整理弃选；真正向观众展示裤腰或侧背的完整演示另立候选，不能机械删除一切侧身提裤腰动作。判断不清先登记uncertain_ranges。",
+      "counterexample": "IMG_1841.MOV约20–31秒有正面转侧背的展示候选，仍需按其完整动作和视线单独审片",
+      "status": "用户确认v5这段为废镜头；v6本机草稿已删去，但新画面尚未连续审片或获创作者确认",
+      "report": "docs/feedback/20261110_灰色套装v5_镜前提裤腰误判.md"
+    },
+    {
       "id": "trouser_mobility_after_side_back",
       "title": "黑裤参考先展示侧背再做活动测试",
       "triggers": ["裤子", "侧背", "蹲起", "抬腿", "口播顺序"],

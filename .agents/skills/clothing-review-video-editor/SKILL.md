@@ -5,6 +5,8 @@ description: Analyze, plan, review, and render voiceover-ready clothing review v
 
 # Clothing Review Video Editor
 
+Priority correction (2026-11-12): read `docs/feedback/20261112_先解决返工与逐期学习闭环.md` first. Build complete source action events before the EDL; do not shrink required events to match selected clips. Record uncertain ranges separately, review every garment to the same continuous-playback standard, and assemble a complete episode only after each garment passes. Gray-set v9 omitted the second leg lift and is not an approved template. After receiving the creator's finished video, compare it with source footage and our EDL, especially footage we wrongly rejected or left uncertain.
+
 Priority correction (2026-11-08): choose the intro scale by the selling product category. Tops use one continuous polished half-body intro; trousers, dresses, skirts and sets use full-body intros. For tops, show full-body styling after the explanation, and include both half-body and full-body beauty views in the closing section. The code audits the intro scale when product_category is explicitly labeled; it cannot verify the visual truth or the closing dual-view coverage. Follow docs/feedback/20261108_正文开头按品类确认.md.
 
 Create an explainable silent edit from raw footage so the creator can record voiceover against it. Treat the repository as accumulated editorial knowledge, not as a trained visual model.
