@@ -4,6 +4,8 @@
 
 `backend/media_probe.py`、`inventory.py` 读取媒体并递归建档；`contact_sheet.py` 抽帧与拼图；`assist_analysis.py` 提供参考切点、运动候选和本地口播转写；`planning.py` 创建/校验 EDL；`plan_audit.py` 与 `editorial_review.py` 检查结构和观察记录；`quality_gate.py` 汇总门禁；`render.py` 支持片段重排、变速、统一画幅和静音输出；`doctor.py` 检查基础环境。
 
+2026-11-19 新增 `backend.review_batch`：读取本期 `task-intake.json`，在本期结果目录批量生成每条原片的本地播放页与代理视频；`backend.source_coverage` 报告原片事件、明确弃选和待判记录尚未覆盖的时间范围。两个工具只帮助逐款审片和追踪遗漏，不自动理解画面，也不解除 `delivery_check` 的连续审片门禁。`backend.gaze_candidates` 可用本机 MediaPipe 逐帧给出脸部朝向复核线索；本机 Qwen3-VL-2B CPU 的 6 秒动作试验既慢又误判，不能作为自动剪辑依据。详细命令见 `docs/local-frame-review.md` 与 `docs/local-vision-assist.md`。
+
 规则入口为 `docs/editorial-playbook.md`、`config/creator-editorial-profile.json` 和仓库 skill。历史反馈、参考分析、姜黄套装 v4 文字 EDL 和审片记录已在 docs。v4 是仍有开头与时长问题的回归案例，不能直接当合格模板。
 
 ## 本机额外资料：私下复制或重建
