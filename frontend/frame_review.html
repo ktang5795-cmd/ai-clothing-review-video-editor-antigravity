@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>本地逐帧审片</title>
+<style>
+body{font:16px system-ui;margin:20px auto;max-width:1100px;background:#17191e;color:#eee}video{display:block;max-height:68vh;max-width:100%;margin:auto;background:#000}button,select,input{font:inherit;margin:4px;padding:6px}button{cursor:pointer}#time{font-variant-numeric:tabular-nums}li{margin:8px 0}small{color:#bbb}
+</style>
+<h1>本地逐帧审片</h1><p id="source"></p><video id="video" controls playsinline preload="metadata"></video><img id="frame" alt="当前代理视频帧" style="display:none;max-height:68vh;max-width:100%;margin:auto">
+<p><button id="prev">← 前一帧</button><button id="next">后一帧 →</button>
+<button id="begin">设起点 [</button><button id="finish">设终点 ]</button>
+<span id="time"></span></p>
+<p>类型 <select id="kind"><option value="candidate">有效候选</option><option value="rejected">明确弃选</option><option value="uncertain">待判</option></select>
+原因／动作 <input id="reason" size="55" placeholder="例如：看右侧镜子；此处动作目的待判">
+<button id="add">记录区间</button></p>
+<p><button id="download">下载审片笔记 JSON</button> <small>快捷键：空格播放／暂停，左右方向键逐帧， [ 和 ] 设边界。必须亲自连续播放核对；记录本身不代表验收通过。</small></p>
+<ol id="list"></ol>
+<script>
+const meta=/*REVIEW_METADATA*/;
+const video=document.querySelector('#video'), frame=document.querySelector('#frame'), time=document.querySelector('#time');
+video.src=meta.proxy_file;
+document.querySelector('#source').textContent=meta.source_file+' | 源片起点 '+meta.source_start.toFixed(3)+'s | 原帧率 '+meta.source_fps.toFixed(3);
+let begin=null,finish=null,frameIndex=null; const ranges=[];
+const sourceTime=()=>meta.source_start+(frameIndex===null?video.currentTime:meta.frame_times[frameIndex]);
+const round=x=>Math.round(x*1000)/1000;
+function update(){time.textContent=`源片 ${sourceTime().toFixed(3)}s / 当前区间 ${begin===null?'—':begin.toFixed(3)} → ${finish===null?'—':finish.toFixed(3)}`}
+video.addEventListener('timeupdate',update);video.addEventListener('seeked',update);video.addEventListener('play',()=>{frameIndex=null;frame.style.display='none';video.style.display='block';update()});update();
+function step(direction){video.pause();if(meta.frame_times){if(frameIndex===null){let t=video.currentTime;frameIndex=meta.frame_times.reduce((best,x,i)=>Math.abs(x-t)<Math.abs(meta.frame_times[best]-t)?i:best,0)}frameIndex=Math.max(0,Math.min(meta.frame_times.length-1,frameIndex+direction));frame.src='frames/'+String(frameIndex+1).padStart(6,'0')+'.jpg';video.style.display='none';frame.style.display='block';update()}else{video.currentTime=Math.min(meta.duration,Math.max(0,video.currentTime+direction/meta.source_fps))}}
+document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);
+document.querySelector('#begin').onclick=()=>{begin=round(sourceTime());finish=null;update()};
+document.querySelector('#finish').onclick=()=>{finish=round(sourceTime());update()};
+function draw(){const list=document.querySelector('#list');list.replaceChildren();ranges.forEach((r,i)=>{const li=document.createElement('li');li.textContent=`${r.start_time.toFixed(3)}–${r.end_time.toFixed(3)}s | ${r.kind} | ${r.reason} `;const b=document.createElement('button');b.textContent='删除';b.onclick=()=>{ranges.splice(i,1);draw()};li.append(b);list.append(li)})}
+document.querySelector('#add').onclick=()=>{let reason=document.querySelector('#reason').value.trim();if(begin===null||finish===null||finish<=begin||!reason){alert('请设置正确起止点并填写原因');return}ranges.push({source_file:meta.source_file,start_time:begin,end_time:finish,kind:document.querySelector('#kind').value,reason,observation_method:'manual_player_notes',review_status:'pending_continuous_review'});draw();begin=finish=null;update()};
+document.querySelector('#download').onclick=()=>{const payload={...meta,review_status:'pending_continuous_review',ranges};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='review_notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='['){begin=round(sourceTime());finish=null;update()}if(e.key===']'){finish=round(sourceTime());update()}if(e.code==='Space'){e.preventDefault();if(frameIndex!==null){video.currentTime=meta.frame_times[frameIndex];video.play()}else{video.paused?video.play():video.pause()}}});
+</script></html>
