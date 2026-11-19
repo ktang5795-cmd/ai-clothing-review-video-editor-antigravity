@@ -23,6 +23,13 @@ class SourceCoverageTests(unittest.TestCase):
         self.assertEqual(result['missing_assigned_files'], ['missing.MOV'])
         self.assertEqual(result['unassigned_files'], ['extra.MOV'])
 
+    def test_shared_source_can_cover_two_garments_and_opening(self):
+        intake = {'garments': [{'garment_id': 'A', 'source_hints': ['shared.MOV']},
+                               {'garment_id': 'B', 'source_hints': ['shared.MOV']}],
+                  'opening_source': 'shared.MOV'}
+        result = audit(intake, {}, {'shared.MOV': 4.})
+        self.assertEqual(result['sources'][0]['garment_ids'], ['A', 'B', 'opening'])
+
 
 if __name__ == '__main__':
     unittest.main()

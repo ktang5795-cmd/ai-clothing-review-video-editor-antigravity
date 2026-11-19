@@ -16,14 +16,12 @@ def source_names(intake: dict) -> list[str]:
         names.extend(garment.get('source_hints', []))
     if intake.get('opening_source'):
         names.append(intake['opening_source'])
-    if len(names) != len(set(names)):
-        raise ValueError('任务中有重复原片归组')
     if not names:
         raise ValueError('任务没有原片')
     if any(Path(name).name != name or Path(name).suffix.lower() not in ('.mov', '.mp4', '.m4v')
            for name in names):
         raise ValueError('原片名称必须是目录内的视频文件名')
-    return names
+    return list(dict.fromkeys(names))
 
 
 def batch_prepare(intake: dict, output: Path, *, ffmpeg: str, ffprobe: str,

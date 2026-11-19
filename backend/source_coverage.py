@@ -38,16 +38,16 @@ def _merge(ranges: list[tuple[float, float]]) -> list[tuple[float, float]]:
 
 
 def audit(intake: dict, ledger: dict, durations: dict[str, float]) -> dict:
-    assignments: dict[str, str] = {}
+    assignments: dict[str, list[str]] = {}
     for garment in intake.get('garments', []):
         garment_id = garment['garment_id']
         for source in garment.get('source_hints', []):
-            if source in assignments:
-                raise ValueError(f'原片重复归组：{source}')
-            assignments[source] = garment_id
+            assignments.setdefault(source, [])
+            if garment_id not in assignments[source]:
+                assignments[source].append(garment_id)
     opening = intake.get('opening_source')
-    if opening and opening not in assignments:
-        assignments[opening] = 'opening'
+    if opening:
+        assignments.setdefault(opening, []).append('opening')
     report = []
     for source, duration in sorted(durations.items()):
         if not math.isfinite(duration) or duration <= 0:
@@ -63,7 +63,7 @@ def audit(intake: dict, ledger: dict, durations: dict[str, float]) -> dict:
         if cursor < duration - 1e-6:
             gaps.append([round(cursor, 3), round(duration, 3)])
         seconds = sum(end - start for start, end in indexed)
-        report.append({'source_file': source, 'garment_id': assignments.get(source),
+        report.append({'source_file': source, 'garment_ids': assignments.get(source, []),
                        'duration_seconds': round(duration, 3),
                        'indexed_seconds': round(seconds, 3),
                        'unindexed_seconds': round(duration - seconds, 3),
