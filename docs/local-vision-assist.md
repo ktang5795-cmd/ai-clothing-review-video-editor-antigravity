@@ -11,3 +11,5 @@ python -m backend.gaze_candidates --video "本地视频" --model "本地face_lan
 ```
 
 运行后按已确认的正面片段建立基线，用 `attention_windows` 生成待复核窗口。所有输出均为 `measurement_only_not_reviewed` 或 `attention_only_not_rejected`，不能直接写入 `rejected_ranges`、`review_evidence: playback_reviewed`，也不能跳过逐款连续审片门禁。
+
+2026-11-19 本地 Qwen3-VL-2B Q4_K_M + llama.cpp CPU 试验：本机 4 线程对一段 6 秒的 `IMG_2062` 视频约需两分钟，输出反复描述“拉袖子”，没有可靠地区分衣服功能演示、整理与看镜子。模型和试验视频只留本机任务目录。当前不把它接成自动弃选或通过门禁的工具；换更快硬件或模型后须先用已知正反例验证动作语义和误判，再考虑批量候选标注。
