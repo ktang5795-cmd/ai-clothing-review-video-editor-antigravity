@@ -8,8 +8,11 @@ import json
 import platform
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
+from backend.inventory import media_files
+from backend.media_probe import MediaProbeError, probe_media
 from backend.runtime_config import REPO_ROOT, RuntimeConfigError, configured_tools
 
 
@@ -35,7 +38,37 @@ def executable_version(path: str | None) -> dict:
             "error": None if result.returncode == 0 else (result.stderr[-500:] or "版本检查失败")}
 
 
-def doctor_report(config_path: Path | None = None, *, ffmpeg=None, ffprobe=None) -> dict:
+def task_preflight(source_dir: Path, output_dir: Path, ffprobe: str | None) -> dict:
+    """Check this task's inputs and scratch location without changing raw media."""
+    result = {"ready": False, "sources": str(source_dir), "output": str(output_dir),
+              "source_count": 0, "sample": None, "errors": []}
+    try:
+        files = [path for path in media_files(source_dir)
+                 if "03_剪辑结果" not in path.relative_to(source_dir).parts]
+        result["source_count"] = len(files)
+        if not files:
+            result["errors"].append("原素材目录没有可识别的视频文件")
+        elif ffprobe:
+            info = probe_media(files[0], ffprobe)
+            result["sample"] = {"file": files[0].name,
+                                "duration_seconds": info.duration_seconds,
+                                "width": info.width, "height": info.height}
+        else:
+            result["errors"].append("ffprobe 不可用，无法验证原素材")
+    except (MediaProbeError, OSError) as exc:
+        result["errors"].append(f"原素材检查失败：{exc}")
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="editor-write-check-", dir=output_dir):
+            pass
+    except OSError as exc:
+        result["errors"].append(f"任务输出目录无法写入：{exc}")
+    result["ready"] = not result["errors"]
+    return result
+
+
+def doctor_report(config_path: Path | None = None, *, ffmpeg=None, ffprobe=None,
+                  sources: Path | None = None, task_output: Path | None = None) -> dict:
     tools = configured_tools(config_path, ffmpeg=ffmpeg, ffprobe=ffprobe)
     required_files = {
         "repository_skill": REPO_ROOT / ".agents" / "skills" / "clothing-review-video-editor" / "SKILL.md",
@@ -58,14 +91,22 @@ def doctor_report(config_path: Path | None = None, *, ffmpeg=None, ffprobe=None)
     optional = {name: {"available": importlib.util.find_spec(module) is not None,
                        "module": module}
                 for name, module in OPTIONAL_MODULES.items()}
+    if (sources is None) != (task_output is None):
+        raise RuntimeConfigError("--sources 和 --task-output 须同时填写")
+    task = (task_preflight(sources, task_output, tools["ffprobe"])
+            if sources is not None and task_output is not None else None)
     return {
-        "ready": all(item["ok"] for item in required.values()),
+        "ready": all(item["ok"] for item in required.values()) and
+                 (task is None or task["ready"]),
         "repository_root": str(REPO_ROOT),
         "required": required,
         "optional_analysis": optional,
+        "task": task,
+        "visual_review": "not_verified_by_doctor",
         "notes": [
             "视频、历史成片、预览、模型和 runtime.local.json 不由 Git 携带。",
             "可选分析库缺失不影响基础 EDL 校验和 FFmpeg 渲染。",
+            "环境检查不能证明连续审片、画面质量或整期可交付。",
         ],
     }
 
@@ -75,16 +116,21 @@ def main() -> int:
     parser.add_argument("--config", type=Path)
     parser.add_argument("--ffmpeg")
     parser.add_argument("--ffprobe")
+    parser.add_argument("--sources", type=Path, help="本期原素材目录；与 --task-output 同时使用")
+    parser.add_argument("--task-output", type=Path, help="本期结果目录，测试临时分段写入后清理")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        report = doctor_report(args.config, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe)
+        report = doctor_report(args.config, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
+                               sources=args.sources, task_output=args.task_output)
     except RuntimeConfigError as exc:
         parser.error(str(exc))
     rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered, encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print(rendered)
     return 0 if report["ready"] else 1
 

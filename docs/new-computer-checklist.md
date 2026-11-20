@@ -2,6 +2,8 @@
 
 本页是新 Codex 的执行入口。目标是复现**当前决策流程和验收标准**，不是声称不同模型能对未见素材作出完全相同的审美判断。
 
+收到新一期素材后按 `docs/one-pass-task-workflow.md` 连续执行到一款可检验的充分长样片；普通归类、抽帧或可修复的工具报错不是停点。
+
 新电脑的资料目录以 `docs/new-computer-folder-layout.md` 为准；可直接转发的接手指令见 `docs/wechat-handoff-message.md`。
 
 ## 1. Git 能带走的知识
@@ -18,7 +20,9 @@ Git 不带视频、历史成片、转写、抽帧、预览、模型、FFmpeg、P
 
 1. 在仓库根目录打开 Codex，让它先读 `AGENTS.md`。不要只打开 `backend/` 子目录。
 2. 安装 Python 3.11+ 和 FFmpeg/FFprobe。复制 `config/runtime.example.json` 为 `config/runtime.local.json`，填写新电脑实际路径。
-3. 运行 `python -m backend.doctor --config config/runtime.local.json`。只有 `ready` 为 `true` 才进入渲染；缺少可选分析库时仍可做基础剪辑。
+   对需要抽帧、转写和本地画面辅助的任务，在所选 Python 环境安装 `backend/requirements.txt`；依赖不兼容时按 `doctor.optional_analysis` 的缺项逐项处理，不要假定另一台电脑复制 Python 环境后即可运行。FFmpeg/FFprobe 仍需单独安装或复制兼容二进制。模型文件也不在 Git。
+3. 运行 `python -m backend.doctor --config config/runtime.local.json --sources "本期/01_原素材" --task-output "本期/03_剪辑结果"`。`ready` 同时核对 Python、FFmpeg/FFprobe、至少一条原片可读，以及结果目录临时写入；它不证明连续审片能力。缺少可选分析库时仍可做基础剪辑。
+   Windows 可直接运行 `scripts/check-new-computer.ps1 -Sources "本期/01_原素材" -TaskOutput "本期/03_剪辑结果"`。Python 或 FFmpeg 不在 PATH 时传 `-Python`、`-Ffmpeg`、`-Ffprobe` 的实际路径；脚本只检查，不会自动下载或上传文件。
 4. 私下复制本期原素材。若要继续从历史画面/口播学习，还需私下复制有代表性的历史成片及对应原素材。保持原文件只读。
 5. 复制 `config/task-intake.example.json` 到本地任务输出目录并填写，不要提交含本机绝对路径的副本。
 

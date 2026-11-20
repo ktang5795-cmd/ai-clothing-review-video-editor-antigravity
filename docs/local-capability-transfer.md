@@ -2,6 +2,8 @@
 
 ## 已在 Git 的通用能力
 
+换机连续执行入口为 `docs/one-pass-task-workflow.md`。`backend.doctor --sources 本期原素材目录 --task-output 本期结果目录` 现在会试读一条原片并在结果目录创建、清理测试临时目录，提前暴露路径与写入问题。环境 `ready` 不代表视觉审片或剪辑质量已通过。
+
 `backend/media_probe.py`、`inventory.py` 读取媒体并递归建档；`contact_sheet.py` 抽帧与拼图；`assist_analysis.py` 提供参考切点、运动候选和本地口播转写；`planning.py` 创建/校验 EDL；`plan_audit.py` 与 `editorial_review.py` 检查结构和观察记录；`quality_gate.py` 汇总门禁；`render.py` 支持片段重排、变速、统一画幅和静音输出；`doctor.py` 检查基础环境。
 
 2026-11-19 新增 `backend.review_batch`：读取本期 `task-intake.json`，在本期结果目录批量生成每条原片的本地播放页与代理视频；`backend.source_coverage` 报告原片事件、明确弃选和待判记录尚未覆盖的时间范围。两个工具只帮助逐款审片和追踪遗漏，不自动理解画面，也不解除 `delivery_check` 的连续审片门禁。`backend.gaze_candidates` 可用本机 MediaPipe 逐帧给出脸部朝向复核线索；本机 Qwen3-VL-2B CPU 的 6 秒动作试验既慢又误判，不能作为自动剪辑依据。详细命令见 `docs/local-frame-review.md` 与 `docs/local-vision-assist.md`。

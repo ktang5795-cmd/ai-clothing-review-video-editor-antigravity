@@ -11,6 +11,8 @@ Priority correction (2026-11-08): choose the intro scale by the selling product 
 
 Create an explainable silent edit from raw footage so the creator can record voiceover against it. Treat the repository as accumulated editorial knowledge, not as a trained visual model.
 
+When given a new raw-footage directory and asked to cut an episode, follow `docs/one-pass-task-workflow.md` without pausing after routine inventory, grouping, sampling, or fixable tool errors. The first review handoff is a sufficiently long, source-only single-garment sample with an EDL, capacity comparison, and honest review status; a short sampled diagnostic is not that milestone. Continue independent garments while awaiting creator feedback. Keep the per-garment continuous-playback gate intact before assembling an episode.
+
 ## Before selecting clips
 
 1. On a new computer, run `python -m backend.doctor` first and follow `docs/new-computer-checklist.md`. Read `config/creator-editorial-profile.json` and the newest entries linked from `docs/feedback/README.md`. If the task uses historical references, also read the relevant file under `docs/analysis/`.
