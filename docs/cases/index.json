@@ -2,6 +2,29 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov26_optional_fur_hood_not_duplicate_take",
+      "title": "条纹套装毛领补拍包含独立穿法与讲解",
+      "triggers": ["补拍", "套装", "毛领", "可拆", "穿法状态"],
+      "source": "9504ef3e6e104b29b25d1dbe307fda0d.mov",
+      "reference_approx_seconds": [344, 373],
+      "previous_error": "最终EDL仅使用该补拍37–40秒摆拍，毛领可拆及上身效果未覆盖",
+      "rule": "同款补拍先核对配件与穿法变化，分别建立讲解主题与稳定结果；完成独立信息盘点后再去重。涉及头发的毛领缺点演示先记待确认例外。",
+      "counterexample": "同一穿法的同义重拍可去重；此例不自动放宽撩发整理禁用规则",
+      "status": "参考每秒画面、原片4秒抽样、EDL及本地未校对转写交叉核对；精确源切点与连续审片待完成",
+      "report": "docs/analysis/20261127_六款素颜试穿_首轮对照.md"
+    },
+    {
+      "id": "nov26_fit_label_contains_grooming",
+      "title": "宽松轮廓标签包住了拨发整理",
+      "triggers": ["整理头发", "前襟", "宽松度", "标签核验", "动作边界"],
+      "source": "1a8eeea1c43c46a28d87a66808280af5.mov",
+      "candidate_seconds": [103, 110],
+      "previous_error": "把整段标为宽松轮廓与前襟展示，原片约105–107秒可见拨发及整理领口",
+      "rule": "按实际画面核验区间标签，区分展示、整理及完成后的稳定结果；切口需检查手臂和姿态是否复位。",
+      "status": "原片每秒抽样确认混入我方EDL，创作者对该源区间的精确取舍待查；尚未跨期验证",
+      "report": "docs/analysis/20261127_六款素颜试穿_首轮对照.md"
+    },
+    {
       "id": "mirror_waistband_adjustment_not_product_demo",
       "title": "侧身看镜子提裤腰不等于面向观众的功能演示",
       "triggers": ["套装", "裤腰", "侧身", "镜子", "功能演示"],
