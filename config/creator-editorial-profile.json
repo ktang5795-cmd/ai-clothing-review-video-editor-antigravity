@@ -47,7 +47,7 @@
   },
   "body": {
     "group_by_category": true,
-    "category_order": "当期确定；同类连续，不交替穿插外套和上衣",
+    "category_order": "归组后确认当期正文顺序；创作者指定顺序优先于同类集中；总览顺序独立",
     "garment_stages": [
       "整体引入：上衣用单段半身，套装裙裤用单段全身；不在开头近远近来回切换",
       "外观与材质讲解：集中上衣和半裙的面料、花纹、领口、袖口、纽扣等细节",
@@ -80,6 +80,7 @@
     ],
     "maximum_interpretation": "80–120秒仅为容量参考；默认保留全部独立有效内容形成充分长版，由创作者按真实口播做减法，不设机械上下限",
     "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
+    "priority_capacity": "按创作者确认的正文顺序优先保留首款有效讲解和展示；有足够有效画面时首款可到三分钟，后款可逐步精简，保留完整演示",
     "duration_gate_policy": "advisory_only",
     "exceptions": [
       "套装",

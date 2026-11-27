@@ -19,6 +19,7 @@ When given a new raw-footage directory and asked to cut an episode, follow `docs
    Check `docs/analysis/20261112_历史对照复盘覆盖与待办.md` before calling any historical comparison complete; sampled source anchors and full-length ASR do not establish shot-by-shot, frame-accurate review.
 2. Copy and fill `config/task-intake.example.json` for the local task. Explicit creator instructions and garment/category/component mapping take priority over filename guesses.
 3. Inventory every raw file, including short retakes. Group by garment, category, component, color, and take. Capture date and filename are clues, not edit order.
+   After grouping, ask once for the episode body order if the creator has not supplied it. Record it separately from the overview order and use it before assigning voiceover capacity. Continue logging source actions while waiting.
 4. Keep reference videos and raw footage read-only. Never render from a published reference video or commit user media.
 
 ## Build the plan
@@ -29,7 +30,7 @@ When given a new raw-footage directory and asked to cut an episode, follow `docs
 - Mark `garment_kind`. For `outfit_set`, label explanation clips with `product_component: upper`, `lower`, or `both`; both parts need useful voiceover footage. Treat 90–120 seconds only as a capacity reference, not a cutoff.
 - Build a sufficiently long editable cut: after rejecting unusable footage and equivalent retakes, keep all independently useful reviewed material in editorial order so the creator can subtract against the real voiceover. Do not delete useful material merely because a reference duration was reached.
 - If the plan is short, search other takes or request a retake. Do not fill time with repeated poses, mirror checks, preparation, bad expressions, exposure, or unrelated actions.
-- Keep categories together in a multi-garment episode. Opening overview order may differ from body order. Each overview garment uses a 0.6-second half-body shot and a 0.6-second full-body shot unless the current instruction overrides it.
+- Follow the creator's body order ahead of category grouping. When the order reflects the creator's preference, cut the first garment sample first and give it the most room for useful footage. Three minutes is acceptable when the first garment supports it. Later garments can be shorter while retaining key information and complete demonstrations. Opening overview order may differ from body order. Each overview garment uses a 0.6-second half-body shot and a 0.6-second full-body shot unless the current instruction overrides it.
 
 ## Review before delivery
 
@@ -40,6 +41,8 @@ When given a new raw-footage directory and asked to cut an episode, follow `docs
 - Report exactly what is automated and what remains human-reviewed. Do not claim that the repository can automatically reproduce a prior quality level on unseen footage.
 
 ## Learn from feedback
+
+Follow `docs/feedback-learning-workflow.md`. At task intake, retrieve relevant cases by garment and action and save a task-local rule application log. Apply each relevant rule during selection, EDL planning and review, recording source/output timecodes and verification status. Track a corrected example separately from validation on a later episode. Repeated failures require checking whether the rule was missing, misinterpreted or skipped.
 
 Record concrete feedback with output time, source range, cause, correction, and validation status. Update the creator profile when feedback changes a reusable decision, and add a meaningful audit or test when the rule can be checked mechanically. Preserve specific examples as evidence without turning every isolated exception into a universal rule.
 
