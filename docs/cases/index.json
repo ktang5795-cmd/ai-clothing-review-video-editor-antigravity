@@ -2,15 +2,28 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov26_bear_packaging_inside_rejected_opening",
+      "title": "长开箱弃选区间内仍有独立包装介绍",
+      "triggers": ["包装", "开箱", "整段弃选", "补录", "独立主题"],
+      "source": "52152b30da9e446eb12c34572d84761b.mov",
+      "reference_approx_seconds": [131.9, 136.6],
+      "candidate_seconds": [5.6, 10.3],
+      "previous_error": "旧台账把原片0–48秒整体按开箱操作长、侧看弃选，包含了创作者使用的约4.7秒包装介绍",
+      "rule": "长弃选段按实际动作拆分，复查对镜头展示、独立口播主题和稳定结果；包装介绍可在整体亮相后、细节前作为独立候选。",
+      "counterexample": "拿取准备、反复开箱和看镜子仍分别筛除，不能据此放行全部0–48秒",
+      "status": "第四轮10fps相邻对应、旧弃选台账、原片及参考抽样和口播主题交叉核对；原帧PTS与连续审片待完成",
+      "report": "docs/analysis/20261127_六款素颜试穿_首轮对照.md"
+    },
+    {
       "id": "nov26_optional_fur_hood_not_duplicate_take",
       "title": "条纹套装毛领补拍包含独立穿法与讲解",
       "triggers": ["补拍", "套装", "毛领", "可拆", "穿法状态"],
       "source": "9504ef3e6e104b29b25d1dbe307fda0d.mov",
-      "reference_approx_seconds": [344, 373],
+      "reference_approx_seconds": [348.5, 372.5],
       "previous_error": "最终EDL仅使用该补拍37–40秒摆拍，毛领可拆及上身效果未覆盖",
       "rule": "同款补拍先核对配件与穿法变化，分别建立讲解主题与稳定结果；完成独立信息盘点后再去重。涉及头发的毛领缺点演示先记待确认例外。",
       "counterexample": "同一穿法的同义重拍可去重；此例不自动放宽撩发整理禁用规则",
-      "status": "参考每秒画面、原片4秒抽样、EDL及本地未校对转写交叉核对；精确源切点与连续审片待完成",
+      "status": "第四轮10fps相邻对应确认源约7.6–13.2、18.1–31.1、34.6–39秒的候选使用；旧台账有38.646秒未登记且14–19秒弃选末端被参考使用；精确原帧与连续审片待完成",
       "report": "docs/analysis/20261127_六款素颜试穿_首轮对照.md"
     },
     {
