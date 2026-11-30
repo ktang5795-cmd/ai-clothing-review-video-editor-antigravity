@@ -1,5 +1,20 @@
 {
   "version": 7,
+  "grouping_habits_confirmation_20261130": {
+    "source": "用户明确确认统一搭配裤/上衣和配套变化的素材习惯",
+    "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
+    "same_top_across_trousers": "通常说明讲解不同裤子，上衣用于搭配",
+    "coordinated_top_and_bottom_change": "按本创作者习惯优先识别为上下装组合，结合明确售卖单位与动作核查",
+    "upper_bundle_distinction": "上装组合可以是衬衫加马甲，不自动包含搭配裤",
+    "current_confirmations": "11月30号G02上装组合、G05上下装组合、S10身材展示"
+  },
+  "functional_demonstration_confirmation_20261127": {
+    "source": "用户明确确认：允许保留明确的功能展示；六款成片约5分55秒毛领影响头发案例",
+    "purposeful_hair_manipulation_allowed": true,
+    "conditions": ["有具体商品讲解目的", "动作与主题和可见结果一致", "单独筛除无关整理和镜前自查"],
+    "example": "拨动头发说明毛领顶起或影响头发的缺点",
+    "supersedes": "旧reject_all_hair_adjustments绝对禁用，仍剔除无关撩发整理"
+  },
   "priority_correction_20261112": {
     "source": "docs/feedback/20261112_先解决返工与逐期学习闭环.md",
     "source_events_before_edl": true,
@@ -192,7 +207,9 @@
       120
     ],
     "historical_simple_item_reference_seconds": 60,
-    "reject_all_hair_adjustments": true,
+    "reject_all_hair_adjustments": false,
+    "reject_unrelated_hair_adjustments": true,
+    "hair_policy_update": "按functional_demonstration_confirmation_20261127处理有明确讲解目的的功能展示",
     "wearing_states_require_separate_result_coverage": true,
     "green_v2_60_5_seconds": "creator_approved_case_only"
   },
@@ -227,7 +244,7 @@
     "multiple_beauty_angles_may_be_kept_without_new_selling_point": true,
     "no_per_item_creator_form_required": true,
     "still_reject": [
-      "撩发",
+      "无关撩发整理",
       "无目的偏眼",
       "无用整理",
       "意外暴露"

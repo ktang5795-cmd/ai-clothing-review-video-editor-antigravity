@@ -29,7 +29,7 @@ def _intervals(entries: list, source: str, duration: float) -> list[tuple[float,
 
 def _merge(ranges: list[tuple[float, float]]) -> list[tuple[float, float]]:
     merged = []
-    for start, end in ranges:
+    for start, end in sorted(ranges):
         if merged and start <= merged[-1][1] + 1e-6:
             merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
         else:

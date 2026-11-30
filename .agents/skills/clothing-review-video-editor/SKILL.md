@@ -24,6 +24,8 @@ When given a new raw-footage directory and asked to cut an episode, follow `docs
 
 ## Build the plan
 
+- Apply the creator's 2026-11-27 confirmation: a clearly purposeful product demonstration may be retained, including moving hair to show a fur hood's effect on hair. Record its topic and visible result. Continue rejecting unrelated grooming and mirror checks.
+
 - Create an editable EDL before rendering. Every selected range needs source file, source time, reason, confidence, visual role, `editorial_stage`, and suggested voiceover topic.
 - Arrange each garment by information: `intro` → `appearance_material` → `fit_function` → `side_back` → `beauty_ending`. Do not follow capture order when it conflicts with this structure.
 - Treat the per-garment `intro` separately from the episode-wide opening overview. A garment intro uses exactly one continuous, polished clip: tops use `half_body`; sets, dresses, skirts and trousers use `full_body`; do not cut half-body → full-body → half-body in the first seconds. Half-body and detail footage begin after this hook.
