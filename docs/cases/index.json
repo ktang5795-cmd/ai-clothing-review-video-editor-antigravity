@@ -2,6 +2,112 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov27_label_visual_truth",
+      "title": "选中正确画面仍可能误标用途与景别",
+      "triggers": [
+        "语义标签",
+        "景别",
+        "配音提示",
+        "口袋",
+        "半身全身"
+      ],
+      "source": "259ed6a68ca64631bb2ea0efefe94492.mov",
+      "reference_approx_seconds": [
+        253.6,
+        265.8
+      ],
+      "previous_error": "源68–77侧袋操作标为内侧/敞开；源154–163全身写half_body",
+      "rule": "动作目的、结果和真实景别分别核对；同源已选不得虚报漏选，标签齐全不能证明视觉覆盖",
+      "counterexample": "机器只核验结构字段，不能据此自行声明已理解画面",
+      "status": "全段1fps索引与重点2fps/10fps三方对照；袖口和裤长字幕已核查；未连续播放、未核准全部原帧PTS、未跨期验证",
+      "report": "docs/analysis/20261201_六款素颜试穿_全期对照汇总.md"
+    },
+    {
+      "id": "nov27_puffer_hood_take_boundary",
+      "title": "戴帽换take分别修前尾后头",
+      "triggers": [
+        "戴帽",
+        "换take",
+        "看镜子",
+        "靠近手机",
+        "稳定结果"
+      ],
+      "source": "259ed6a68ca64631bb2ea0efefe94492.mov + dc94eb87a8cd4be6bd1a0b9640098b2a.mov",
+      "reference_approx_seconds": [
+        292.35,
+        306.05
+      ],
+      "previous_error": "旧稿前take170–178接后take0–11，多留侧看复位与靠手机未站稳",
+      "rule": "保留有效戴帽及完成效果，换take检查前尾与后头；不以统一加速或缩功能事件代替裁准备",
+      "counterexample": "明确用于说明帽领影响头发的动作按功能主题判断，不套无关整理禁令",
+      "status": "全段1fps索引与重点2fps/10fps三方对照；袖口和裤长字幕已核查；未连续播放、未核准全部原帧PTS、未跨期验证",
+      "report": "docs/analysis/20261201_六款素颜试穿_全期对照汇总.md"
+    },
+    {
+      "id": "nov27_leg_raise_pants_length",
+      "title": "抬脚可能说明裤长拖地而非活动测试",
+      "triggers": [
+        "抬脚",
+        "裤长",
+        "拖地",
+        "鞋",
+        "动作意图"
+      ],
+      "source": "52152b30da9e446eb12c34572d84761b.mov",
+      "reference_approx_seconds": [
+        184.5,
+        192.7
+      ],
+      "candidate_seconds": [
+        115,
+        123
+      ],
+      "our_output_seconds": [
+        181.2,
+        189.2
+      ],
+      "previous_error": "画面已选，配音提示却误写下装活动量",
+      "rule": "结合口播、脚下与裤脚结果识别目的，按裤长主题组织；不因抬脚外形机械要求双侧或加速",
+      "counterexample": "真实双侧活动测试仍必须覆盖两侧和落脚",
+      "status": "全段1fps索引与重点2fps/10fps三方对照；袖口和裤长字幕已核查；未连续播放、未核准全部原帧PTS、未跨期验证",
+      "report": "docs/analysis/20261201_六款素颜试穿_全期对照汇总.md"
+    },
+    {
+      "id": "nov27_cuff_use_case_result",
+      "title": "撸袖应覆盖洗脸用途与袖口保持结果",
+      "triggers": [
+        "袖口",
+        "撸袖",
+        "洗脸",
+        "使用场景",
+        "完整结果"
+      ],
+      "source": "3a61ab02ad1843ec875d852572ea8408.mov",
+      "reference_approx_seconds": [
+        158.5,
+        168.7
+      ],
+      "candidate_ranges_approx": [
+        [
+          54,
+          59.6
+        ],
+        [
+          69.8,
+          72.4
+        ]
+      ],
+      "our_output_seconds": [
+        161.2,
+        165.2
+      ],
+      "previous_error": "只选源54–58，止于撸袖，随即切全身摆姿；漏洗脸例子和保持结果",
+      "rule": "按实际用途建立结构、操作、使用和稳定结果事件；其间无关梳头单独裁，不把全部长段放行",
+      "counterexample": "未模拟使用且只展示袖口松紧的另一商品，不强塞洗脸动作",
+      "status": "全段1fps索引与重点2fps/10fps三方对照；袖口和裤长字幕已核查；未连续播放、未核准全部原帧PTS、未跨期验证",
+      "report": "docs/analysis/20261201_六款素颜试穿_全期对照汇总.md"
+    },
+    {
       "id": "nov26_button_preparation_vs_result",
       "title": "扣合准备只留干净起手并接稳定结果",
       "triggers": ["扣纽扣", "拉链", "换穿准备", "稳定结果", "看镜子"],
