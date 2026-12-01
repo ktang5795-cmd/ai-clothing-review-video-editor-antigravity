@@ -2,6 +2,59 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov27_phone_into_garment_pocket",
+      "title": "手持手机可能在展示衣袋容量",
+      "triggers": [
+        "手机",
+        "小熊口袋",
+        "放入物品",
+        "容量",
+        "漏登记"
+      ],
+      "source": "3a61ab02ad1843ec875d852572ea8408.mov",
+      "candidate_seconds": [
+        2,
+        13
+      ],
+      "core_approx_seconds": [
+        6.2,
+        10.8
+      ],
+      "previous_error": "原片0–20秒未登记且未入旧EDL；低清观察可能误猜物件/休息，原尺寸与相邻动作确认手机放入衣袋",
+      "rule": "区分点击录像手机的准备与用手机做衣袋放物演示；保留取放和手移开后的可见结果，再裁无关离画面，不把整段0–20放行",
+      "counterexample": "走近拍摄手机、点击录制、无关看手机仍是准备；只见手机而没见衣袋用途时先待判",
+      "status": "原片原尺寸物件与2fps完整取放候选已核对；无本条用户确认，未连续审片或跨期验证",
+      "report": "docs/analysis/20261201_原生帧时钟与漏登记功能.md"
+    },
+    {
+      "id": "nov27_zipper_head_lift_is_function",
+      "title": "抬头可能属于拉链上拉的完成动作",
+      "triggers": [
+        "抬头",
+        "拉链",
+        "动作完成",
+        "误判废镜"
+      ],
+      "source": "52152b30da9e446eb12c34572d84761b.mov",
+      "candidate_seconds": [
+        88,
+        93
+      ],
+      "reference_approx_seconds": [
+        146,
+        151.3
+      ],
+      "our_output_seconds": [
+        148.2,
+        153.2
+      ],
+      "previous_error": "静态切口表将末尾抬头列为复位疑点；加密核对创作者同源动作后收窄，不能当成已确认废片",
+      "rule": "结合操作对象和前后结果识别抬头用途；真实拉链功能不按抬头外形删除，精确完成边界仍复看",
+      "counterexample": "与任何商品操作无关的抬头找状态不因此放行",
+      "status": "原片/参考5fps动作及局部原生帧时间对应；连续视听与精确选段验收待完成，未跨期验证",
+      "report": "docs/analysis/20261201_原生帧时钟与漏登记功能.md"
+    },
+    {
       "id": "nov27_label_visual_truth",
       "title": "选中正确画面仍可能误标用途与景别",
       "triggers": [
