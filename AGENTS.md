@@ -4,9 +4,9 @@
 
 ## 现行入口
 
-1. 阅读 `docs/editorial-playbook.md`：R00–R12是按类别整理的现行规则，涵盖归组、顺序、容量、开头、面料、功能、筛废、衔接、结尾、审片、画质和学习。
-2. 阅读 `config/creator-editorial-profile.json` 配套摘要，以及 `docs/feedback/README.md` 的最新反馈索引；按动作/品类检索 `docs/cases/index.json`，将相关规则落实到本期本地应用表。
-3. 执行新一期读 `docs/one-pass-task-workflow.md`，复盘/下一期验证读 `docs/feedback-learning-workflow.md`。`docs/editorial-workflow.md` 是兼容导航，不另立规则。
+1. 在本文件和技能之后先选任务流程：新一期读 `docs/one-pass-task-workflow.md` 的“固定读取顺序”，复盘读 `docs/feedback-learning-workflow.md`；确认当期说明，再读规则，而不是只读规则后直接渲染。
+2. 阅读 `docs/editorial-playbook.md` R00–R12及`config/creator-editorial-profile.json`摘要，检查最新反馈索引；归组后按本期动作/品类检索 `docs/cases/index.json`，需要时读引用复盘。
+3. 执行中按连续流程的疑问检索表回查对应规则→案例→本期源画面→决定→EDL→审片。本地应用表关联规则、源/输出时间与处理证据，成果交接不能仅声称“已读/按规则”。`docs/editorial-workflow.md` 是兼容导航，不另立规则。
 4. 换机或续剪读 `docs/local-capability-transfer.md`、`docs/new-computer-checklist.md`；目录按 `docs/new-computer-folder-layout.md`，手机配音按 `docs/phone-transfer-and-master.md`。
 
 ## 不得在整理或执行中丢失的约束

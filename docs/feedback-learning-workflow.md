@@ -4,7 +4,7 @@
 
 ## 1. 本期开始时应用
 
-按商品类别、动作、穿法和创作者重点检索[案例索引](cases/index.json)及[最新反馈](feedback/README.md)。在本期本地任务目录建立规则应用表，由剪辑方填写，不要求创作者逐款填表：
+按商品类别、动作、穿法和创作者重点检索[案例索引](cases/index.json)及[最新反馈](feedback/README.md)。读取顺序与执行中疑问的查询路径见[连续流程](one-pass-task-workflow.md)，可复制[应用表示例](../config/rule-application.example.json)或沿用等价台账。在本期本地任务目录建立应用记录，由剪辑方填写，不要求创作者逐款填表：
 
 | 字段 | 内容 |
 | --- | --- |

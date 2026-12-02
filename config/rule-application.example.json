@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "复制到本期本地任务目录填写，或使用等价台账；不是已完成证据，也不是自动视觉门禁",
+  "task_id": null,
+  "rules_commit": null,
+  "plan_version": null,
+  "rules_read": [],
+  "case_ids_consulted": [],
+  "applications": [
+    {
+      "id": null,
+      "garment_id": null,
+      "question": null,
+      "rule_sections": [],
+      "case_ids": [],
+      "case_applicability_and_counterexample": null,
+      "source_event_ids": [],
+      "source_ranges": [],
+      "decision_and_reason": null,
+      "action_taken": null,
+      "edl_decision_ids": [],
+      "output_ranges": [],
+      "evidence_method": "not_reviewed",
+      "evidence_paths": [],
+      "status": "pending",
+      "remaining_question": null
+    }
+  ],
+  "milestone_checks": {
+    "before_selection": "pending",
+    "after_edl": "pending",
+    "after_garment_video": "pending",
+    "before_episode_assembly": "pending"
+  }
+}

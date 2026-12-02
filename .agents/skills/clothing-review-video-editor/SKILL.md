@@ -9,10 +9,12 @@ Create explainable source-only silent edits for the creator to voice over in mob
 
 ## Read and route
 
-- Read `AGENTS.md`, `docs/editorial-playbook.md` (the canonical R00–R12 rules), and its classified summary `config/creator-editorial-profile.json`. Check the newest `docs/feedback/README.md` entries and retrieve relevant cases from `docs/cases/index.json`; do not load all historical reports by default.
+- Read `AGENTS.md` and choose the task workflow first: new footage uses the fixed reading order in `docs/one-pass-task-workflow.md`; reference comparison uses `docs/feedback-learning-workflow.md`. Establish current-task facts, then read the canonical playbook/profile and newest feedback index, and retrieve applicable cases after grouping. Do not load all historical reports by default or repeatedly reload unchanged material.
 - New footage: execute `docs/one-pass-task-workflow.md`. Group all long takes and short retakes, confirm body order once, independently log source actions and results before creating the EDL, and proceed to a sufficiently long playable first-garment sample without stopping at routine intermediate steps. Continue independent work while awaiting feedback.
 - Reference comparison or creator feedback: execute `docs/feedback-learning-workflow.md`. Compare reference, raw sources and our version; prioritize wrongly rejected or uncertain footage the creator used. Keep first delivery distinct from feedback-driven revisions.
 - New computer: read `docs/local-capability-transfer.md` and `docs/new-computer-checklist.md`, then run `python -m backend.doctor` with actual runtime paths. Tool readiness does not establish visual review.
+
+During editing, follow the workflow lookup table: question → relevant R section → applicable case and counterexample → current source footage/context → decision → EDL → actual review. Save local source/output ranges, actions, evidence method and remaining uncertainty in the rule-application log (example: `config/rule-application.example.json`). Reading a rule or filling a template is not application evidence; the renderer does not automatically enforce this log. Report concrete applications at result handoffs.
 
 ## Invariants
 
