@@ -11,7 +11,16 @@
     "beauty_motion_distinction": "有观赏价值的自然摆姿、插兜、抱臂及手臂变化不自动是废片；与无关整理、摸鼻、录像准备分别判断，保留真实眼神和表情检查",
     "unresolved": "本期长外套意外内裤暴露尚未定位；不得登记为已修好"
   },
-  "version": 9,
+  "version": 10,
+  "next_episode_validation_confirmation_20261202": {
+    "source": "docs/feedback/20261202_下一期陌生素材首版验证.md",
+    "validation_target": "下一期陌生原片的首次交付；本次暂不重剪旧样例",
+    "first_handoff": "首款充分长、基础筛废后的可播放样片及EDL、容量、真实检查状态；普通步骤与可解决故障自行继续",
+    "editorial_focus": "同主题与必要结果相邻，清段内废动作与切口准备，保留完整功能及有效容量，逐款使用同等标准",
+    "version_evidence": "首次首款和首次整期分别留档，反馈后修订另存；不能把修订效果或Git提交当首次迁移成功",
+    "review_policy": "既有连续审片与整期门禁保持；未检查范围不计零问题，历史诊断稿许可不跨期自动沿用",
+    "validation_status": "pending_new_episode_first_delivery"
+  },
   "grouping_habits_confirmation_20261130": {
     "source": "用户明确确认统一搭配裤/上衣和配套变化的素材习惯",
     "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
