@@ -7,9 +7,11 @@
     "result_before_topic_switch": "按源事件实际核对操作后稳定结果，不因衣摆刚盖回或手仍运动就认为结果已充分展示；不固定添加秒数",
     "labels_are_not_visual_evidence": "每个长选段检查内部动作变化，stage或理由不能证明段内无整理；required源事件不能从EDL相同边界反填",
     "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流",
+    "theme_completion_correction": "先确认本主题所需信息；领型示意已清楚可切，手仍扶领不自动是动作失败；完整扣合测试仍须必要结果。先裙后领口可以，不能把同一主题打断后补结果",
+    "beauty_motion_distinction": "有观赏价值的自然摆姿、插兜、抱臂及手臂变化不自动是废片；与无关整理、摸鼻、录像准备分别判断，保留真实眼神和表情检查",
     "unresolved": "本期长外套意外内裤暴露尚未定位；不得登记为已修好"
   },
-  "version": 8,
+  "version": 9,
   "grouping_habits_confirmation_20261130": {
     "source": "用户明确确认统一搭配裤/上衣和配套变化的素材习惯",
     "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
