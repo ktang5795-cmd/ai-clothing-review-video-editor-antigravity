@@ -1,6 +1,6 @@
 # AI 辅助视频剪辑
 
-接手入口：[按剪辑阶段分类的现行手册](docs/editorial-playbook.md) · [本机能力与换机资料](docs/local-capability-transfer.md)。前者覆盖开头、面料、功能、转场、展示与结尾；后者明确 Git 中已有能力和需私下复制的文件。
+接手入口：[现行分类规则R00–R12](docs/editorial-playbook.md) · [新一期执行流程](docs/one-pass-task-workflow.md) · [复盘学习流程](docs/feedback-learning-workflow.md) · [换机资料](docs/local-capability-transfer.md)。规则不再按日期散落追加；历史覆盖关系、配置归档与维护职责见[统一整理说明](docs/rules-consolidation.md)。
 
 换新电脑放素材时，使用[独立资料目录方案](docs/new-computer-folder-layout.md)；[微信交接文字](docs/wechat-handoff-message.md)可直接转发给新电脑上的 Codex。
 

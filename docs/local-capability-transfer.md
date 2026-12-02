@@ -1,5 +1,7 @@
 # 本机能力与换机资料清单
 
+本页只维护工具和资料迁移；剪辑判断统一到[手册R00–R12](editorial-playbook.md)，具体归并见[规则维护分工](rules-consolidation.md)。路径均为本机历史示例，新电脑自查后填实际路径，不能把本页清单当作当前环境已经具备的证明。
+
 ## 已在 Git 的通用能力
 
 换机连续执行入口为 `docs/one-pass-task-workflow.md`。`backend.doctor --sources 本期原素材目录 --task-output 本期结果目录` 现在会试读一条原片并在结果目录创建、清理测试临时目录，提前暴露路径与写入问题。环境 `ready` 不代表视觉审片或剪辑质量已通过。

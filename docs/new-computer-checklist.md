@@ -1,48 +1,29 @@
-# 新电脑剪辑复现清单
+# 新电脑环境与接手检查
 
-本页是新 Codex 的执行入口。目标是复现**当前决策流程和验收标准**，不是声称不同模型能对未见素材作出完全相同的审美判断。
+本页只管理环境与接手操作，剪辑判断统一见[现行手册R00–R12](editorial-playbook.md)。Git携带规则与程序，不保证另一模型或缺资料的环境作出相同视觉判断。
 
-收到新一期素材后按 `docs/one-pass-task-workflow.md` 连续执行到一款可检验的充分长样片；普通归类、抽帧或可修复的工具报错不是停点。
+## 必读与本地资料
 
-新电脑的资料目录以 `docs/new-computer-folder-layout.md` 为准；可直接转发的接手指令见 `docs/wechat-handoff-message.md`。
+从仓库根目录启动Codex，读AGENTS、仓库服装剪辑技能、手册、profile摘要和[最新反馈索引](feedback/README.md)。按[能力迁移](local-capability-transfer.md)核对续剪所需原片、参考、EDL、审片记录和本地模型；新任务不必复制全部旧任务。目录见[文件夹方案](new-computer-folder-layout.md)，保持代码与媒体分开。
 
-## 1. Git 能带走的知识
+## 环境自查
 
-- `AGENTS.md` 与仓库技能：强制读取规则、反馈和质量门禁。
-- `config/creator-editorial-profile.json`：创作者明确规范，优先于历史推断。
-- `config/task-intake.example.json`：每期衣服、类别、总览顺序、上下装和口播主题输入。
-- `backend/`：清单、EDL、结构审计、证据审计、渲染和环境自检。
-- `docs/feedback/`、`docs/analysis/` 与脱敏 EDL 示例：为什么选、为什么弃以及修正历史。
-
-Git 不带视频、历史成片、转写、抽帧、预览、模型、FFmpeg、Python 环境和本机运行配置。它们必须私下复制或在新电脑安装；不能提交到 GitHub。
-
-## 2. 首次启动
-
-1. 在仓库根目录打开 Codex，让它先读 `AGENTS.md`。不要只打开 `backend/` 子目录。
-2. 安装 Python 3.11+ 和 FFmpeg/FFprobe。复制 `config/runtime.example.json` 为 `config/runtime.local.json`，填写新电脑实际路径。
-   对需要抽帧、转写和本地画面辅助的任务，在所选 Python 环境安装 `backend/requirements.txt`；依赖不兼容时按 `doctor.optional_analysis` 的缺项逐项处理，不要假定另一台电脑复制 Python 环境后即可运行。FFmpeg/FFprobe 仍需单独安装或复制兼容二进制。模型文件也不在 Git。
-3. 运行 `python -m backend.doctor --config config/runtime.local.json --sources "本期/01_原素材" --task-output "本期/03_剪辑结果"`。`ready` 同时核对 Python、FFmpeg/FFprobe、至少一条原片可读，以及结果目录临时写入；它不证明连续审片能力。缺少可选分析库时仍可做基础剪辑。
-   Windows 可直接运行 `scripts/check-new-computer.ps1 -Sources "本期/01_原素材" -TaskOutput "本期/03_剪辑结果"`。Python 或 FFmpeg 不在 PATH 时传 `-Python`、`-Ffmpeg`、`-Ffprobe` 的实际路径；脚本只检查，不会自动下载或上传文件。
-4. 私下复制本期原素材。若要继续从历史画面/口播学习，还需私下复制有代表性的历史成片及对应原素材。保持原文件只读。
-5. 复制 `config/task-intake.example.json` 到本地任务输出目录并填写，不要提交含本机绝对路径的副本。
-
-## 3. 每期固定流程
-
-1. 递归建档全部素材，短补录不能丢；按衣服、类别、颜色、组件和 take 分组。
-2. 先确认整期总览与正文顺序，再建立可编辑 EDL。拍摄顺序不是剪辑顺序。
-3. 每件总览恰好使用半身 0.6 秒和全身 0.6 秒（30fps 各18帧）；正文开头只用**一个连续精华片段**：上衣半身，套装、裙子、裤子全身。开场抱衣至扔下的动作结果要完整，优先5秒内完成，不能机械截断。
-4. 正文按整体引入 → 外观/材质 → 版型/功能 → 侧背 → 精美收尾。上衣后段补全身搭配，收尾有半身和全身。默认生成充分长版：剔除废片和同义重拍后，把全部独立有效画面按逻辑排好，供创作者按真实口播做减法。普通单品80–120秒、套装90–120秒只作容量参考，不硬卡；套装仍须覆盖上下装。必要功能操作允许，撩发、无目的偏眼和无用整理不允许。
-5. 对每段建立 `review_evidence`；弃选镜子检查、偏眼、走光、失败动作和不佳表情区间。正常速度连续播放，首中末抽帧不能替代验收。
-6. 运行统一门禁：
+1. 安装/配置Python 3.11+、FFmpeg和FFprobe；需要的本地分析依赖按requirements配置。二进制环境和模型不随Git，不能盲目拷贝旧venv。
+2. 复制`config/runtime.example.json`为被Git忽略的`config/runtime.local.json`，填写本机实际工具路径，不能照抄旧盘符。
+3. 执行本期自查：
 
 ```powershell
-python -m backend.quality_gate --plan outputs/计划.json --scope episode --sources D:/本期原素材 --ffprobe ffprobe --review outputs/审片记录.json
+python -m backend.doctor --config config/runtime.local.json --sources "D:\服装测评视频资料\待剪任务\本期\01_原素材" --task-output "D:\服装测评视频资料\待剪任务\本期\03_剪辑结果"
 ```
 
-7. 从 `config/delivery-requirements.example.json` 复制本期交付要求，列出每款容量参考和必须覆盖的穿法状态；容量超出范围只提示，不阻断。`ready: true` 只表示基础机器检查通过；整期还需运行 `backend.delivery_check` 并完成连续审片、疑点逐帧和逐切口核验。再渲染静音充分长版，由创作者按真实口播做减法。创作者未确认前不得标为最终完成。视频回传与高画质母版见 `docs/phone-transfer-and-master.md`。
+Windows也可用`scripts/check-new-computer.ps1 -Sources "原素材目录" -TaskOutput "结果目录"`。不在PATH时补`-Python`、`-Ffmpeg`、`-Ffprobe`实际路径；自查脚本只检查，不自动下载或上传。
 
-## 4. 换机后能达到什么程度
+`doctor.ready`检查基础工具、必要文件及本期样本读/临时写能力，不证明全部原片可解码、动作理解或连续视觉审片。可选视觉/转写库缺少不等于基础剪辑失败。权限/路径/依赖故障先定位解决，不能把单次错误当流程终点。
 
-补齐同样素材与工具后，新电脑可以执行当前相同的结构规则、证据约束和渲染流程；配上示例所用原素材还可复现对应时间码。未见素材的眼神、表情、美感和动作语义仍需 Codex/人工连续审片，仓库目前没有训练好的自动选段视觉模型。因此“类似水平”应由一整期陌生素材的创作者复评验证，而不是由测试通过或 FFmpeg 成功推断。
+## 开始新一期
 
-建议验收：先在新电脑对一件套装制作充分长版，确认上下装信息、顺序和画面质量；通过后再剪一整期 7–9 件。第二整期不依赖个案修正仍稳定，才说明迁移有效。
+私下复制本期原片到独立任务目录并保持只读；复制`config/task-intake.example.json`为本地副本，填本期目录及要求，不提交绝对路径。按[连续执行流程](one-pass-task-workflow.md)推进到首款充分长可检验样片，再逐款/整期；不要在这里维护另一份容量、首尾和动作规则。
+
+从`config/delivery-requirements.example.json`复制本期交付要求到任务目录，记录必需穿法及当期范围。检查命令与EDL字段见[技术示例](preview-workflow.md)；审片及诊断许可范围遵守手册R10，手机配音见[传输与母版](phone-transfer-and-master.md)。
+
+迁移验证使用下一期陌生素材的首次结果，保留首版/修订和真实证据状态；旧例复现或程序测试通过不能代替创作者对新片的评价。

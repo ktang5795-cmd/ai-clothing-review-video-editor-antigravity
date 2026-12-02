@@ -1,72 +1,30 @@
 {
-  "reference_calibration_20261202": {
-    "source": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md",
-    "evidence_status": "本期全范围抽样及局部加密；未连续逐帧验收、未重剪、未跨期验证",
-    "purpose_before_action_keyword": "撸袖洗脸、展示内里、展示安全裤或礼盒均可能是独立信息，先核对商品部件、讲解目的与结果；未明先待判",
-    "exposure_distinction": "商品安全内衬的明确功能演示和普通腰部露肤不能机械等同意外内衣暴露；意外露内衣内裤仍禁用",
-    "result_before_topic_switch": "按源事件实际核对操作后稳定结果，不因衣摆刚盖回或手仍运动就认为结果已充分展示；不固定添加秒数",
-    "labels_are_not_visual_evidence": "每个长选段检查内部动作变化，stage或理由不能证明段内无整理；required源事件不能从EDL相同边界反填",
-    "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流",
-    "theme_completion_correction": "先确认本主题所需信息；领型示意已清楚可切，手仍扶领不自动是动作失败；完整扣合测试仍须必要结果。先裙后领口可以，不能把同一主题打断后补结果",
-    "beauty_motion_distinction": "有观赏价值的自然摆姿、插兜、抱臂及手臂变化不自动是废片；与无关整理、摸鼻、录像准备分别判断，保留真实眼神和表情检查",
-    "unresolved": "本期长外套意外内裤暴露尚未定位；不得登记为已修好"
-  },
-  "version": 10,
-  "next_episode_validation_confirmation_20261202": {
-    "source": "docs/feedback/20261202_下一期陌生素材首版验证.md",
-    "validation_target": "下一期陌生原片的首次交付；本次暂不重剪旧样例",
-    "first_handoff": "首款充分长、基础筛废后的可播放样片及EDL、容量、真实检查状态；普通步骤与可解决故障自行继续",
-    "editorial_focus": "同主题与必要结果相邻，清段内废动作与切口准备，保留完整功能及有效容量，逐款使用同等标准",
-    "version_evidence": "首次首款和首次整期分别留档，反馈后修订另存；不能把修订效果或Git提交当首次迁移成功",
-    "review_policy": "既有连续审片与整期门禁保持；未检查范围不计零问题，历史诊断稿许可不跨期自动沿用",
-    "validation_status": "pending_new_episode_first_delivery"
-  },
-  "grouping_habits_confirmation_20261130": {
-    "source": "用户明确确认统一搭配裤/上衣和配套变化的素材习惯",
-    "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
-    "same_top_across_trousers": "通常说明讲解不同裤子，上衣用于搭配",
-    "coordinated_top_and_bottom_change": "按本创作者习惯优先识别为上下装组合，结合明确售卖单位与动作核查",
-    "upper_bundle_distinction": "上装组合可以是衬衫加马甲，不自动包含搭配裤",
-    "current_confirmations": "11月30号G02上装组合、G05上下装组合、S10身材展示"
-  },
-  "functional_demonstration_confirmation_20261127": {
-    "source": "用户明确确认：允许保留明确的功能展示；六款成片约5分55秒毛领影响头发案例",
-    "purposeful_hair_manipulation_allowed": true,
-    "conditions": ["有具体商品讲解目的", "动作与主题和可见结果一致", "单独筛除无关整理和镜前自查"],
-    "example": "拨动头发说明毛领顶起或影响头发的缺点",
-    "supersedes": "旧reject_all_hair_adjustments绝对禁用，仍剔除无关撩发整理"
-  },
-  "priority_correction_20261112": {
-    "source": "docs/feedback/20261112_先解决返工与逐期学习闭环.md",
-    "source_events_before_edl": true,
-    "do_not_shrink_required_events_to_fit_selected_ranges": true,
-    "unknown_action_policy": "登记uncertain_ranges及疑问；不是明确弃选，也不能自动选用",
-    "skin_visibility_policy": "露腰或普通皮肤露出不自动等同意外内衣暴露；结合功能用途、可见物和创作者案例判断，不确定则待判",
-    "episode_policy": "逐款按单款修订同等标准连续审片通过，再组装整期；基础筛废不转交创作者",
-    "learning_policy": "每期参考成片→原片→我方EDL核对，追查误删和待判画面，更新有条件案例与可检查测试；下一期首次结果才验证迁移",
-    "gray_v9_status": "第二侧抬腿被误删，仍不合格，不作验收模板"
-  },
-  "recorded_date": "2026-11-08",
-  "priority_correction_20261107": {
-    "source": "docs/feedback/军绿色上衣v1_品类首尾复盘_20261107.md",
-    "supersedes": "下方旧全品类全身开头及 latest_feedback 套装案例泛化；冲突时本条优先",
-    "intro_scale_by_category": {
-      "上衣": "half_body",
-      "套装": "full_body",
-      "裙子": "full_body",
-      "裤子": "full_body",
-      "连衣裙": "full_body"
-    },
-    "top_sequence": "半身上衣亮相→外观材质→版型功能→侧背→全身搭配展示→半身与全身精美收尾",
-    "ending_required_scales": [
-      "half_body",
-      "full_body"
-    ],
-    "opening_does_not_count_as_ending_coverage": true,
-    "implementation_status": "规范已修正，程序已检查品类开头与结尾双景别元数据；标签真实画面仍需连续审片。视频v1待修订，本轮未生成新版"
-  },
+  "version": 11,
+  "recorded_date": "2026-12-02",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
-  "implementation_status": "编辑规范已记录；总览精确0.6秒、按品类正文开头、套装上下装覆盖、精美结尾双景别、正文区间重叠及交付穿法状态已接入检查；时长范围仅作容量提示，画面语义和逐帧眼神仍需人工审片",
+  "rule_system": {
+    "entrypoint": "docs/editorial-playbook.md",
+    "classification": {
+      "authority": "docs/editorial-playbook.md#r00-规则来源与适用范围",
+      "storage": "docs/editorial-playbook.md#r01-素材存储与可追溯性",
+      "grouping": "docs/editorial-playbook.md#r02-归组商品范围与正文排序",
+      "capacity": "docs/editorial-playbook.md#r03-容量与充分长版",
+      "opening": "docs/editorial-playbook.md#r04-整期开场总览与单款引入",
+      "explanation": "docs/editorial-playbook.md#r05-外观面料与讲解组织",
+      "functional_actions": "docs/editorial-playbook.md#r06-功能动作穿法状态与误删",
+      "selection": "docs/editorial-playbook.md#r07-筛废与画面质量",
+      "transitions": "docs/editorial-playbook.md#r08-衔接转场变速与例外",
+      "ending": "docs/editorial-playbook.md#r09-精美展示与结尾",
+      "review": "docs/editorial-playbook.md#r10-执行审片与交付状态",
+      "quality_and_migration": "docs/editorial-playbook.md#r11-画质配音工具与换机",
+      "learning": "docs/editorial-playbook.md#r12-复盘维护与下一期验证"
+    },
+    "execution": "docs/one-pass-task-workflow.md",
+    "feedback_learning": "docs/feedback-learning-workflow.md",
+    "history_archive": "docs/rules-history/creator-profile-through-v10.json",
+    "status": "current_policy_summary_not_trained_visual_model",
+    "configuration_usage": "backend.doctor检查文件存在；当前plan_audit等审计阈值在程序中实现，不自动加载本JSON全部语义。改规则须分别核验程序是否适配。"
+  },
   "opening": {
     "title_max_seconds": 5,
     "overview_views_per_garment": [
@@ -131,7 +89,7 @@
       "reason": "套装需要给上装和下装分别留出完整口播空间；90–120秒只作容量参考，信息覆盖优先",
       "require_upper_explanation": true,
       "require_lower_explanation": true,
-      "component_sequence": "整体建立后，按实际内容分别完成上装与下装的外观材质、版型和穿着效果，再进入侧背与精美摆拍",
+      "component_sequence": "按实际讲解主题覆盖上下装，示意与必要结果相邻；不固定上装各部件永远先于下装，不把一个主题打断后补结果",
       "do_not_pad": "继续寻找有信息量的有效动作；不重复静止镜头、不放回偏眼、走光、整理和失败动作。超过120秒的独立有效内容可留给创作者做减法",
       "audit_fields": {
         "garment_kind": "outfit_set",
@@ -152,15 +110,16 @@
       "pure_pose_inside_explanation_disallowed": true,
       "full_body_explanation_requires_visible_relevant_action": true,
       "note": "最新创作者反馈优先；开头整体引入保留，讲解中不能把普通摆姿标成比例讲解；转场先解决主题和动作衔接，不靠特效遮掩"
-    }
+    },
+    "explicit_body_order_overrides_category_grouping": true
   },
   "action_semantics": {
     "breathing_abdomen_fit_test": "吸气呼气、收腹放松等穿着效果测试；即使侧身也不等于侧背轮廓展示，不据此断言产品必然勒肉",
-    "side_facing_leg_lift": "侧身连续抬腿并回落可用于裤子活动空间展示，不能仅因朝向镜子方向判废；须核动作结果、视线和口播主题。11月10号灰套装IMG_1841约44.1–46.6秒有创作者成片使用证据，精确切口仍待连续审片。",
+    "side_facing_leg_lift": "侧身连续抬腿并回落可用于裤子活动空间展示，不仅凭朝向镜子方向判废；核对动作结果、视线和主题，具体证据按案例索引检索。",
     "side_back_silhouette": "有目的地展示侧面背面的版型、轮廓和衣长",
     "mirror_check": "检查自身状态，普通展示候选优先排除；不能只凭身体朝向自动认定",
-    "beauty_pose": "表情自然、姿态已就位、衣服清楚，无指示领口、拉面料、讲解或整理动作",
-    "change_or_unbutton_process": "本期不保留费力、表情不佳的解扣脱衣过程；优先选择完成后的精美展示，不用倍速挽救废动作"
+    "beauty_pose": "表情自然、衣服清楚、无介绍或无关整理；插兜、抱臂及有观赏价值的自然姿态变化允许，不要求完全静止",
+    "change_or_unbutton_process": "排除费力、表情不佳或无信息的解扣脱衣准备，不用倍速挽救；明确功能测试按必要操作和结果判断，精美展示使用完成后状态"
   },
   "visual_review": {
     "prefer_frontal_body_and_camera_gaze_for_normal_showcase": true,
@@ -179,122 +138,50 @@
     "expression_quality_is_human_reviewed_not_model_certified": true,
     "normal_showcase_off_camera_gaze_tolerance_frames": 0,
     "gaze_acceptance": "正面候选整段检查；短暂偏眼也弃选。不能仅以首中末帧或0.5秒抽样放行；疑似区间按输出逐帧定位，选段改动后重新核验。正常眨眼不自动等于偏眼；必要侧背动作单独标注，不作为普通正面镜头的例外。",
-    "transition_acceptance": "核对上一镜头结束动作、下一镜头开始动作、景别和同一讲解主题；不得为删除单帧偏眼制造明显动作跳跃，必要时替换完整动作片段。"
+    "transition_acceptance": "核对上一镜头结束动作、下一镜头开始动作、景别和同一讲解主题；不得为删除单帧偏眼制造明显动作跳跃，必要时替换完整动作片段。",
+    "purposeful_operation_gaze": "必要功能相关低头、侧背与普通无目的偏眼分别判断，不按身体朝向一刀切"
   },
-  "reference_observations_20261106": {
-    "reference": "01_历史成片_含口播/4.mp4",
-    "report": "docs/analysis/素材4_创作者成片对照与剪辑逻辑_20261106.md",
-    "status": "抽帧与部分原素材对应复核；不是全片播放验收，尚未自动接入渲染",
-    "priority": "历史样本观察不能覆盖上述创作者明确规范",
-    "overview_and_body_order_are_independent": true,
-    "reserve_ending_candidates_before_assembling_body": true,
-    "pose_may_support_voiceover_before_final_ending": false,
-    "label_outfit_product_component_and_color_separately": true,
-    "label_view_direction_separately_from_action_purpose": true,
-    "speed_requires_contiguous_multi_point_correspondence": true,
-    "source_time_jump_is_not_speed_evidence": true,
-    "unmatched_reference_policy": "显式标记未找到；相似背景或颜色的最近邻不能直接成为EDL",
-    "historical_duration_exceptions": "本片风衣约41秒、灰色两件套约49秒；仅为历史观察。现行规则无机械时长下限，按独立有效内容与实际口播容量判断",
-    "ending_evidence": "参考568–572秒的姜黄套装半身来自IMG_1587约5–9秒；时间仅为粗定位，非最终切点",
-    "unfinished_mapping": [
-      "粉格衬衣灰色套装",
-      "独立棕色半裙",
-      "身材维度原片"
+  "grouping": {
+    "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
+    "same_top_across_trousers": "通常说明讲解不同裤子，上衣用于搭配",
+    "coordinated_top_and_bottom_change": "按本创作者习惯优先识别为上下装组合，结合明确售卖单位与动作核查",
+    "upper_bundle_distinction": "上装组合可以是衬衫加马甲，不自动包含搭配裤"
+  },
+  "functional_demonstrations": {
+    "purposeful_hair_manipulation_allowed": true,
+    "conditions": [
+      "有具体商品讲解目的",
+      "动作与主题和可见结果一致",
+      "单独筛除无关整理和镜前自查"
     ],
-    "pose_policy_correction": "历史观察不再作为中段插入纯摆拍的许可；按创作者对v3的最新反馈，讲解连续，纯展示放结尾。"
+    "unknown_action_policy": "登记uncertain_ranges；不自动弃选或入稿",
+    "skin_visibility_policy": "露腰或普通皮肤露出不自动等同意外内衣暴露；结合功能用途、可见物和创作者案例判断，不确定则待判",
+    "source_events_before_edl": true,
+    "do_not_shrink_required_events_to_fit_selected_ranges": true
   },
-  "pending_creator_reference": {
-    "task4_v2_03m44_playful_motion": "暂保留；待创作者本期成片后对照，禁止仅凭俏皮动作自动判废",
-    "user_timestamp_feedback": "局部反馈作为复核入口；精确边界和动作含义需看原素材，创作者成片可进一步校准"
+  "transitions": {
+    "theme_completion_correction": "先确认本主题所需信息；领型示意已清楚可切，手仍扶领不自动是动作失败；完整扣合测试仍须必要结果。先裙后领口可以，不能把同一主题打断后补结果",
+    "beauty_motion_distinction": "有观赏价值的自然摆姿、插兜、抱臂及手臂变化不自动是废片；与无关整理、摸鼻、录像准备分别判断，保留真实眼神和表情检查",
+    "labels_are_not_visual_evidence": "每个长选段检查内部动作变化，stage或理由不能证明段内无整理；required源事件不能从EDL相同边界反填",
+    "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流"
   },
-  "latest_feedback": {
-    "case": "姜黄套装v4前6秒转场复评",
-    "creator_assessment": "每件衣服开头是吸引购买兴趣的精华展示；当前半身近景、全身远景、半身近景来回切换很乱。开头只展示一个连续整体全身片段，半身与细节留到后续讲解，结尾再用精华画面坚定购买意愿",
-    "source": "创作者经用户转述的评价及6.3秒手机录屏",
-    "observed_evidence": "录屏约1.90秒和3.17秒发生明显切换，形成近、远、近的景别反转",
-    "status": "已写入单件正文前后书挡规则、shot_scale字段和计划审计；视觉美感仍需人工连续播放验收",
-    "required_change": [
-      "每件衣服正文开头只保留一个连续精华片段；上衣半身，套装及裙裤全身",
-      "禁止在开头几秒近景、远景、近景来回切换",
-      "前后精华镜头按最高标准审片，中间讲解可按语义进行必要硬切",
-      "套装90至120秒仅作容量参考；上下装讲解分别覆盖是硬要求"
-    ]
+  "review_policy": {
+    "per_garment_standard_equal": true,
+    "continuous_playback_required_for_ready": true,
+    "structural_checks_do_not_verify_visual_semantics": true,
+    "per_garment_video_before_episode": true,
+    "draft_permission_scope": "当期明确授权；不自动跨期",
+    "creator_confirmation_separate_from_machine_ready": true
   },
-  "priority_correction_v2_feedback": {
-    "source": "docs/feedback/整期v2_创作者复评_穿法与容量.md",
-    "duration_guidance_status": "已由priority_correction_20261110修正为容量参考，不作为硬门禁",
-    "ordinary_target_seconds": [
-      80,
-      120
-    ],
-    "historical_simple_item_reference_seconds": 60,
-    "reject_all_hair_adjustments": false,
-    "reject_unrelated_hair_adjustments": true,
-    "hair_policy_update": "按functional_demonstration_confirmation_20261127处理有明确讲解目的的功能展示",
-    "wearing_states_require_separate_result_coverage": true,
-    "green_v2_60_5_seconds": "creator_approved_case_only"
+  "learning": {
+    "workflow": "docs/feedback-learning-workflow.md",
+    "validation_target": "下一期陌生原片的首次交付；本次暂不重剪旧样例",
+    "first_handoff": "首款充分长、基础筛废后的可播放样片及EDL、容量、真实检查状态；普通步骤与可解决故障自行继续",
+    "version_evidence": "首次首款和首次整期分别留档，反馈后修订另存；不能把修订效果或Git提交当首次迁移成功",
+    "validation_status": "pending_new_episode_first_delivery",
+    "source": "docs/feedback/20261202_下一期陌生素材首版验证.md",
+    "topic_evidence": "docs/cases/index.json",
+    "historical_pending_cases": "docs/rules-consolidation.md"
   },
-  "case_library": "docs/cases/index.json",
-  "reference_observations_20261107": {
-    "report": "docs/analysis/11月6号_创作者含口播成片对照.md",
-    "evidence": "全片ASR与抽帧、重点原片对照；未全片连续视听验收",
-    "reference_is_not_rule_override": true,
-    "inventory_before_selection": [
-      "garment_group",
-      "color",
-      "wearing_state",
-      "voiceover_topic",
-      "visible_action",
-      "source_range",
-      "required_result",
-      "rejected_ranges"
-    ],
-    "functional_operation_policy": "无信息准备、功能演示和完成状态分开；不能按低头或手触衣服单一特征删片",
-    "color_group_policy": "共性主色讲，后色讲差异；不强迫每色重复六段",
-    "missing_source_policy": "花咖色和身材维度未建立原片映射，不从参考成片取画面",
-    "beauty_voiceover_policy": "精美结尾画面可承载总结口播，仍不能夹入介绍动作"
-  },
-  "creator_clarification_20261108": {
-    "source": "docs/analysis/11月6号_全款对应与取舍核对_20261108.md",
-    "necessary_functional_operations_allowed": true,
-    "purposeful_downward_gaze_is_not_idle_glance": true,
-    "capacity_priority": [
-      "精美服装展示",
-      "有效功能和动作演示"
-    ],
-    "multiple_beauty_angles_may_be_kept_without_new_selling_point": true,
-    "no_per_item_creator_form_required": true,
-    "still_reject": [
-      "无关撩发整理",
-      "无目的偏眼",
-      "无用整理",
-      "意外暴露"
-    ],
-    "review_scope": "全款语义与锚点核对，不是全片逐帧视觉验收"
-  },
-  "priority_correction_20261110": {
-    "source": "docs/feedback/20261110_充分长版与时长规则确认.md",
-    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
-    "duration_ranges_are_advisory": true,
-    "do_not_cut_useful_content_at_target_maximum": true,
-    "do_not_pad_to_target_minimum": true,
-    "hard_requirements_remain": [
-      "废镜头由剪辑方先排除",
-      "套装上下装信息覆盖",
-      "必需穿法稳定结果",
-      "主题与动作顺序",
-      "连续审片与切口复核"
-    ]
-  },
-  "priority_correction_20261108": {
-    "source": "docs/feedback/20261108_正文开头按品类确认.md",
-    "intro_scale_by_category": {
-      "上衣": "half_body",
-      "裤子": "full_body",
-      "裙子": "full_body",
-      "连衣裙": "full_body",
-      "套装": "full_body"
-    },
-    "new_plan_category_required_since_version": 3
-  }
+  "case_library": "docs/cases/index.json"
 }
