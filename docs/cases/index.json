@@ -2,6 +2,60 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov26_neck_demo_not_full_fastening",
+      "title": "领型示意可读不等于必须保留全部扣合过程",
+      "triggers": [
+        "衔接",
+        "领型",
+        "扣合",
+        "手未放下",
+        "换主题"
+      ],
+      "source": "43a52f4984304b30a33bda6b3ae6e5b7.mov",
+      "candidate_seconds": [
+        62,
+        66
+      ],
+      "reference_approx_seconds": [
+        188,
+        194.5
+      ],
+      "our_output_seconds": [
+        147.6,
+        168.6
+      ],
+      "previous_error": "旧稿保留到76秒镜前扣领，再中途跳腰带；只建议延长到80秒会增加不理想操作",
+      "rule": "先区分领型示意与真实扣合测试；示意已清楚可换主题，真实结构测试须有必要操作和结果；手仍扶领不是单独的失败条件",
+      "counterexample": "手扶领型不能证明扣牢；不能用短示意替代创作者要求的完整结构演示",
+      "report": "docs/analysis/20261202_带妆八款_衔接与主题转场专项.md",
+      "status": "局部0.125–0.5秒抽样及EDL顺序核对；未连续播放、未重剪、未跨期验证"
+    },
+    {
+      "id": "nov26_set_result_delayed_across_topics",
+      "title": "领口结果不能隔着裙装讲解才补回",
+      "triggers": [
+        "套装",
+        "领口",
+        "主题回跳",
+        "动作结果",
+        "转场"
+      ],
+      "source": "d97585a070af401bb95026ec537296f9.mov",
+      "candidate_seconds": [
+        79,
+        98
+      ],
+      "our_output_seconds": [
+        715.6,
+        778.6
+      ],
+      "previous_error": "B72–82领口操作后切肩袖、裙摆、腰身和裙腰，B90–98立领结果很晚才出现",
+      "rule": "必要领型结果与对应主题相邻，再集中下装信息；在84–87或90–98等结果候选中选干净有效部分，不全加凑时长",
+      "counterexample": "创作者参考这一段集中讲裙装，不证明她用了立领；参考未用的有效候选也不自动是废片",
+      "report": "docs/analysis/20261202_带妆八款_衔接与主题转场专项.md",
+      "status": "局部0.125–0.5秒抽样及EDL顺序核对；未连续播放、未重剪、未跨期验证"
+    },
+    {
       "id": "nov26_sleeve_washface_not_grooming",
       "title": "撸袖洗脸是在演示袖口停留能力",
       "triggers": [
