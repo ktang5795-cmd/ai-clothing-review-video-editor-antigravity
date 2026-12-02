@@ -2,6 +2,160 @@
   "version": 2,
   "cases": [
     {
+      "id": "nov26_sleeve_washface_not_grooming",
+      "title": "撸袖洗脸是在演示袖口停留能力",
+      "triggers": [
+        "袖口",
+        "洗脸",
+        "触脸",
+        "功能误删"
+      ],
+      "source": "b0031d1608864ef6b62aee678835a527.mov",
+      "candidate_seconds": [
+        38,
+        44
+      ],
+      "reference_approx_seconds": [
+        276,
+        283
+      ],
+      "previous_error": "38–40旧弃选写双手擦脸，40–44待判，漏掉袖口用途",
+      "rule": "结合撸袖、模拟洗脸和停留结果判断功能，拆掉无关整理；不要仅凭手靠脸弃选",
+      "counterexample": "无商品用途的摸鼻、擦脸、整理仍剔除",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md"
+    },
+    {
+      "id": "nov26_lining_before_dressing",
+      "title": "穿衣之前拿同件商品展示内里",
+      "triggers": [
+        "内里",
+        "夹棉",
+        "未穿上",
+        "拿衣物"
+      ],
+      "source": "845bafecb0024818bd742b198e226e31.mov",
+      "candidate_seconds": [
+        0,
+        6
+      ],
+      "reference_approx_seconds": [
+        496.5,
+        498.5
+      ],
+      "previous_error": "旧弃选误写拿其他衣物，内里保暖信息遗漏",
+      "rule": "核对手持物是否同件商品及内里操作，拆出内侧信息与换穿准备",
+      "counterexample": "真正换衣、靠近录像手机和无信息等待不因邻接有效内里而放行",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md"
+    },
+    {
+      "id": "nov26_safety_shorts_demonstration",
+      "title": "裙子安全裤内衬的有意演示",
+      "triggers": [
+        "裙摆",
+        "安全裤",
+        "内衬",
+        "内裤误判"
+      ],
+      "source": "d97585a070af401bb95026ec537296f9.mov",
+      "candidate_seconds": [
+        66,
+        70
+      ],
+      "reference_approx_seconds": [
+        683.5,
+        687.5
+      ],
+      "previous_error": "旧弃选把内搭短裤画面当不需要的过渡，漏掉防走光讲解",
+      "rule": "确认商品内置安全裤及讲解目的，登记正侧演示和盖回结果；性质未知先待判",
+      "counterexample": "意外露内衣内裤仍剔除；安全裤案例不等于所有暴露均可保留",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md"
+    },
+    {
+      "id": "nov26_product_giftbox_information",
+      "title": "礼盒可以是独立商品信息",
+      "triggers": [
+        "礼盒",
+        "包装",
+        "独立信息",
+        "待判遗漏"
+      ],
+      "source": "65256827027b44f2a45b6e3e5ea171c4.mov",
+      "candidate_seconds": [
+        60,
+        73
+      ],
+      "reference_approx_seconds": [
+        287,
+        293
+      ],
+      "previous_error": "包装长区间待判后未再核对，漏掉参考使用的礼盒卖点",
+      "rule": "当包装与本款价格、赠送或质感信息对应时登记独立主题，再选干净展示",
+      "counterexample": "无关收拾包装、扔放后的拾取不自动属于商品讲解",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md"
+    },
+    {
+      "id": "nov26_belly_stable_result_before_cut",
+      "title": "盖回瞬间不等于稳定侧身对比已充分保留",
+      "triggers": [
+        "腰腹",
+        "掀衣",
+        "盖回",
+        "动作结果",
+        "切口"
+      ],
+      "source": "8528ac8a11704527aefca7245a2487d6.mov",
+      "candidate_seconds": [
+        46,
+        53
+      ],
+      "reference_approx_seconds": [
+        574,
+        579
+      ],
+      "previous_error": "旧切点留到衣摆刚覆盖、手臂仍下落；初看误说完全没盖回，局部加密后更正",
+      "rule": "按真实动作核对操作、盖回和稳定对比，保留有信息的干净结果，不能随EDL缩短源事件",
+      "counterexample": "不固定多留秒数；过程不干净时换take；普通腰部皮肤不自动判意外内衣",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md",
+      "our_output_seconds": [
+        565.6,
+        570.6
+      ]
+    },
+    {
+      "id": "nov26_long_labeled_block_contains_waste",
+      "title": "侧面等标签不能证明整段干净",
+      "triggers": [
+        "长区间",
+        "侧面",
+        "摸鼻",
+        "标签",
+        "required事件"
+      ],
+      "source": "f0da9e6de87b45bb907860005cf12c06.mov",
+      "candidate_seconds": [
+        90,
+        106
+      ],
+      "reference_approx_seconds": [
+        227,
+        238
+      ],
+      "previous_error": "侧面块包含回正靠近及104–105摸鼻，标签掩盖内部变化",
+      "rule": "先按源动作拆分并查段内变化，再核对切口；required事件不能从选段相同边界反填",
+      "counterexample": "侧背切正面、近远切换本身不一定是错；有明确讲解目的的必要动作另行判断",
+      "status": "本期多点静态及口播主题核对；候选边界非安全EDL，未连续审片、未重剪、未跨期验证",
+      "report": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md",
+      "our_output_seconds": [
+        194.6,
+        210.6
+      ]
+    },
+    {
       "id": "nov27_phone_into_garment_pocket",
       "title": "手持手机可能在展示衣袋容量",
       "triggers": [

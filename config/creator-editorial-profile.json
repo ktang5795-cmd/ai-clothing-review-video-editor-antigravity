@@ -1,5 +1,15 @@
 {
-  "version": 7,
+  "reference_calibration_20261202": {
+    "source": "docs/analysis/20261202_带妆八款_全期与全部原片复盘.md",
+    "evidence_status": "本期全范围抽样及局部加密；未连续逐帧验收、未重剪、未跨期验证",
+    "purpose_before_action_keyword": "撸袖洗脸、展示内里、展示安全裤或礼盒均可能是独立信息，先核对商品部件、讲解目的与结果；未明先待判",
+    "exposure_distinction": "商品安全内衬的明确功能演示和普通腰部露肤不能机械等同意外内衣暴露；意外露内衣内裤仍禁用",
+    "result_before_topic_switch": "按源事件实际核对操作后稳定结果，不因衣摆刚盖回或手仍运动就认为结果已充分展示；不固定添加秒数",
+    "labels_are_not_visual_evidence": "每个长选段检查内部动作变化，stage或理由不能证明段内无整理；required源事件不能从EDL相同边界反填",
+    "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流",
+    "unresolved": "本期长外套意外内裤暴露尚未定位；不得登记为已修好"
+  },
+  "version": 8,
   "grouping_habits_confirmation_20261130": {
     "source": "用户明确确认统一搭配裤/上衣和配套变化的素材习惯",
     "same_trousers_across_tops": "通常说明讲解不同上装，裤子用于搭配",
