@@ -10,6 +10,10 @@
 
 当前已实现的可执行能力：
 
+- `task_workflow.py`：本地任务状态、源内容变化检查、逐款续跑、实际输出复查绑定及整期拼接；见[完整使用说明](../docs/local-task-runner.md)。
+- `action_coverage.py` / `revision_queue.py`：源商品/主题/必要结果覆盖、容量差异，以及输出问题到原片区间和相邻切口的映射；不是视觉识别器。
+- `review_benchmark.py`：对已有本地正反例预测统计漏检、误报与未测试项，区分开发和留出验证。
+
 - `media_probe.py`：以参数数组安全调用 ffprobe，读取时长、画幅、帧率和音频信息。
 - `inventory.py`：递归生成只读素材清单，保留相对路径，并逐文件记录明确错误。
 - `contact_sheet.py`：每段素材多时间点抽样，附 JSON 索引，供人工核对衣服与补录片段。

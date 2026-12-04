@@ -19,7 +19,7 @@
 - `config/`：可保存且可修改的剪辑规则与运行配置。
 - `workspace/`：中文命名的本地素材区与任务隔离目录；原始视频应以只读方式存放。
 - `docs/`：交接说明、架构与运行记录。
-- `tests/`：不依赖真实视频的自动化测试。
+- `tests/`：不依赖用户视频的自动化测试，部分使用FFmpeg生成的合成媒体作集成验证。
 
 ## 换电脑后的第一个入口
 
@@ -45,6 +45,8 @@ python -m backend.doctor --config config/runtime.local.json
 - 25 号两段素材已用于短预览验证：修改计划中长素材的时间码后，重新生成了 8.2 秒静音竖屏 MP4。此预览仅验证流程，并非完整剪辑结果。
 
 ## 本地试剪
+
+已加入[可续跑任务执行器](docs/local-task-runner.md)：统一本期范围、源动作/主题容量、高清参数、片段缓存、复查问题回溯和逐款后拼接。入口 `python scripts/edit-task.py`；源观察与实际输出复查仍由 Codex 完成，程序不自动理解素材或认证画面。
 
 用 `python -m backend.planning init` 从素材目录创建含清单的计划草稿，在 `decisions` 中人工填写选段，再用 `python -m backend.quality_gate` 统一检查时间码、总览半身/全身、单品或套装时长、上下装覆盖、阶段顺序、精美收尾与审片证据，最后用 `python -m backend.render` 生成静音预览。修改计划后加 `--force` 重渲染。完整命令和 JSON 字段示例见 [本地试剪流程](docs/preview-workflow.md)。素材目录可以混放多个日期和层级；清单默认只保存相对路径，避免把旧电脑绝对路径带到 Git。
 

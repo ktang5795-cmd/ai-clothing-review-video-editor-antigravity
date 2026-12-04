@@ -64,6 +64,10 @@ def review_findings(plan, ledger: dict) -> list[dict]:
         if evidence.get('status') != 'playback_reviewed':
             note('playback_pending', f'第 {index} 段已抽帧，尚待连续播放验收')
         claimed = evidence.get('event_ids', [])
+        source_refs = evidence.get('source_event_ids', [])
+        if not isinstance(source_refs, list) or not all(isinstance(x,str) and x for x in source_refs):
+            note('invalid_event_claim', f'第 {index} 段源事件引用格式错误')
+            continue
         if not isinstance(claimed, list) or not all(isinstance(x, str) for x in claimed):
             note('invalid_event_claim', f'第 {index} 段动作引用格式错误')
             continue
@@ -76,6 +80,8 @@ def review_findings(plan, ledger: dict) -> list[dict]:
             elif clip.timeline_section == 'garment_body':
                 covered.add(event_id)
     for event in events:
-        if event.get('required') and event['id'] not in covered:
+        if ledger.get('schema_version')!=2 and event.get('required') and event['id'] not in covered:
             note('missing_required_action', f'缺少必须展示的动作：{event["id"]}')
+    from backend.action_coverage import capacity_report
+    findings.extend(capacity_report(plan, ledger)['findings'])
     return findings

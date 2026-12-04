@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "example_only": "以下虚构区间仅说明字段，不是实际动作分析或安全切点",
+  "events": [{
+    "id": "G01-waist-test", "garment_id": "G01", "source_file": "原始文件.mov",
+    "start_time": 10, "end_time": 16,
+    "reason": "须依据独立源画面观察填写，不从已选片段反填",
+    "topic_id": "fit", "product_part": "腰腹衣身", "purpose": "展示腰部空间",
+    "action": "拉开衣身并恢复", "before_state": "正面未拉开", "after_state": "恢复自然衣身",
+    "observation": "由 Codex 记录实际观察方式及前后上下文，不填已读规则",
+    "required": true, "required_reason": "本款独立关键功能信息，须覆盖真实必要动作与结果",
+    "result_ranges": [[15, 16]]
+  }],
+  "rejected_ranges": [], "uncertain_ranges": []
+}

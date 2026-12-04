@@ -1,0 +1,4 @@
+[
+  {"case_id":"synthetic-bad-example","split":"tuning","duration_seconds":10,"bad_ranges":[[2,4]],"note":"虚构时间说明格式，不是创作者视频结论"},
+  {"case_id":"synthetic-valid-function","split":"holdout","duration_seconds":8,"bad_ranges":[],"note":"虚构正例：功能动作不应误报，真实标注留本地"}
+]

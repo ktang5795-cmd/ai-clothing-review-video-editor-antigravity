@@ -7,15 +7,52 @@ import json
 import os
 import subprocess
 import tempfile
+import shutil
+import uuid
+from dataclasses import replace
 from pathlib import Path
 
 from backend.media_probe import MediaProbeError, probe_media
 from backend.planning import SECTION_ORDER, PlanError, load_plan, ordered_decisions, resolve_source, validate_plan
 from backend.editorial_review import review_findings
+from backend.artifacts import digest_file, digest_json, read_json, write_json, concat_manifest
 
 
 class RenderError(RuntimeError):
     """A user-facing FFmpeg failure."""
+
+
+def render_settings(profile='preview', height=None) -> dict:
+    profiles=read_json(Path(__file__).resolve().parents[1]/'config'/'render-profiles.json')
+    if profile not in profiles:
+        raise RenderError('未知导出配置：'+profile)
+    settings={**profiles[profile], 'profile':profile}
+    if height is not None: settings['height']=height
+    return settings
+
+
+def cached_segment(cache: Path, key: str, encode, *, ffprobe, width, height, seconds):
+    """Only complete, content-verified encoded clips can be reused after failure."""
+    file=cache/(key+'.mp4');meta=cache/(key+'.json')
+    if file.is_file() and meta.is_file():
+        try:
+            if read_json(meta).get('sha256')==digest_file(file):
+                info=probe_media(file,ffprobe)
+                if info.width==width and info.height==height and abs(info.duration_seconds-seconds)<.1:
+                    return file,True
+        except (OSError,ValueError,MediaProbeError):
+            pass
+    cache.mkdir(parents=True,exist_ok=True)
+    tmp=cache/(key+'.'+uuid.uuid4().hex+'.partial.mp4')
+    try:
+        encode(tmp)
+        info=probe_media(tmp,ffprobe)
+        if info.width!=width or info.height!=height or abs(info.duration_seconds-seconds)>.1:
+            raise RenderError('片段缓存尺寸或时长错误')
+        sha=digest_file(tmp);os.replace(tmp,file);write_json(meta,{'sha256':sha,'seconds':info.duration_seconds})
+    finally:
+        tmp.unlink(missing_ok=True)
+    return file,False
 
 
 def select_render_decisions(plan, sections: set[str] | None):
@@ -47,8 +84,10 @@ def _run(command: list[str], stage: str) -> None:
 
 def render_plan(plan_path: Path, source_root: Path, output: Path,
                 ffmpeg: str | Path = "ffmpeg", ffprobe: str | Path = "ffprobe",
-                height: int = 720, force: bool = False,
-                sections: set[str] | None = None, review_path: Path | None = None) -> Path:
+                height: int | None = None, force: bool = False,
+                sections: set[str] | None = None, review_path: Path | None = None,
+                *, profile: str = 'preview', cache_dir: Path | None = None) -> Path:
+    settings=render_settings(profile,height);height=settings['height']
     if height < 144 or height > 2160 or height % 2:
         raise RenderError("输出高度必须是 144–2160 之间的偶数")
     plan = load_plan(plan_path)
@@ -87,27 +126,46 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
     if output.suffix.lower() != ".mp4":
         raise RenderError("输出文件须为 .mp4")
     output.parent.mkdir(parents=True, exist_ok=True)
+    if cache_dir is not None:
+        cache_dir=cache_dir.resolve()
+        if not cache_dir.is_relative_to(output.parent) or cache_dir==source_root:
+            raise RenderError('片段缓存必须位于本期输出目录内，不能放原片目录或其他目录')
     width = height * 9 // 16
     if width % 2:
         width += 1
     with tempfile.TemporaryDirectory(prefix="edit-preview-", dir=output.parent) as directory:
         scratch = Path(directory)
         segments = []
+        source_hashes={};cache_hits=0;durations=[]
+        tool=Path(shutil.which(str(ffmpeg)) or ffmpeg)
+        tool_stamp=[str(tool.resolve()), tool.stat().st_size, tool.stat().st_mtime_ns] if tool.is_file() else [str(ffmpeg)]
         for number, decision in enumerate(selected, 1):
             source = resolve_source(source_root, decision.source_file)
             segment = scratch / f"segment-{number:04d}.mp4"
-            _run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y",
+            def encode(destination):
+                _run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y",
                   "-ss", f"{decision.start_time:.3f}",
                   "-t", f"{decision.end_time - decision.start_time:.3f}",
                   "-i", str(source),
                   "-map", "0:v:0", "-an", "-vf",
                   video_filter_chain(width, height, decision.playback_rate),
-                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-                  "-f", "mp4", str(segment)], f"第 {number} 段编码")
+                  "-c:v", "libx264", "-preset", settings['preset'], "-crf", str(settings['crf']),
+                  "-threads", "6", "-f", "mp4", str(destination)], f"第 {number} 段编码")
+            if cache_dir is not None:
+                if source not in source_hashes: source_hashes[source]=digest_file(source)
+                key=digest_json({'schema':1,'source':source_hashes[source],
+                    'range':[decision.start_time,decision.end_time,decision.playback_rate],
+                    'settings':settings,'filter':video_filter_chain(width,height,decision.playback_rate),'tool':tool_stamp})
+                segment,hit=cached_segment(cache_dir,key,encode,ffprobe=ffprobe,width=width,height=height,
+                                           seconds=(decision.end_time-decision.start_time)/decision.playback_rate)
+                cache_hits+=int(hit)
+            else:
+                encode(segment)
             segments.append(segment)
-        # Scratch filenames are generated internally and contain no user-controlled text.
+            durations.append(probe_media(segment,ffprobe).duration_seconds)
+        # Escape paths for FFconcat syntax; FFmpeg still receives an argument array.
         concat = scratch / "segments.txt"
-        concat.write_text("".join(f"file '{item.name}'\n" for item in segments), encoding="utf-8")
+        concat.write_text(concat_manifest(segments),encoding='utf-8')
         assembled = scratch / "assembled.mp4"
         _run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y",
               "-f", "concat", "-safe", "0", "-i", str(concat), "-an", "-c:v", "copy",
@@ -119,6 +177,11 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
         if info.duration_seconds <= 0 or info.width != width or info.height != height:
             raise RenderError("输出校验失败：时长或分辨率不符合预期")
         os.replace(assembled, output)
+    from backend.revision_queue import timeline
+    write_json(output.with_suffix('.render.json'),{'profile':settings,'source_plan_sha256':digest_file(plan_path),
+        'output_sha256':digest_file(output),'clip_count':len(segments),'cache_hits':cache_hits,
+        'timeline':timeline(replace(plan,decisions=selected),durations),
+        'dimensions':[width,height],'lossless':False,'visual_approval':False})
     return output
 
 
@@ -129,7 +192,9 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
-    parser.add_argument("--height", type=int, default=720)
+    parser.add_argument("--height", type=int)
+    parser.add_argument('--profile', choices=['preview','hd'], default='preview')
+    parser.add_argument('--cache-dir', type=Path)
     parser.add_argument("--force", action="store_true", help="用修改后的计划替换已有预览")
     parser.add_argument('--review', type=Path, help='动作与弃选记录；批准计划必需，草稿可仅通过抽帧检查')
     parser.add_argument("--section", action="append", choices=SECTION_ORDER,
@@ -138,7 +203,8 @@ def main() -> int:
     try:
         result = render_plan(args.plan, args.sources, args.output, args.ffmpeg,
                              args.ffprobe, args.height, args.force,
-                             set(args.section) if args.section else None, args.review)
+                            set(args.section) if args.section else None, args.review,
+                            profile=args.profile, cache_dir=args.cache_dir)
     except (PlanError, RenderError) as exc:
         parser.error(str(exc))
     print(f"预览已生成：{result}")

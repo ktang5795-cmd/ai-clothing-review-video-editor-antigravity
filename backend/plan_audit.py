@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from backend.contracts import EditDecisionList
-from backend.planning import load_plan, ordered_decisions
+from backend.planning import load_plan, ordered_decisions, validate_scope
 
 
 def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | None = None,
@@ -25,13 +25,17 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
         findings.append({"code": code, "message": message})
 
     ordered = ordered_decisions(plan)
+    scope = validate_scope(plan.episode_scope)
+    for section in ('title', 'opening_overview', 'baseline'):
+        if scope.get(section) is False and any(x.timeline_section == section for x in ordered):
+            note('disabled_module_present', f'本期明确关闭 {section}，但计划仍包含该模块。')
     title = [item for item in ordered if item.timeline_section == "title"]
     overview = [item for item in ordered if item.timeline_section == "opening_overview"]
     baseline = [item for item in ordered if item.timeline_section == "baseline"]
     body = [item for item in ordered if item.timeline_section == "garment_body"]
-    if not title:
+    if not title and scope.get('title', True):
         note("missing_title", "缺少主题引入镜头；请对照参考成片开头。")
-    if not overview:
+    if not overview and scope.get('opening_overview', True):
         note("missing_overview", "缺少独立的穿搭总览。")
     overview_groups: dict[str, list] = defaultdict(list)
     for item in overview:
@@ -54,9 +58,9 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                 if abs(seconds - 0.6) > 0.001:
                     note("overview_view_duration",
                          f"{garment} 的{label}总览为 {seconds:.2f}s；创作者要求每段 0.6s（30fps 为 18 帧）。")
-    if reference_has_baseline and not baseline:
+    if scope.get('baseline', reference_has_baseline) and not baseline:
         note("missing_baseline", "参考成片有身材/腿型基线，但本计划没有；应补原素材或明确跳过，不能用其他镜头冒充。")
-    if reference_overview_order is not None:
+    if reference_overview_order is not None and scope.get('opening_overview', True):
         actual = [item.garment_id for item in overview]
         if actual != reference_overview_order:
             note("overview_order_mismatch", f"总览顺序与参考成片不一致：{actual}")
@@ -175,7 +179,7 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
                          f"{garment} 在 {source_file} 的 {previous.start_time:g}–{previous.end_time:g}s 与 "
                          f"{current.start_time:g}–{current.end_time:g}s 重叠 {overlap:.2f}s；检查是否重复动作。")
     for garment in groups:
-        if garment not in overview_groups:
+        if garment not in overview_groups and scope.get('opening_overview', True):
             note("garment_missing_from_overview", f"{garment} 有正文，但总览没有对应镜头。")
 
     sequence = [item.garment_id for item in body]

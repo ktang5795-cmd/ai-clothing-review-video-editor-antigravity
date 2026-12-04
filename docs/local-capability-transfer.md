@@ -4,6 +4,8 @@
 
 ## 已在 Git 的通用能力
 
+本地执行新增[统一任务与续跑入口](local-task-runner.md)：`scripts/edit-task.py`、动作/主题容量检查、实际复查问题回溯、按片段复用编码及统一高清配置。续剪仍需私下复制完整任务，程序不包含真实素材、模型或已训练的视觉判断。
+
 换机连续执行入口为 `docs/one-pass-task-workflow.md`。`backend.doctor --sources 本期原素材目录 --task-output 本期结果目录` 现在会试读一条原片并在结果目录创建、清理测试临时目录，提前暴露路径与写入问题。环境 `ready` 不代表视觉审片或剪辑质量已通过。
 
 `backend/media_probe.py`、`inventory.py` 读取媒体并递归建档；`contact_sheet.py` 抽帧与拼图；`assist_analysis.py` 提供参考切点、运动候选和本地口播转写；`planning.py` 创建/校验 EDL；`plan_audit.py` 与 `editorial_review.py` 检查结构和观察记录；`quality_gate.py` 汇总门禁；`render.py` 支持片段重排、变速、统一画幅和静音输出；`doctor.py` 检查基础环境。

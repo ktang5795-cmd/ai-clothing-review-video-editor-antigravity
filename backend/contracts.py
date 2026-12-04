@@ -65,6 +65,11 @@ class EditDecision:
     playback_rate: float = 1.0
     # Exact [file, start, end, speed] binds observations to this selection.
     review_evidence: dict | None = None
+    # Source-observed semantics; the renderer cannot verify these labels visually.
+    topic_id: str | None = None
+    action_phase: Literal["operation", "result", "demonstration", "beauty"] | None = None
+    start_state: str | None = None
+    end_state: str | None = None
 
 
 @dataclass
@@ -85,4 +90,5 @@ class EditDecisionList:
     decisions: list[EditDecision]
     opening_overview: OpeningOverviewPlan | None = None
     version: int = 1
+    episode_scope: dict | None = None
 

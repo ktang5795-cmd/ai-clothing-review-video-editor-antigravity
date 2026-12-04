@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": "本期名称",
+  "source_root": "由 init 生成本机原片目录",
+  "output_root": "由 init 生成本机结果目录",
+  "source_inventory": [],
+  "profile": "hd",
+  "episode_scope": {},
+  "body_order": ["G01"],
+  "garments": [{
+    "garment_id": "G01", "name": "实际商品名称",
+    "source_hints": ["原始文件.mov"], "plan": "plans/G01-v1.json",
+    "ledger": "analysis/G01-source-ledger.json", "output_review": "reviews/G01.json",
+    "requirements": {"required_topics": ["fabric", "fit"], "required_wearing_states": []}
+  }],
+  "episode_review": "reviews/episode.json",
+  "diagnostic_permission": null,
+  "notes": "结构示例不能直接执行。先 init 建实际清单和哈希，再由 Codex 按本期事实填写归组、顺序、动作记录；默认无诊断授权。"
+}

@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "recorded_date": "2026-12-02",
+  "version": 12,
+  "recorded_date": "2026-12-04",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
   "rule_system": {
     "entrypoint": "docs/editorial-playbook.md",
@@ -20,6 +20,7 @@
       "learning": "docs/editorial-playbook.md#r12-复盘维护与下一期验证"
     },
     "execution": "docs/one-pass-task-workflow.md",
+    "execution_engine": "docs/local-task-runner.md",
     "feedback_learning": "docs/feedback-learning-workflow.md",
     "history_archive": "docs/rules-history/creator-profile-through-v10.json",
     "status": "current_policy_summary_not_trained_visual_model",
@@ -166,6 +167,8 @@
     "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流"
   },
   "review_policy": {
+    "artifact_binding": "源内容、规则、计划或台账变化使对应实际输出复查记录失效；编码缓存不等于审片继承",
+    "scope_policy": "本期明确取消的开场/总览/基线写入episode_scope，保留其他动作、筛废及审片检查",
     "per_garment_standard_equal": true,
     "continuous_playback_required_for_ready": true,
     "structural_checks_do_not_verify_visual_semantics": true,

@@ -21,6 +21,18 @@ SECTION_ORDER = {"title": 0, "opening_overview": 1, "baseline": 2,
                  "garment_body": 3, "ending": 4}
 
 
+def validate_scope(scope: dict | None) -> dict:
+    if scope is None:
+        return {}
+    if not isinstance(scope, dict) or set(scope) - {'title', 'opening_overview', 'baseline', 'reason'}:
+        raise PlanError('episode_scope 只能包含开场、总览、基线开关和 reason')
+    if any(type(v) is not bool for k, v in scope.items() if k != 'reason'):
+        raise PlanError('episode_scope 的模块开关必须是布尔值')
+    if any(v is False for k, v in scope.items() if k != 'reason') and (not isinstance(scope.get('reason'), str) or not scope['reason'].strip()):
+        raise PlanError('关闭本期模块须记录当期明确指示 reason')
+    return scope
+
+
 def resolve_source(root: Path, relative_name: str) -> Path:
     if not relative_name or not isinstance(relative_name, str):
         raise PlanError("片段缺少 source_file")
@@ -44,6 +56,7 @@ def load_plan(path: Path) -> EditDecisionList:
             decisions=decisions,
             opening_overview=OpeningOverviewPlan(**overview) if overview else None,
             version=payload.get("version", 1),
+            episode_scope=payload.get("episode_scope"),
         )
     except (OSError, UnicodeError, ValueError, TypeError, KeyError) as exc:
         raise PlanError(f"无法读取剪辑计划 {path}：{exc}") from exc
@@ -62,6 +75,7 @@ def ordered_decisions(plan: EditDecisionList) -> list[EditDecision]:
 
 
 def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path) -> None:
+    validate_scope(plan.episode_scope)
     if not isinstance(plan.task_id, str) or not plan.task_id.strip() or \
             not isinstance(plan.status, str) or plan.status not in {"draft", "approved", "rendered"}:
         raise PlanError("task_id 或 status 无效")
@@ -70,6 +84,12 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
     durations: dict[Path, float] = {}
     seen: set[tuple[str, float, float, str]] = set()
     for number, item in enumerate(plan.decisions, 1):
+        for name in ('topic_id', 'start_state', 'end_state'):
+            value = getattr(item, name)
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise PlanError(f'第 {number} 段 {name} 必须是非空字符串')
+        if item.action_phase not in {None, 'operation', 'result', 'demonstration', 'beauty'}:
+            raise PlanError(f'第 {number} 段 action_phase 无效')
         if item.timeline_section not in SECTION_ORDER:
             raise PlanError(f"第 {number} 段 timeline_section 无效")
         if not isinstance(item.source_id, str) or not item.source_id.strip():

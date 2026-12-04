@@ -12,6 +12,8 @@ from backend.planning import PlanError, load_plan, validate_plan
 
 
 COMMON_BLOCKERS = {
+    "disabled_module_present", "event_garment_mismatch", "event_topic_mismatch",
+    "missing_required_result", "invalid_action_semantics", "required_topic_missing",
     "missing_garment_id", "missing_story_beat", "missing_garment_intro",
     "fragmented_garment_intro", "intro_scale_unlabeled", "intro_scale_mismatch",
     "inconsistent_product_category", "product_category_required", "garment_kind_required",

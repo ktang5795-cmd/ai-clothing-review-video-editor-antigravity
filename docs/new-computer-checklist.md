@@ -27,3 +27,5 @@ Windows也可用`scripts/check-new-computer.ps1 -Sources "原素材目录" -Task
 从`config/delivery-requirements.example.json`复制本期交付要求到任务目录，记录必需穿法及当期范围。检查命令与EDL字段见[技术示例](preview-workflow.md)；审片及诊断许可范围遵守手册R10，手机配音见[传输与母版](phone-transfer-and-master.md)。
 
 迁移验证使用下一期陌生素材的首次结果，保留首版/修订和真实证据状态；旧例复现或程序测试通过不能代替创作者对新片的评价。
+
+新任务/续跑优先使用[本地任务入口](local-task-runner.md) `python scripts/edit-task.py`，默认高清；旧基础渲染器仍默认预览参数。复制完整任务目录后更新本机原片/输出路径，执行`check`，不能只复制视频就声称续跑记录齐备。
