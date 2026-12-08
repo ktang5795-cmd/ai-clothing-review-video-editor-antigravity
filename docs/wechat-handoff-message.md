@@ -4,7 +4,7 @@
 
 ---
 
-请接手我的服装测评静音剪辑项目：GitHub仓库是 https://github.com/ktang5795-cmd/ai-clothing-review-video-editor 。先克隆仓库，从仓库根目录打开Codex，读AGENTS.md、仓库服装剪辑技能、docs/editorial-playbook.md现行分类规则及config/creator-editorial-profile.json摘要。执行新一期用docs/one-pass-task-workflow.md，复盘用docs/feedback-learning-workflow.md，最新反馈和案例按索引检索。
+请接手我的服装测评静音剪辑项目：GitHub仓库是 https://github.com/ktang5795-cmd/ai-clothing-review-video-editor 。先克隆仓库，从仓库根目录打开Codex，读AGENTS.md和仓库服装剪辑技能，再选择任务流程：新一期用docs/one-pass-task-workflow.md，复盘用docs/feedback-learning-workflow.md。先确认本期事实，再读docs/editorial-playbook.md现行分类规则、config/creator-editorial-profile.json摘要和最新反馈索引，归组后按内容检索案例。
 
 本期原素材目录：【填写】。
 历史含口播参考：【填写或无】。
@@ -15,7 +15,7 @@
 
 从归组、源动作事件、筛废、充分长候选和EDL连续做到首款可播放样片，附容量、问题及真实审片状态；普通中间步骤和可解决故障不等我说“继续”。顺序确认后逐款按同等标准处理，再依现行门禁拼整期。已有当期授权直接执行，历史诊断许可不跨期自动沿用。
 
-重点实际检查主题衔接、完整功能结果、段内废动作和首尾，不只填标签。首版和反馈后修订分别保存，用陌生素材首次效果验证进步，不能声称读Git就已学成视觉模型。画面确认后再按docs/phone-transfer-and-master.md处理高画质手机配音母版。
+重点实际检查主题衔接、完整功能结果、段内废动作和首尾，不只填标签。关键源事件写具体前后状态及结果，一个问题集中讲清，连续take择优，必要补片才切；同义候选留本地备选，不把全部干净姿态塞正文，也不机械压缩独立有效信息。首版和反馈后修订分别保存，用陌生素材首次效果验证进步，不能声称读Git就已学成视觉模型。画面确认后再按docs/phone-transfer-and-master.md处理高画质手机配音母版。每轮结束按手册R12归并新结论并核对提交/推送状态。
 
 ---
 

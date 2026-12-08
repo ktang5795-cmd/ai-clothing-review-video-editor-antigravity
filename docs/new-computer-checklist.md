@@ -4,7 +4,7 @@
 
 ## 必读与本地资料
 
-从仓库根目录启动Codex，读AGENTS、仓库服装剪辑技能、手册、profile摘要和[最新反馈索引](feedback/README.md)。按[能力迁移](local-capability-transfer.md)核对续剪所需原片、参考、EDL、审片记录和本地模型；新任务不必复制全部旧任务。目录见[文件夹方案](new-computer-folder-layout.md)，保持代码与媒体分开。
+从仓库根目录启动Codex，读AGENTS和仓库技能，先选[新一期流程](one-pass-task-workflow.md)或[复盘流程](feedback-learning-workflow.md)，确认本期事实后读手册、profile摘要和[最新反馈索引](feedback/README.md)，归组后检索适用案例。按[能力迁移](local-capability-transfer.md)核对续剪所需原片、参考、EDL、审片记录和本地模型；新任务不必复制全部旧任务。目录见[文件夹方案](new-computer-folder-layout.md)，保持代码与媒体分开。未推送的规则不会随远端克隆取得，接手时核对所用提交及工作区状态。
 
 ## 环境自查
 

@@ -1,6 +1,6 @@
 # AI 辅助视频剪辑
 
-接手入口：[现行分类规则R00–R12](docs/editorial-playbook.md) · [新一期执行流程](docs/one-pass-task-workflow.md) · [复盘学习流程](docs/feedback-learning-workflow.md) · [换机资料](docs/local-capability-transfer.md)。规则不再按日期散落追加；历史覆盖关系、配置归档与维护职责见[统一整理说明](docs/rules-consolidation.md)。
+接手顺序：`AGENTS.md`→仓库技能→[新一期执行流程](docs/one-pass-task-workflow.md)或[复盘学习流程](docs/feedback-learning-workflow.md)→本期事实→[现行分类规则R00–R12](docs/editorial-playbook.md)及配置摘要→最新索引/按内容检索案例。换机另查[迁移资料](docs/local-capability-transfer.md)。每轮反馈结束按手册R12归并规则，历史覆盖关系及实现边界见[统一整理说明](docs/rules-consolidation.md)。
 
 换新电脑放素材时，使用[独立资料目录方案](docs/new-computer-folder-layout.md)；[微信交接文字](docs/wechat-handoff-message.md)可直接转发给新电脑上的 Codex。
 
@@ -35,7 +35,7 @@ python -m backend.doctor --config config/runtime.local.json
 
 换电脑时的实际可复现范围、必须另行复制的素材和工具，以及当前自动剪辑能力的限制见[换电脑继续剪辑](docs/portability.md)。
 
-## 已验证样本
+## 早期技术样本与历史分析
 
 - 25 号：1 条 9 分 52 秒含口播成片，同名日期目录有 24 段、共 45 分 16 秒候选素材；逐段对应关系仍待确认。
 - 初步风格结论见 `docs/analysis/25号_初步分析.md`。
@@ -48,7 +48,7 @@ python -m backend.doctor --config config/runtime.local.json
 
 已加入[可续跑任务执行器](docs/local-task-runner.md)：统一本期范围、源动作/主题容量、高清参数、片段缓存、复查问题回溯和逐款后拼接。入口 `python scripts/edit-task.py`；源观察与实际输出复查仍由 Codex 完成，程序不自动理解素材或认证画面。
 
-用 `python -m backend.planning init` 从素材目录创建含清单的计划草稿，在 `decisions` 中人工填写选段，再用 `python -m backend.quality_gate` 统一检查时间码、总览半身/全身、单品或套装时长、上下装覆盖、阶段顺序、精美收尾与审片证据，最后用 `python -m backend.render` 生成静音预览。修改计划后加 `--force` 重渲染。完整命令和 JSON 字段示例见 [本地试剪流程](docs/preview-workflow.md)。素材目录可以混放多个日期和层级；清单默认只保存相对路径，避免把旧电脑绝对路径带到 Git。
+用 `python -m backend.planning init` 从素材目录创建含清单的计划草稿，在 `decisions` 中填写有源观察依据的选段，再用 `python -m backend.quality_gate` 检查时间码、模块范围、上下装覆盖、阶段、精美收尾及审片记录，按实际状态生成静音预览。时长参考及节奏提示不是统一裁剪上下限，结构检查不认证画面。修改计划后加 `--force` 重渲染。完整命令和 JSON 字段示例见 [本地试剪流程](docs/preview-workflow.md)。素材目录可以混放多个日期和层级；清单默认只保存相对路径，避免把旧电脑绝对路径带到 Git。
 
 ## 放置素材
 

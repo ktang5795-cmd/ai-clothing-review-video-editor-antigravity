@@ -26,6 +26,7 @@ from backend.source_coverage import audit
 from backend.render import render_plan,render_settings,RenderError
 from backend.runtime_config import configured_tools
 from backend.revision_queue import revision_queue,join_report
+from backend.rule_context import prepare_rule_context
 
 DIAGNOSTIC_CODES={'playback_pending','ending_half_body_missing','ending_full_body_missing'}
 
@@ -48,6 +49,7 @@ def initialize(task_path, sources, output):
           'profile':'hd','episode_scope':{},'body_order':[],'garments':[],
           'diagnostic_permission':None,'notes':'填写真实归组、顺序、源动作台账和EDL；程序不自动理解画面'}
     write_json(task_path,data)
+    prepare_rule_context(output, data['task_id'])
     return data
 
 
@@ -71,6 +73,8 @@ def run_task(task_path, *, render=False, ffmpeg=None, ffprobe=None, garments=Non
     task=read_json(task_path);root=Path(task['output_root']).resolve();sources=Path(task['source_root']).resolve(strict=True)
     if root==sources or sources.is_relative_to(root): raise ValueError('输出目录包含原片')
     local(root,task_path.resolve())
+    rule_context=prepare_rule_context(root,task['task_id'],
+                                     application_name=task.get('rule_application','rule-application.json'))
     scope=validate_scope(task.get('episode_scope'));settings=render_settings(task.get('profile','hd'))
     tools=configured_tools(ffmpeg=ffmpeg,ffprobe=ffprobe);ff,fp=tools['ffmpeg'],tools['ffprobe']
     if not fp or (render and not ff): raise ValueError('缺少本机 ffprobe/ffmpeg；先运行 doctor')
@@ -82,6 +86,13 @@ def run_task(task_path, *, render=False, ffmpeg=None, ffprobe=None, garments=Non
     if garments is not None and not set(garments)<=set(order):raise ValueError('指定款式不在本期归组中')
     state_path=root/'task-state.json';state=read_json(state_path) if state_path.exists() else {'task_id':task['task_id'],'history':[]}
     previous=state.get('garments',{});state.pop('episode',None);state['garments']={};state['next_actions']=[];merged={k:[] for k in ['events','rejected_ranges','uncertain_ranges']}
+    state['rule_context']={'report':'reports/rules-context.json',
+        'application_record':rule_context['application_record'],
+        'status':rule_context['status'],
+        'application_snapshot_mismatches':rule_context['application_snapshot_mismatches']}
+    state['editorial_reminders']=['实际使用规则入口及本地应用表；生成指纹不等于已读、已应用或视觉验收']
+    if rule_context['application_snapshot_mismatches']:
+        state['editorial_reminders'].append('应用表所用规则已变化或缺少指纹，核对受影响判断并保留旧版本，不自动覆盖观察记录')
     durations={};seen_entries={};edls=[];all_files=[];all_reviewed=True
     actual_files=[p for p in media_files(sources) if not p.resolve().is_relative_to(root)]
     actual={p.relative_to(sources).as_posix():p for p in actual_files}
@@ -126,8 +137,7 @@ def run_task(task_path, *, render=False, ffmpeg=None, ffprobe=None, garments=Non
             codes={x['code'] for x in gate['findings'] if x['severity']=='blocker'}
             gate['ready']=not codes and gate['source_validation']['ok'];gate['blocker_count']=sum(x['severity']=='blocker' for x in gate['findings'])
             write_json(root/'reports'/f'{gid}-capacity.json',capacity);write_json(root/'reports'/f'{gid}-gate.json',gate)
-            repo=Path(__file__).resolve().parents[1]
-            rules={n:digest_file(repo/n) for n in ['docs/editorial-playbook.md','config/creator-editorial-profile.json','docs/cases/index.json','backend/action_coverage.py','backend/quality_gate.py','backend/plan_audit.py','backend/render.py']}
+            rules=rule_context['rule_files_sha256']
             stamp=digest_json({'plan':digest_file(plan_path),'ledger':digest_file(ledger_path),'sources':{n:identities[n] for n in hints},'settings':settings,'garment':g,'rules':rules,'runner_schema':1})
             s.update(input_sha256=stamp,gate_ready=gate['ready'],blockers=sorted(codes))
             single_draft=plan.status=='draft' and codes<={'playback_pending'}
@@ -175,7 +185,9 @@ def run_task(task_path, *, render=False, ffmpeg=None, ffprobe=None, garments=Non
     write_json(combined,{'task_id':task['task_id'],'status':'draft','version':3,'episode_scope':scope,'decisions':edls})
     merged['schema_version']=2
     write_json(root/'reports'/'source-ledger.json',merged)
-    global_coverage=audit({'garments':gs},merged,durations);write_json(root/'reports'/'source-coverage.json',global_coverage)
+    global_coverage=audit({'garments':gs,'episode_scope':scope,
+        'scope_excluded_sources':task.get('scope_excluded_sources',[])},merged,durations)
+    write_json(root/'reports'/'source-coverage.json',global_coverage)
     complete=not global_coverage['unassigned_files'] and not global_coverage['missing_assigned_files'] and not state['source_errors'] and global_coverage['total_unindexed_seconds']<.001
     if not complete: state['next_actions'].append('仍有原片未归组或源时间未登记，不能拼整期')
     if len(all_files)==len(order) and all_reviewed and complete:

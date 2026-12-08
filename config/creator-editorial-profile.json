@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "recorded_date": "2026-12-04",
+  "version": 16,
+  "recorded_date": "2026-12-08",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
   "rule_system": {
     "entrypoint": "docs/editorial-playbook.md",
@@ -21,7 +21,9 @@
     },
     "execution": "docs/one-pass-task-workflow.md",
     "execution_engine": "docs/local-task-runner.md",
+    "execution_rule_context": "backend/rule_context.py在init/check/run准备本地入口清单、规则指纹及缺省空白应用表；保留既有观察并提示规则变化，不自动应用语义或批准画面",
     "feedback_learning": "docs/feedback-learning-workflow.md",
+    "maintenance": "docs/editorial-playbook.md#每轮结束都做一次归并",
     "history_archive": "docs/rules-history/creator-profile-through-v10.json",
     "status": "current_policy_summary_not_trained_visual_model",
     "configuration_usage": "backend.doctor检查文件存在；当前plan_audit等审计阈值在程序中实现，不自动加载本JSON全部语义。改规则须分别核验程序是否适配。"
@@ -67,15 +69,16 @@
         "ending",
         "middle"
       ],
-      "audit_field": "shot_scale"
+      "audit_field": "shot_scale",
+      "ending_selection": "从半身全身候选中选精华组合；不同姿态可列备选，不默认全部串进正文；按实际总结用途分配容量"
     },
     "ordinary_target_seconds": [
       80,
       120
     ],
-    "maximum_interpretation": "80–120秒仅为容量参考；默认保留全部独立有效内容形成充分长版，由创作者按真实口播做减法，不设机械上下限",
-    "capacity_strategy": "sufficient_long_cut_for_creator_subtraction",
-    "priority_capacity": "按创作者确认的正文顺序优先保留首款有效讲解和展示；有足够有效画面时首款可到三分钟，后款可逐步精简，保留完整演示",
+    "maximum_interpretation": "80–120秒仅参考；按主题保留独立信息、必要结果与优选精华，同义候选另存，正文不堆全部可用画面",
+    "capacity_strategy": "voiceover_ready_topic_selection_with_local_alternates",
+    "priority_capacity": "首款优先保留独立讲解，有需要可长；各主题讲清后正常推进，不靠重复摆姿拉长首款或套装",
     "duration_gate_policy": "advisory_only",
     "exceptions": [
       "套装",
@@ -91,7 +94,7 @@
       "require_upper_explanation": true,
       "require_lower_explanation": true,
       "component_sequence": "按实际讲解主题覆盖上下装，示意与必要结果相邻；不固定上装各部件永远先于下装，不把一个主题打断后补结果",
-      "do_not_pad": "继续寻找有信息量的有效动作；不重复静止镜头、不放回偏眼、走光、整理和失败动作。超过120秒的独立有效内容可留给创作者做减法",
+      "do_not_pad": "覆盖上下装独立信息与必要结果；同用途动作和摆姿择优，其他候选本地备选，不为时长插入准备、暴露或重复",
       "audit_fields": {
         "garment_kind": "outfit_set",
         "product_component": [
@@ -107,10 +110,14 @@
     "unavailable_required_view_policy": "标记缺镜头并寻找其他take，不用不相关镜头冒充；若有效内容不足则报告缺口，不以机械时长下限补废片",
     "topic_continuity": {
       "require_topic_block": true,
-      "material_after_function_disallowed": true,
-      "pure_pose_inside_explanation_disallowed": true,
-      "full_body_explanation_requires_visible_relevant_action": true,
-      "note": "最新创作者反馈优先；开头整体引入保留，讲解中不能把普通摆姿标成比例讲解；转场先解决主题和动作衔接，不靠特效遮掩"
+      "topic_completion_policy": "已开始的问题及必要结果先交代清楚，避免面料/功能反复插入；不是所有素材全局禁止后续材质总结，真实编排仍受当前阶段审计支持范围约束",
+      "pose_voiceover_policy": "精华集中收尾；稳定效果画面可承接尺码、搭配、优缺点等总结，不要求每句话有手势，不把摆姿误标功能测试",
+      "full_body_information_policy": "全身可支持衣长、比例、穿法与效果说明；分别记录实际可见动作和可支持的口播，不编造不存在的测试",
+      "note": "最新创作者反馈优先；开头整体引入保留，讲解中不能把普通摆姿标成比例讲解；转场先解决主题和动作衔接，不靠特效遮掩",
+      "topic_unit_policy": "同一讲解单元优先连续take，补拍只补必要信息或结果；同源连续同速EDL多行不算视觉碎片",
+      "cut_benefit_required": "每个真实切口记录新信息、必要对比/结果或去废理由；无收益时择优、合并同主题；不设统一最短镜头时长",
+      "action_and_voiceover_separate": "分别核对实拍动作、画面支持的信息与拟定口播；效果展示可承载尺码搭配和优缺点总结，不要求一句话一手势，不把普通姿态改标功能测试",
+      "stance_comparison": "内八/站直/岔开站可有裤型对比意义，不按相同景别判重复；普通姿态仍择优，不放行相邻准备"
     },
     "explicit_body_order_overrides_category_grouping": true
   },
@@ -132,7 +139,7 @@
     "reject_categories": [
       "无关摸鼻子或抓挠",
       "检查镜子状态",
-      "失败重做",
+      "无信息拍摄失败重做；商品缺点测试另按功能用途判断",
       "费力脱衣和不佳表情",
       "意外露出内衣、胸罩或内裤"
     ],
@@ -158,13 +165,29 @@
     "unknown_action_policy": "登记uncertain_ranges；不自动弃选或入稿",
     "skin_visibility_policy": "露腰或普通皮肤露出不自动等同意外内衣暴露；结合功能用途、可见物和创作者案例判断，不确定则待判",
     "source_events_before_edl": true,
-    "do_not_shrink_required_events_to_fit_selected_ranges": true
+    "do_not_shrink_required_events_to_fit_selected_ranges": true,
+    "neck_coverage_test": "前倾低头可用于领口遮挡测试，结果可读后可切，不必等站直；相邻撩发准备单独排除，不推广到未完成的扣件或双侧活动",
+    "product_failure_vs_filming_failure": "翻领翘起等失败效果可说明商品限制；保留必要测试及结果，不标精美成功穿法，拍摄失败与无信息反复另弃",
+    "specific_event_evidence": "关键事件写具体可见前后状态、问题及结果证据；开始演示/结果可见等通用值不证明已理解。EDL同边界不独立证明倒填或完整。"
   },
   "transitions": {
     "theme_completion_correction": "先确认本主题所需信息；领型示意已清楚可切，手仍扶领不自动是动作失败；完整扣合测试仍须必要结果。先裙后领口可以，不能把同一主题打断后补结果",
     "beauty_motion_distinction": "有观赏价值的自然摆姿、插兜、抱臂及手臂变化不自动是废片；与无关整理、摸鼻、录像准备分别判断，保留真实眼神和表情检查",
     "labels_are_not_visual_evidence": "每个长选段检查内部动作变化，stage或理由不能证明段内无整理；required源事件不能从EDL相同边界反填",
-    "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流"
+    "source_audio_limit": "原片ASR仅提示核查；背景音或嘴动不能独立证明与场外人聊天，静音不解决画面交流",
+    "pacing_review_prompts": {
+      "implementation": "backend/pacing_audit.py via backend.plan_audit.audit_plan",
+      "status": "nonblocking_review_prompts_not_visual_recognition",
+      "codes": [
+        "ending_capacity_review",
+        "short_shot_cluster_review",
+        "topic_return_review",
+        "wearing_state_return_review"
+      ],
+      "stage_limit": "穿法/讲解单元重排仍受现有stage审计；不能为避提示误标画面或放宽门禁"
+    },
+    "purposeful_process_compression": "领型/穿法示意若两种状态及关系清楚，可删中间重复修整；真实结构测试及双侧活动保留必要过程结果。先核对PTS及多点对应再判倍速，不套固定倍率",
+    "purposeful_state_comparison": "有无配件、领型高低可为明确效果/缺点比较回返；记比较问题及两态，不自动视为错误或允许全主题重播"
   },
   "review_policy": {
     "artifact_binding": "源内容、规则、计划或台账变化使对应实际输出复查记录失效；编码缓存不等于审片继承",
@@ -174,7 +197,9 @@
     "structural_checks_do_not_verify_visual_semantics": true,
     "per_garment_video_before_episode": true,
     "draft_permission_scope": "当期明确授权；不自动跨期",
-    "creator_confirmation_separate_from_machine_ready": true
+    "creator_confirmation_separate_from_machine_ready": true,
+    "reference_parent_version": "比较对象与实际二剪父版本分开登记；继承未知时差值仅为容量差，不计算实际删除量或采纳率，不以共用原片/相同顺序证明父版本",
+    "reference_adoption_not_approval": "参考使用与创作者认可分栏；仍被投诉碎片化的切法及参考残留摸脸不学为正例；口播后续更正与返场另查"
   },
   "learning": {
     "workflow": "docs/feedback-learning-workflow.md",
@@ -184,7 +209,9 @@
     "validation_status": "pending_new_episode_first_delivery",
     "source": "docs/feedback/20261202_下一期陌生素材首版验证.md",
     "topic_evidence": "docs/cases/index.json",
-    "historical_pending_cases": "docs/rules-consolidation.md"
+    "historical_pending_cases": "docs/rules-consolidation.md",
+    "latest_reference_review": "docs/feedback/20261208_安妮不火创作者成品衔接复盘.md",
+    "maintenance_policy": "每轮结束按R12分类新结论→归并手册/摘要→更正案例→核执行入口及模板→校验→如实报告Git和跨期验证状态；不再堆第二份完整规则"
   },
   "case_library": "docs/cases/index.json"
 }

@@ -64,6 +64,9 @@ class TaskWorkflowIntegrationTests(unittest.TestCase):
         initial=run_task(self.task_path,render=True,ffmpeg=TOOLS['ffmpeg'],ffprobe=TOOLS['ffprobe'],garments={'G1'})
         self.assertEqual(initial['garments']['G1']['status'],'output_review_needed')
         self.assertEqual(initial['garments']['G2']['status'],'render_needed')
+        self.assertEqual(initial['rule_context']['status'],'prepared_not_read_or_applied')
+        self.assertTrue((self.out/initial['rule_context']['report']).is_file())
+        self.assertTrue(initial['editorial_reminders'])
         first=self.run_task()
         self.assertNotIn('episode',first)
         for gid in ['G1','G2']:

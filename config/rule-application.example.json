@@ -1,8 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "purpose": "复制到本期本地任务目录填写，或使用等价台账；不是已完成证据，也不是自动视觉门禁",
   "task_id": null,
   "rules_commit": null,
+  "rules_worktree_dirty": null,
+  "rule_files_sha256": {},
   "plan_version": null,
   "rules_read": [],
   "case_ids_consulted": [],
@@ -16,6 +18,14 @@
       "case_applicability_and_counterexample": null,
       "source_event_ids": [],
       "source_ranges": [],
+      "observed_action": null,
+      "visible_before_state": null,
+      "visible_result_state": null,
+      "purpose_evidence_and_uncertainty": null,
+      "wearing_states_and_comparison_question": null,
+      "topic_unit_id": null,
+      "supported_voiceover_topic": null,
+      "cut_information_benefit": null,
       "decision_and_reason": null,
       "action_taken": null,
       "edl_decision_ids": [],
@@ -23,6 +33,8 @@
       "evidence_method": "not_reviewed",
       "evidence_paths": [],
       "status": "pending",
+      "reference_usage_observed": null,
+      "creator_quality_approval_basis": null,
       "remaining_question": null
     }
   ],
@@ -31,5 +43,15 @@
     "after_edl": "pending",
     "after_garment_video": "pending",
     "before_episode_assembly": "pending"
+  },
+  "evidence_policy": "字段为Codex本地工作记录，不是新增自动门禁；具体源状态/结果与口播用途分别填写，模板字段齐全不证明已看懂或验收",
+  "review_status": {
+    "technical_checks": "not_reviewed",
+    "structural_checks": "not_reviewed",
+    "source_action_semantics": "not_reviewed",
+    "internal_and_cut_contexts": "not_reviewed",
+    "normal_speed_continuous_playback": "not_reviewed",
+    "creator_feedback": "not_received",
+    "unseen_episode_first_delivery": "not_validated"
   }
 }

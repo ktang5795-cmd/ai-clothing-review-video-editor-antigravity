@@ -13,6 +13,7 @@ from pathlib import Path
 
 from backend.contracts import EditDecisionList
 from backend.planning import load_plan, ordered_decisions, validate_scope
+from backend.pacing_audit import pacing_findings
 
 
 def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | None = None,
@@ -199,6 +200,7 @@ def audit_plan(plan: EditDecisionList, *, reference_overview_order: list[str] | 
     roles = Counter(item.visual_role for item in body)
     if roles.get("全身总结", 0) >= max(3, len(groups) // 2):
         note("generic_summary_fillers", "多件衣服用泛泛的全身站姿结尾；逐条核对是否对应尺码、裤长或真实优缺点。")
+    findings.extend(pacing_findings(ordered))
     return findings
 
 

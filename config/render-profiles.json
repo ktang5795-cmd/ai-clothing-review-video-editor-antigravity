@@ -1,4 +1,5 @@
 {
   "preview": {"height": 720, "crf": 23, "preset": "veryfast"},
-  "hd": {"height": 1920, "crf": 16, "preset": "veryfast"}
+  "hd": {"height": 1920, "crf": 16, "preset": "veryfast"},
+  "lossless_1080": {"height": 1920, "crf": 0, "preset": "veryfast"}
 }

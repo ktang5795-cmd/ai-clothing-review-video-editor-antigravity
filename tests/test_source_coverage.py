@@ -51,6 +51,40 @@ class SourceCoverageTests(unittest.TestCase):
         result = audit(intake, {}, {'shared.MOV': 4.})
         self.assertEqual(result['sources'][0]['garment_ids'], ['A', 'B', 'opening'])
 
+    def test_cancelled_module_keeps_inventory_without_creating_body_gap(self):
+        intake = {'garments': [{'garment_id': 'A', 'source_hints': ['body.MOV']}],
+                  'episode_scope': {'title': False, 'reason': '本期只做正文'},
+                  'scope_excluded_sources': [{'source_file': 'intro.MOV', 'module': 'title',
+                                              'reason': '已经核对为报期数原片'}]}
+        ledger = {'events': [{'source_file': 'body.MOV', 'start_time': 0, 'end_time': 4}]}
+        result = audit(intake, ledger, {'body.MOV': 4., 'intro.MOV': 3.})
+        self.assertEqual(result['unassigned_files'], [])
+        self.assertEqual(result['total_unindexed_seconds'], 0.)
+        self.assertEqual(result['total_duration_seconds'], 7.)
+        self.assertEqual(result['scope_excluded_seconds'], 3.)
+        row = next(x for x in result['sources'] if x['source_file'] == 'intro.MOV')
+        self.assertEqual(row['indexed_seconds'], 0.)
+        self.assertEqual(row['unindexed_seconds'], 3.)
+        self.assertEqual(row['status'], 'outside_current_episode_scope')
+
+    def test_scope_exclusion_cannot_hide_an_assigned_product(self):
+        intake = {'garments': [{'garment_id': 'A', 'source_hints': ['body.MOV']}],
+                  'episode_scope': {'title': False, 'reason': '只做正文'},
+                  'scope_excluded_sources': [{'source_file': 'body.MOV', 'module': 'title',
+                                              'reason': '不能同时当商品和范围外'}]}
+        with self.assertRaises(ValueError):
+            audit(intake, {}, {'body.MOV': 4.})
+
+    def test_scope_exclusion_requires_actual_disabled_module_and_known_file(self):
+        for scope, item in [
+            ({'title': True, 'reason': '仍需开场'}, {'source_file': 'intro.MOV', 'module': 'title', 'reason': '排除'}),
+            ({'title': False}, {'source_file': 'intro.MOV', 'module': 'title', 'reason': '排除'}),
+            ({'title': False, 'reason': '只正文'}, {'source_file': 'missing.MOV', 'module': 'title', 'reason': '排除'}),
+            ({'title': False, 'reason': '只正文'}, {'source_file': 'intro.MOV', 'module': 'garment_body', 'reason': '排除'}),
+        ]:
+            with self.subTest(scope=scope, item=item), self.assertRaises(ValueError):
+                audit({'episode_scope': scope, 'scope_excluded_sources': [item]}, {}, {'intro.MOV': 3.})
+
 
 if __name__ == '__main__':
     unittest.main()
