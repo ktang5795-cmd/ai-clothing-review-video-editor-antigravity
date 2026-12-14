@@ -65,9 +65,10 @@ def select_render_decisions(plan, sections: set[str] | None):
     return selected
 
 
-def video_filter_chain(width: int, height: int, playback_rate: float) -> str:
+def video_filter_chain(width: int, height: int, playback_rate: float, crop: dict | None = None) -> str:
     """Normalize source timestamps before applying a per-decision speed change."""
-    return (f"setpts=(PTS-STARTPTS)/{playback_rate:.6f},"
+    reframe = (f"crop={crop['width']}:{crop['height']}:{crop['x']}:{crop['y']}," if crop else '')
+    return (reframe + f"setpts=(PTS-STARTPTS)/{playback_rate:.6f},"
             f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
             f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p")
 
@@ -148,14 +149,14 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
                   "-t", f"{decision.end_time - decision.start_time:.3f}",
                   "-i", str(source),
                   "-map", "0:v:0", "-an", "-vf",
-                  video_filter_chain(width, height, decision.playback_rate),
+                  video_filter_chain(width, height, decision.playback_rate, decision.crop),
                   "-c:v", "libx264", "-preset", settings['preset'], "-crf", str(settings['crf']),
                   "-threads", "6", "-f", "mp4", str(destination)], f"第 {number} 段编码")
             if cache_dir is not None:
                 if source not in source_hashes: source_hashes[source]=digest_file(source)
                 key=digest_json({'schema':1,'source':source_hashes[source],
                     'range':[decision.start_time,decision.end_time,decision.playback_rate],
-                    'settings':settings,'filter':video_filter_chain(width,height,decision.playback_rate),'tool':tool_stamp})
+                    'settings':settings,'filter':video_filter_chain(width,height,decision.playback_rate,decision.crop),'tool':tool_stamp})
                 segment,hit=cached_segment(cache_dir,key,encode,ffprobe=ffprobe,width=width,height=height,
                                            seconds=(decision.end_time-decision.start_time)/decision.playback_rate)
                 cache_hits+=int(hit)

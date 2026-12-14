@@ -58,6 +58,9 @@ def review_findings(plan, ledger: dict) -> list[dict]:
         if evidence.get('selection') != expected:
             note('stale_evidence', f'第 {index} 段时间或倍速已变，须重新审片')
             continue
+        if evidence.get('crop') != clip.crop:
+            note('stale_evidence', f'第 {index} 段裁切已变，须重新审片')
+            continue
         if evidence.get('status') not in {'sampled', 'playback_reviewed'} or not evidence.get('observation'):
             note('unreviewed_clip', f'第 {index} 段缺少观察内容或有效审片状态')
             continue

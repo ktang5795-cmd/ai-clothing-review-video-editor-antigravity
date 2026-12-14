@@ -82,6 +82,7 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
     if not plan.decisions:
         raise PlanError("剪辑计划没有片段；先填写 decisions")
     durations: dict[Path, float] = {}
+    dimensions: dict[Path, tuple] = {}
     seen: set[tuple[str, float, float, str]] = set()
     for number, item in enumerate(plan.decisions, 1):
         for name in ('topic_id', 'start_state', 'end_state'):
@@ -127,11 +128,22 @@ def validate_plan(plan: EditDecisionList, source_root: Path, ffprobe: str | Path
         source = resolve_source(source_root, item.source_file)
         if source not in durations:
             try:
-                durations[source] = probe_media(source, ffprobe).duration_seconds
+                info = probe_media(source, ffprobe)
+                durations[source] = info.duration_seconds
+                dimensions[source] = (info.width, info.height)
             except MediaProbeError as exc:
                 raise PlanError(f"素材无法读取：{item.source_file}：{exc}") from exc
         if item.end_time > durations[source] + 0.02:
             raise PlanError(f"第 {number} 段结束时间超过素材时长 {durations[source]:.2f}s")
+        if item.crop is not None:
+            box = item.crop
+            if (not isinstance(box, dict) or set(box) != {'x', 'y', 'width', 'height'}
+                    or any(type(v) is not int or v < 0 or v % 2 for v in box.values())
+                    or box.get('width', 0) < 2 or box.get('height', 0) < 2):
+                raise PlanError(f'第 {number} 段 crop 须为偶数非负源像素坐标及正宽高')
+            w, h = dimensions[source]
+            if w is None or h is None or box['x']+box['width'] > w or box['y']+box['height'] > h:
+                raise PlanError(f'第 {number} 段 crop 越出源画面')
         key = (str(source), item.start_time, item.end_time, item.timeline_section)
         if key in seen:
             raise PlanError(f"第 {number} 段与已有片段完全重复")

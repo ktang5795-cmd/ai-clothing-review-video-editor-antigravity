@@ -70,6 +70,8 @@ class EditDecision:
     action_phase: Literal["operation", "result", "demonstration", "beauty"] | None = None
     start_state: str | None = None
     end_state: str | None = None
+    # Optional source-pixel reframe. This cannot create missing source detail.
+    crop: dict | None = None
 
 
 @dataclass
