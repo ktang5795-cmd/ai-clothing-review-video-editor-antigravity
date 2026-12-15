@@ -37,14 +37,29 @@ def local(root, name):
     return p
 
 
-def initialize(task_path, sources, output):
+def _excluded_roots(sources, output, exclude_dirs=None):
+    roots=[output.resolve()]
+    for name in (exclude_dirs or []):
+        if isinstance(name,str) and name.strip():
+            roots.append((sources/name).resolve())
+    return roots
+
+
+def _scan_sources(sources, output, exclude_dirs=None):
+    excluded=_excluded_roots(sources,output,exclude_dirs)
+    return [p for p in media_files(sources) if not any(p.resolve().is_relative_to(r) for r in excluded)]
+
+
+def initialize(task_path, sources, output, exclude_dirs=None):
     if task_path.exists(): raise ValueError('任务已存在；续跑使用 run，不覆盖初始化')
     sources=sources.resolve(strict=True);output=output.resolve()
     if sources==output or sources.is_relative_to(output): raise ValueError('输出不能包含或等于原片目录')
     if not task_path.resolve().is_relative_to(output): raise ValueError('任务文件须放在本期输出目录')
-    files=[p for p in media_files(sources) if not p.resolve().is_relative_to(output)]
+    excl=[x for x in (exclude_dirs or []) if isinstance(x,str) and x.strip()]
+    files=_scan_sources(sources,output,excl)
     if not files: raise ValueError('未找到原片')
     data={'schema_version':1,'task_id':output.parent.name,'source_root':str(sources),'output_root':str(output),
+          'source_exclude_dirs':excl,
           'source_inventory':[{'source_file':p.relative_to(sources).as_posix(),'sha256':digest_file(p)} for p in files],
           'profile':'hd','episode_scope':{},'body_order':[],'garments':[],
           'diagnostic_permission':None,'notes':'填写真实归组、顺序、源动作台账和EDL；程序不自动理解画面'}
@@ -94,7 +109,7 @@ def run_task(task_path, *, render=False, ffmpeg=None, ffprobe=None, garments=Non
     if rule_context['application_snapshot_mismatches']:
         state['editorial_reminders'].append('应用表所用规则已变化或缺少指纹，核对受影响判断并保留旧版本，不自动覆盖观察记录')
     durations={};seen_entries={};edls=[];all_files=[];all_reviewed=True
-    actual_files=[p for p in media_files(sources) if not p.resolve().is_relative_to(root)]
+    actual_files=_scan_sources(sources,root,task.get('source_exclude_dirs'))
     actual={p.relative_to(sources).as_posix():p for p in actual_files}
     identities={name:digest_file(p) for name,p in actual.items()}
     initial={x['source_file']:x['sha256'] for x in task['source_inventory']}
@@ -256,12 +271,12 @@ def main():
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
     p=argparse.ArgumentParser(description='本地任务初始化、自查和续跑，不自动进行视觉判断')
     p.add_argument('action',choices=['init','check','run','status']);p.add_argument('--task',type=Path,required=True)
-    p.add_argument('--sources',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ffmpeg');p.add_argument('--ffprobe');p.add_argument('--garment',action='append')
+    p.add_argument('--sources',type=Path);p.add_argument('--output',type=Path);p.add_argument('--exclude-dir',action='append',default=[]);p.add_argument('--ffmpeg');p.add_argument('--ffprobe');p.add_argument('--garment',action='append')
     a=p.parse_args()
     try:
         if a.action=='init':
             if not a.sources or not a.output:p.error('init 需要 --sources 和 --output')
-            result=initialize(a.task,a.sources,a.output)
+            result=initialize(a.task,a.sources,a.output,exclude_dirs=a.exclude_dir)
         elif a.action=='status':result=read_json(Path(read_json(a.task)['output_root'])/'task-state.json')
         else:result=run_task(a.task,render=a.action=='run',ffmpeg=a.ffmpeg,ffprobe=a.ffprobe,garments=a.garment)
     except (ValueError,OSError,KeyError,RenderError,MediaProbeError) as e:p.error(str(e))

@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "recorded_date": "2026-12-08",
+  "version": 17,
+  "recorded_date": "2026-12-15",
   "authority": "创作者本人本轮明确规范优先于历史推断；当次明确指令可覆盖",
   "rule_system": {
     "entrypoint": "docs/editorial-playbook.md",
@@ -73,12 +73,20 @@
       "ending_selection": "从半身全身候选中选精华组合；不同姿态可列备选，不默认全部串进正文；按实际总结用途分配容量"
     },
     "ordinary_target_seconds": [
-      80,
+      90,
       120
     ],
-    "maximum_interpretation": "80–120秒仅参考；按主题保留独立信息、必要结果与优选精华，同义候选另存，正文不堆全部可用画面",
-    "capacity_strategy": "voiceover_ready_topic_selection_with_local_alternates",
-    "priority_capacity": "首款优先保留独立讲解，有需要可长；各主题讲清后正常推进，不靠重复摆姿拉长首款或套装",
+    "top3_priority_target_seconds": [
+      120,
+      150
+    ],
+    "hero_high_headroom_target_seconds": [
+      150,
+      180
+    ],
+    "maximum_interpretation": "以创作者做减法比做加法省事为前提：常规款默认90–120秒，排名前三可超120秒并依次递减，排序靠前且原片多/时间长/有效余量充足的主推款可剪150–180秒；均为容量参考，不填废片或无意义重复",
+    "capacity_strategy": "priority_and_raw_headroom_gradient_for_creator_subtraction",
+    "priority_capacity": "区分部分指定与全量指定：被创作者明确前置的重点款（如前1–3款）可超2分钟，其中原片多/时间长/余量充足的主推款可到2分半–3分钟；全期指定顺序时顺势递减，说“剩下的随便”的未指定款统一按常规90–120秒留足减法余量、不机械递减；同品牌连续第二款可压缩重复开箱/工艺；复盘逐款核对单款减法余量",
     "duration_gate_policy": "advisory_only",
     "exceptions": [
       "套装",
@@ -210,7 +218,7 @@
     "source": "docs/feedback/20261202_下一期陌生素材首版验证.md",
     "topic_evidence": "docs/cases/index.json",
     "historical_pending_cases": "docs/rules-consolidation.md",
-    "latest_reference_review": "docs/feedback/20261208_安妮不火创作者成品衔接复盘.md",
+    "latest_reference_review": "docs/feedback/20261215_12月11号整期与第三十五期创作者成品复盘.md",
     "maintenance_policy": "每轮结束按R12分类新结论→归并手册/摘要→更正案例→核执行入口及模板→校验→如实报告Git和跨期验证状态；不再堆第二份完整规则"
   },
   "case_library": "docs/cases/index.json"
