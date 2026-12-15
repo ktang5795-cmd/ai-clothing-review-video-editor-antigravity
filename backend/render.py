@@ -65,12 +65,22 @@ def select_render_decisions(plan, sections: set[str] | None):
     return selected
 
 
-def video_filter_chain(width: int, height: int, playback_rate: float, crop: dict | None = None) -> str:
+TONE_FILTERS = {
+    'none': '',
+    # C档（通透苹果感）：锁黑场 + 轻提中亮部 S 曲线 + 微提面料纹理，配合 BT.709 标签避免阴天发灰
+    'overcast_crisp': "curves=m='0/0 0.12/0.11 0.35/0.39 0.65/0.71 0.90/0.93 1/1',eq=contrast=1.03:saturation=1.03,unsharp=3:3:0.25:3:3:0.0",
+}
+
+
+def video_filter_chain(width: int, height: int, playback_rate: float, crop: dict | None = None, tone: str = 'none') -> str:
     """Normalize source timestamps before applying a per-decision speed change."""
+    if tone not in TONE_FILTERS:
+        raise RenderError('未知调色预设：' + tone)
     reframe = (f"crop={crop['width']}:{crop['height']}:{crop['x']}:{crop['y']}," if crop else '')
+    tone_vf = (',' + TONE_FILTERS[tone]) if TONE_FILTERS[tone] else ''
     return (reframe + f"setpts=(PTS-STARTPTS)/{playback_rate:.6f},"
             f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
-            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p")
+            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30{tone_vf},format=yuv420p")
 
 
 def _run(command: list[str], stage: str) -> None:
@@ -87,7 +97,9 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
                 ffmpeg: str | Path = "ffmpeg", ffprobe: str | Path = "ffprobe",
                 height: int | None = None, force: bool = False,
                 sections: set[str] | None = None, review_path: Path | None = None,
-                *, profile: str = 'preview', cache_dir: Path | None = None) -> Path:
+                *, profile: str = 'preview', cache_dir: Path | None = None, tone: str = 'none') -> Path:
+    if tone not in TONE_FILTERS:
+        raise RenderError('未知调色预设：' + tone)
     settings=render_settings(profile,height);height=settings['height']
     if height < 144 or height > 2160 or height % 2:
         raise RenderError("输出高度必须是 144–2160 之间的偶数")
@@ -143,20 +155,22 @@ def render_plan(plan_path: Path, source_root: Path, output: Path,
         for number, decision in enumerate(selected, 1):
             source = resolve_source(source_root, decision.source_file)
             segment = scratch / f"segment-{number:04d}.mp4"
+            vf = video_filter_chain(width, height, decision.playback_rate, decision.crop, tone=tone)
+            color_flags = ["-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-color_range", "tv"] if tone != 'none' else []
             def encode(destination):
                 _run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y",
                   "-ss", f"{decision.start_time:.3f}",
                   "-t", f"{decision.end_time - decision.start_time:.3f}",
                   "-i", str(source),
-                  "-map", "0:v:0", "-an", "-vf",
-                  video_filter_chain(width, height, decision.playback_rate, decision.crop),
+                  "-map", "0:v:0", "-an", "-vf", vf,
                   "-c:v", "libx264", "-preset", settings['preset'], "-crf", str(settings['crf']),
+                  *color_flags,
                   "-threads", "6", "-f", "mp4", str(destination)], f"第 {number} 段编码")
             if cache_dir is not None:
                 if source not in source_hashes: source_hashes[source]=digest_file(source)
                 key=digest_json({'schema':1,'source':source_hashes[source],
                     'range':[decision.start_time,decision.end_time,decision.playback_rate],
-                    'settings':settings,'filter':video_filter_chain(width,height,decision.playback_rate,decision.crop),'tool':tool_stamp})
+                    'settings':settings,'filter':vf,'tone':tone,'tool':tool_stamp})
                 segment,hit=cached_segment(cache_dir,key,encode,ffprobe=ffprobe,width=width,height=height,
                                            seconds=(decision.end_time-decision.start_time)/decision.playback_rate)
                 cache_hits+=int(hit)
@@ -195,6 +209,8 @@ def main() -> int:
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--height", type=int)
     parser.add_argument('--profile', choices=['preview','hd'], default='preview')
+    parser.add_argument('--tone', choices=sorted(TONE_FILTERS), default='none',
+                        help='可选阴天调色预设（默认 none 原片直出；overcast_crisp 为已确认的 C 档通透苹果感）')
     parser.add_argument('--cache-dir', type=Path)
     parser.add_argument("--force", action="store_true", help="用修改后的计划替换已有预览")
     parser.add_argument('--review', type=Path, help='动作与弃选记录；批准计划必需，草稿可仅通过抽帧检查')
@@ -205,7 +221,7 @@ def main() -> int:
         result = render_plan(args.plan, args.sources, args.output, args.ffmpeg,
                              args.ffprobe, args.height, args.force,
                             set(args.section) if args.section else None, args.review,
-                            profile=args.profile, cache_dir=args.cache_dir)
+                            profile=args.profile, cache_dir=args.cache_dir, tone=args.tone)
     except (PlanError, RenderError) as exc:
         parser.error(str(exc))
     print(f"预览已生成：{result}")
